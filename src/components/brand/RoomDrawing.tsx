@@ -39,7 +39,18 @@ function Figure({ x, base, height, className }: { x: number; base: number; heigh
   );
 }
 
-export function RoomDrawing({ state, className, title }: { state: RoomState; className?: string; title?: string }) {
+export function RoomDrawing({
+  state,
+  className,
+  title,
+  fit = "contain",
+}: {
+  state: RoomState;
+  className?: string;
+  title?: string;
+  /** cover: fill the box and crop (full-bleed backgrounds). */
+  fit?: "contain" | "cover";
+}) {
   const id = useId().replace(/:/g, "");
   const opening = { before: GAP_RATIO * 0.32, working: GAP_RATIO * 0.32, "first-light": 0.42, daylight: 1 }[state];
   const lit = state === "first-light" || state === "daylight";
@@ -90,6 +101,7 @@ export function RoomDrawing({ state, className, title }: { state: RoomState; cla
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
+      preserveAspectRatio={fit === "cover" ? "xMidYMid slice" : "xMidYMid meet"}
       className={className}
       role={title ? "img" : undefined}
       aria-label={title}

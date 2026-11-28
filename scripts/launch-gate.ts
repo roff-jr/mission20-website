@@ -12,6 +12,7 @@ import { business } from "../src/config/business";
 import { company } from "../src/config/company";
 import { disclaimers } from "../src/config/disclaimers";
 import { reviewRoleIds } from "../src/config/review";
+import { copyDecks } from "../src/copy";
 import { collections, loadCollection, loadReviewers, type CollectionName } from "../src/lib/content/load";
 import { unverifiedSystems } from "../src/lib/content/publication";
 import { collectPlaceholders, PLACEHOLDER_TEXT_PATTERN } from "../src/lib/placeholder";
@@ -37,6 +38,16 @@ for (const [id, d] of Object.entries(disclaimers)) {
   const approver = reviewers.find((r) => r.id === d.approvedBy);
   if (!approver?.roles.includes("financial"))
     blockers.push(`disclaimer ${id}: not approved by a registered financial reviewer`);
+}
+
+// 3b. Interface copy decks approved by every required role.
+for (const deck of copyDecks) {
+  for (const role of deck.requiredRoles) {
+    const ok = deck.approvals.some(
+      (a) => a.role === role && reviewers.find((r) => r.id === a.reviewer)?.roles.includes(role),
+    );
+    if (!ok) blockers.push(`copy deck "${deck.deck}": not approved by a registered ${role} reviewer`);
+  }
 }
 
 // 4. Published content must not rely on unverified retirement systems.

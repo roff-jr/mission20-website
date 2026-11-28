@@ -11,12 +11,15 @@ import { Icon } from "./Icon";
  */
 export function Disclosure({
   summary,
+  tab,
   children,
   defaultOpen = false,
   headingLevel = 3,
   className,
 }: {
   summary: ReactNode;
+  /** Index tab shown before the summary (vault drawers: "RI", "HC"…). */
+  tab?: string;
   children: ReactNode;
   defaultOpen?: boolean;
   headingLevel?: 2 | 3 | 4;
@@ -35,7 +38,20 @@ export function Disclosure({
           onClick={() => setOpen((v) => !v)}
           className="group flex w-full items-center justify-between gap-6 py-5 text-left text-platinum"
         >
-          <span className="type-h3">{summary}</span>
+          <span className="flex items-center gap-4">
+            {tab && (
+              <span
+                aria-hidden="true"
+                className={cx(
+                  "type-data inline-flex h-7 w-11 items-center justify-center text-[0.75rem] transition-colors duration-(--duration-micro) [clip-path:polygon(0_0,calc(100%-7px)_0,100%_7px,100%_100%,0_100%)]",
+                  open ? "bg-gold text-obsidian" : "bg-hairline-strong text-platinum group-hover:bg-hairline-emphasis",
+                )}
+              >
+                {tab}
+              </span>
+            )}
+            <span className="type-h3">{summary}</span>
+          </span>
           <Icon
             name={open ? "minus" : "plus"}
             size={20}

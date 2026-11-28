@@ -178,3 +178,21 @@
     transition: none;
   }
 }
+
+/* A panel replaced by a person's choice opens from its top seam. */
+@keyframes open-from-top {
+  from {
+    clip-path: inset(0 0 calc(100% - 1px) 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.open-from-top {
+  animation: open-from-top var(--duration-ui) var(--ease-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .open-from-top {
+    animation: none;
+  }
+}
