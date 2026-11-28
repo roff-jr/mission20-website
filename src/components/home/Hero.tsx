@@ -1,3 +1,4 @@
+import { choreography } from "@/3d/choreography";
 import { RoomStage } from "@/components/room/RoomStage";
 import { ButtonLink } from "@/components/ui/Button";
 import { MissionLabel } from "@/components/ui/MissionLabel";
@@ -20,7 +21,12 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-32 pb-20 lg:pt-28"
     >
-      <RoomStage still="hero-before" priority className="absolute inset-0 -z-20 hidden lg:block" />
+      <RoomStage
+        still="hero-before"
+        choreography={choreography.hero}
+        priority
+        className="absolute inset-0 -z-20 hidden lg:block"
+      />
       {/* Scrim from the text side only, so reading never depends on the scene. */}
       <div
         aria-hidden="true"

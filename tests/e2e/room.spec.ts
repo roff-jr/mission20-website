@@ -64,3 +64,19 @@ test.describe("the room", () => {
     await expect(page.locator("[data-room-render] canvas")).toHaveCount(1);
   });
 });
+
+test.describe("the scroll system", () => {
+  test("first light arrives as the threshold reaches the middle of the screen", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "the live scene runs from the lg breakpoint");
+    test.setTimeout(120_000);
+    await page.goto("/?tier=full");
+    const stage = page.locator("#retire [data-room-tier]");
+    // Live before it is seen (loaded a screen early), still closed.
+    await page
+      .locator("#retire")
+      .evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 1.2));
+    await expect(stage).toHaveAttribute("data-room-light", "1.00", { timeout: 90_000 });
+    await stage.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect.poll(async () => Number(await stage.getAttribute("data-room-light"))).toBeGreaterThan(1.9);
+  });
+});

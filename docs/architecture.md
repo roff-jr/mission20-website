@@ -10,19 +10,18 @@ ADR that supersedes the old one rather than editing history.
 
 ## Stack
 
-| Layer        | Choice                                                   | Notes                                                 |
-| ------------ | -------------------------------------------------------- | ----------------------------------------------------- |
-| Framework    | Next.js 16.4 (App Router, Turbopack), React 19           | Cache Components and Partial Prefetching enabled      |
-| Language     | TypeScript (strict)                                      | Typed routes enabled                                  |
-| Styling      | Tailwind CSS 4.3                                         | Theme generated from `src/design/tokens.ts`           |
-| Validation   | Zod 4                                                    | Content, environment and (later) form input           |
-| Content      | MDX files in `/content` with YAML front matter           | Typed loader, no CMS in the MVP                       |
-| Unit tests   | Vitest 5                                                 | `src/**/*.test.ts`                                    |
-| End-to-end   | Playwright 1.63 + axe-core                               | Desktop and mobile, against the production build      |
-| Hosting      | Vercel                                                   | Static output, security headers from `next.config.ts` |
-| Backend      | Supabase, only where needed                              | Contact requests (Phase 07). Nothing else in the MVP  |
-| 3D           | three.js 0.187 (plain WebGL renderer, no React renderer) | Live tier only, loaded on demand (ADR-017)            |
-| Later phases | GSAP (Phase 05)                                          | Not installed until needed                            |
+| Layer      | Choice                                                   | Notes                                                 |
+| ---------- | -------------------------------------------------------- | ----------------------------------------------------- |
+| Framework  | Next.js 16.4 (App Router, Turbopack), React 19           | Cache Components and Partial Prefetching enabled      |
+| Language   | TypeScript (strict)                                      | Typed routes enabled                                  |
+| Styling    | Tailwind CSS 4.3                                         | Theme generated from `src/design/tokens.ts`           |
+| Validation | Zod 4                                                    | Content, environment and (later) form input           |
+| Content    | MDX files in `/content` with YAML front matter           | Typed loader, no CMS in the MVP                       |
+| Unit tests | Vitest 5                                                 | `src/**/*.test.ts`                                    |
+| End-to-end | Playwright 1.63 + axe-core                               | Desktop and mobile, against the production build      |
+| Hosting    | Vercel                                                   | Static output, security headers from `next.config.ts` |
+| Backend    | Supabase, only where needed                              | Contact requests (Phase 07). Nothing else in the MVP  |
+| 3D         | three.js 0.187 (plain WebGL renderer, no React renderer) | Live tier only, loaded on demand (ADR-017)            |
 
 ## Directory map
 
@@ -308,6 +307,18 @@ post-processing library: grain and vignette stay in CSS. The canvas renders
 on demand only (when the journey changes or it resizes), so an idle room
 costs nothing. The camera never tilts; composition uses lens shift.
 
+### ADR-018 · Scroll without a library
+
+The room follows the page's native scroll position (`src/3d/choreography.ts`):
+each live stage reads its own pass through the viewport once per animation
+frame and writes the journey store, which redraws the canvas on demand. GSAP
+was planned; it isn't needed for this, so it isn't installed. Nothing pins,
+snaps or takes over the visitor's scroll (scroll-jacking is banned, §11 of the
+creative direction). The hero's camera eases 14% of the way into the room as
+it scrolls away; the threshold's opening widens from the slit to 4/20 and first
+light arrives as the frame reaches the middle of the screen. Stills and
+reduced motion keep the one-time CSS opening.
+
 ## Quality gates
 
 | Command            | What it checks                                                                                                                                                                                    |
@@ -319,7 +330,7 @@ costs nothing. The camera never tilts; composition uses lens shift.
 
 ## Known limitations (Phase 04)
 
-- The room is live in the hero only; the threshold and debrief use stills until the scroll system (phase 05) drives one scene through the journey. On phones the hero shows no room yet (phase 09).
+- The room is live in the hero and the threshold; the debrief is a still. On phones the hero shows no room yet (phase 09).
 - Other page bodies are structural stubs until phases 06–07.
 - No MDX rendering yet. The loader returns the body; Phase 07 renders it.
 - No real content, reviewers or company details. All of these are supplied by MISSION 20.

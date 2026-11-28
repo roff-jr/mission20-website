@@ -21,7 +21,12 @@ export function createJourneyStore(initial: Journey) {
     get: () => state,
     set(patch: Partial<Journey>) {
       const next = { ...state, ...patch };
-      if (next.light === state.light && next.shot === state.shot) return;
+      const same =
+        next.light === state.light &&
+        next.shot.from === state.shot.from &&
+        next.shot.to === state.shot.to &&
+        next.shot.t === state.shot.t;
+      if (same) return;
       state = next;
       listeners.forEach((l) => l());
     },
