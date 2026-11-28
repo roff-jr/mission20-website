@@ -1,0 +1,97 @@
+/**
+ * Launch gate. Runs after `next build`.
+ *
+ * - report mode (default, previews, local): prints what still blocks launch.
+ * - strict mode (VERCEL_ENV=production, or LAUNCH_GATE=strict): any blocker
+ *   fails the build, so a production deployment cannot ship placeholders,
+ *   unreviewed disclaimers or unverified benefit systems.
+ */
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { business } from "../src/config/business";
+import { company } from "../src/config/company";
+import { disclaimers } from "../src/config/disclaimers";
+import { reviewRoleIds } from "../src/config/review";
+import { collections, loadCollection, loadReviewers, type CollectionName } from "../src/lib/content/load";
+import { unverifiedSystems } from "../src/lib/content/publication";
+import { collectPlaceholders, PLACEHOLDER_TEXT_PATTERN } from "../src/lib/placeholder";
+
+const strict = process.env.VERCEL_ENV === "production" || process.env.LAUNCH_GATE === "strict";
+const blockers: string[] = [];
+const notes: string[] = [];
+
+// 1. Company and business facts still to be supplied.
+for (const { path, name } of collectPlaceholders({ company, business })) {
+  blockers.push(`config ${path}: [${name}]`);
+}
+
+// 2. Reviewers: at least one registered reviewer per role.
+const { reviewers, errors: reviewerErrors } = loadReviewers();
+for (const e of reviewerErrors) blockers.push(`content/${e.file}: ${e.issues.join("; ")}`);
+for (const role of reviewRoleIds) {
+  if (!reviewers.some((r) => r.roles.includes(role))) blockers.push(`reviewers: no registered ${role} reviewer`);
+}
+
+// 3. Disclaimers approved by a registered financial reviewer.
+for (const [id, d] of Object.entries(disclaimers)) {
+  const approver = reviewers.find((r) => r.id === d.approvedBy);
+  if (!approver?.roles.includes("financial"))
+    blockers.push(`disclaimer ${id}: not approved by a registered financial reviewer`);
+}
+
+// 4. Published content must not rely on unverified retirement systems.
+for (const name of Object.keys(collections) as CollectionName[]) {
+  for (const { file, data } of loadCollection(name).entries) {
+    if (data.status !== "published") continue;
+    const unverified = unverifiedSystems(data);
+    if (unverified.length) blockers.push(`${file}: unverified retirement systems ${unverified.join(", ")}`);
+  }
+}
+
+// 5. Rendered pages must not show placeholders.
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+}
+const appDir = join(process.cwd(), ".next/server/app");
+if (existsSync(appDir)) {
+  const pages = walk(appDir).filter((f) => f.endsWith(".html"));
+  // placeholder name -> pages that show it
+  const shownOn = new Map<string, string[]>();
+  for (const page of pages) {
+    const html = readFileSync(page, "utf8");
+    const visible = html
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ");
+    const found = new Set<string>();
+    for (const m of html.matchAll(/data-placeholder="([^"]+)"/g)) found.add(m[1]);
+    for (const m of visible.matchAll(PLACEHOLDER_TEXT_PATTERN)) found.add(m[0].slice(1, -1));
+    for (const name of found) shownOn.set(name, [...(shownOn.get(name) ?? []), relative(appDir, page)]);
+  }
+  for (const [name, onPages] of [...shownOn].sort()) {
+    const where = onPages.length > 3 ? `${onPages.length} pages` : onPages.join(", ");
+    blockers.push(`rendered [${name}] on ${where}`);
+  }
+  notes.push(`${pages.length} prerendered pages scanned`);
+} else {
+  notes.push("no build output found; run after `next build` to scan rendered pages");
+}
+
+// 6. Production configuration.
+if (!process.env.NEXT_PUBLIC_SITE_URL) blockers.push("env: NEXT_PUBLIC_SITE_URL is not set (canonical URLs)");
+if (process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "true")
+  notes.push("indexing is off (NEXT_PUBLIC_ALLOW_INDEXING != true)");
+
+// Report
+const mode = strict ? "strict" : "report";
+console.log(`launch gate (${mode}): ${blockers.length} blocker(s)`);
+for (const n of notes) console.log(`  note    ${n}`);
+for (const b of blockers) console.log(`  blocker ${b}`);
+
+if (strict && blockers.length) {
+  console.error("launch gate: production build blocked. Resolve the blockers above.");
+  process.exit(1);
+}

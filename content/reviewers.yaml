@@ -1,0 +1,20 @@
+# Reviewer registry.
+#
+# Add a reviewer only when MISSION 20 has supplied their real name and
+# credentials and someone on the team has confirmed them. Never invent or
+# paraphrase credentials. Until this list has a reviewer for each required
+# role, no content can be published. That is intended.
+#
+# Example (do not uncomment with made-up details):
+#
+# reviewers:
+#   - id: reviewer-benefits-01
+#     name: "[REVIEWER NAME]"
+#     roles: [benefits]
+#     credentials: "[CREDENTIALS AS SUPPLIED]"
+#     affiliation: "[AFFILIATION, IF ANY]"
+#     verifiedBy: "[TEAM MEMBER]"
+#     verifiedOn: 2026-12-01
+#     publicDisplay: false
+
+reviewers: []

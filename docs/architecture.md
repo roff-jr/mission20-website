@@ -1,0 +1,238 @@
+# MISSION 20 — Architecture
+
+Version 1.0 · Phase 01 · 28 NOV 2026
+
+This document records how the site is built and why. Decisions are numbered
+(ADR-nnn) so later phases can refer to them. When a decision changes, add a new
+ADR that supersedes the old one rather than editing history.
+
+---
+
+## Stack
+
+| Layer        | Choice                                                   | Notes                                                 |
+| ------------ | -------------------------------------------------------- | ----------------------------------------------------- |
+| Framework    | Next.js 16.4 (App Router, Turbopack), React 19           | Cache Components and Partial Prefetching enabled      |
+| Language     | TypeScript (strict)                                      | Typed routes enabled                                  |
+| Styling      | Tailwind CSS 4.3                                         | Theme generated from `src/design/tokens.ts`           |
+| Validation   | Zod 4                                                    | Content, environment and (later) form input           |
+| Content      | MDX files in `/content` with YAML front matter           | Typed loader, no CMS in the MVP                       |
+| Unit tests   | Vitest 5                                                 | `src/**/*.test.ts`                                    |
+| End-to-end   | Playwright 1.63 + axe-core                               | Desktop and mobile, against the production build      |
+| Hosting      | Vercel                                                   | Static output, security headers from `next.config.ts` |
+| Backend      | Supabase, only where needed                              | Contact requests (Phase 07). Nothing else in the MVP  |
+| Later phases | Three.js + React Three Fiber (Phase 04), GSAP (Phase 05) | Not installed until needed                            |
+
+## Directory map
+
+```
+content/                    Benefits, resources, glossary (MDX) and reviewers.yaml
+docs/                       Creative direction, architecture, content workflow
+scripts/                    generate (tokens, icon), check-content, check-copy, launch-gate
+src/
+  app/                      Routes (all static), sitemap, robots, manifest, icon
+  components/
+    brand/                  Mark, Wordmark
+    layout/                 SiteHeader, SiteFooter, SkipLink, NavLink, PageStub
+    ui/                     Placeholder tokens (Phase 02 adds the full kit)
+  config/                   Everything that is business, legal or editorial policy
+    business.ts             Regulatory status and the wording that depends on it
+    company.ts              Company facts (placeholders until supplied)
+    disclaimers.ts          Canonical disclaimer text and approval state
+    jurisdictions.ts        US federal only (MVP); extensible
+    retirement-systems.ts   System names (unverified until reviewed); no formulas
+    review.ts               Reviewer roles, required reviews, review cadence
+    routes.ts               Every page's path, title, description, nav label
+    taxonomy.ts             Benefit and resource categories
+    banned-phrases.ts       Copy lint rules
+  design/                   Tokens, brand geometry, fonts, contrast maths
+  lib/
+    content/                Schemas, loader, publication policy, review state
+    env/                    Environment schemas and server-only accessor
+    security/               Security headers
+    seo/                    Metadata helpers
+tests/e2e/                  Playwright smoke suite
+```
+
+Phases 04–06 add `src/3d/`, `src/stores/` and `src/lib/calculator/` as described
+in the proposal. They are not created empty ahead of time.
+
+---
+
+## Decisions
+
+### ADR-001 · The whole site is static
+
+The root layout exports `ensureStatic = "navigation"`. Every page must
+prerender completely at build time. A change that introduces request-time
+rendering fails the build instead of quietly slowing the site down.
+
+- Content is read with synchronous file reads, which Cache Components treats as
+  predictable and includes in the static output.
+- Anything that depends on "today" (for example, whether a review is due) is
+  computed in the browser from dates rendered into the page (ADR-006).
+- The contact form (Phase 07) uses a Server Action. Actions and route handlers
+  are not affected by `ensureStatic`.
+
+### ADR-002 · One registry for pages
+
+`src/config/routes.ts` holds every page's path, heading, title, description,
+navigation label and indexing rule. Navigation, `<title>`/meta, canonical URLs,
+the sitemap and the stubs all read from it. A test makes sure every registered
+path has a page file, titles stay sentence case and descriptions stay within
+search-friendly lengths.
+
+### ADR-003 · Tokens are code; CSS is generated
+
+`src/design/tokens.ts` is the single source for colour, type, spacing, grid,
+radii, shadows and motion. `npm run generate` writes
+`src/design/tokens.generated.css` (Tailwind v4 `@theme`) and the favicon. A test
+fails if either is stale. Tailwind's default palette, radii, shadows,
+breakpoints and type sizes are removed, so off-brand values can't be used by
+accident. The same tokens will feed the 3D layer and charts, so CSS and WebGL
+can't drift apart.
+
+Every approved text/background pair is tested against WCAG contrast
+(`contrastPairs`), and silver-on-command is tested to stay forbidden.
+
+### ADR-004 · Content Security Policy without nonces (supersedes the proposal)
+
+The proposal called for a nonce-based CSP. Next.js can only apply nonces to
+pages rendered per request, which would remove static output and CDN caching
+from every page (see `node_modules/next/dist/docs/01-app/02-guides/content-security-policy.md`).
+
+Tested in Chromium on 28 NOV 2026:
+
+| Policy                                    | Result                                                                                                                                            |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `script-src 'self'` + experimental SRI    | External scripts carry integrity hashes, but Next.js streams 16 inline bootstrap scripts per page. All were blocked and the page did not hydrate. |
+| `script-src 'self' 'unsafe-inline'` + SRI | No violations. Client navigation and hydration work.                                                                                              |
+
+**Decision:** keep pages static. Allow inline scripts and keep every other
+directive strict. Compensating controls:
+
+- `default-src 'self'`; no third-party scripts at all; `connect-src 'self'`.
+- `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`,
+  `frame-ancestors 'none'`, `frame-src 'none'`.
+- Integrity hashes (SRI) on every external script file.
+- No user-generated HTML anywhere. MDX is written only by the team, in the repo.
+  React escapes all rendered text. `dangerouslySetInnerHTML` is reserved for
+  JSON-LD with safe serialization (Phase 07).
+- Plus HSTS (production), `nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`,
+  `Permissions-Policy` (camera, microphone, location, payment and others off),
+  and `Cross-Origin-Opener-Policy`.
+
+Revisit if Next.js adds build-time hashes for inline scripts, or if the site
+ever renders user-supplied content. SRI is experimental; if it causes problems
+it can be removed from `next.config.ts` with no other change.
+
+### ADR-005 · Content is data that carries where it came from
+
+Benefits, resources and glossary entries are MDX files with front matter
+validated by Zod (`src/lib/content/schema.ts`). Every entry carries:
+sources (https, with the date someone last checked them), first publication date, next
+review date, jurisdiction, applicable retirement systems, service components,
+effective dates, status, version and a version history.
+
+**Publication policy** (`publication.ts`): an entry is publishable only when,
+for its current version, every required role (benefits, financial, community,
+depending on the collection and category) has an approval from a reviewer in
+`content/reviewers.yaml` who holds that role. Editing an entry bumps its
+version, which invalidates earlier approvals until it is reviewed again. The
+registry starts empty, so nothing can be published until real reviewers are
+added. That is intended.
+
+**Jurisdictions and retirement systems** are configuration. Adding a
+jurisdiction or system is a config change; schemas derive their allowed values
+from config. Retirement systems carry names only and `verified: false` until
+the benefits reviewer confirms them. No benefit formula exists anywhere in the
+codebase.
+
+### ADR-006 · "Due for review" can't freeze on a static site
+
+A static page built in January would still say "current" in July if the
+review state were computed at build time. So:
+
+- `getReviewState(entry, today)` is a pure function.
+- Pages render the dates. A small client component (Phase 07) computes the
+  public notice in the browser, so it appears on the right day without a
+  rebuild.
+- CI runs the same function. A daily scheduled workflow fails when a review is
+  due, overdue or its rules have expired, which notifies the maintainers.
+
+### ADR-007 · Placeholders are visible, and production can't ship them
+
+Missing company facts use `placeholder("NAME")`, never plausible guesses. They
+render as visible amber tokens (`data-placeholder`). The launch gate
+(`scripts/launch-gate.ts`) runs after every build:
+
+- **Report mode** (local, CI, preview deployments) lists blockers and passes.
+- **Strict mode** (Vercel production, or `LAUNCH_GATE=strict`) fails the
+  build if anything blocks launch: config placeholders, placeholders in
+  rendered pages, missing reviewers, unapproved disclaimers, published content
+  using unverified retirement systems, or a missing canonical site URL.
+
+Consequence: **production deployments on Vercel will fail until launch
+blockers are resolved.** Use preview deployments to share work in progress.
+
+### ADR-008 · Education-first wording lives in one file
+
+`src/config/business.ts` holds the regulatory status (`education-only`) and all
+wording that depends on it: description, independence statements, service
+boundary, how the specialist conversation is framed, and required disclosures.
+A dormant `registered` profile exists with placeholders. Switching it
+on after legal review changes the wording everywhere with no redesign, and the
+launch gate blocks it until its placeholders are filled.
+
+### ADR-009 · Environment variables
+
+- Schemas live in `src/lib/env/schema.ts`. `next.config.ts` validates the
+  environment when a build starts and fails on malformed values, reporting names
+  only, never values.
+- Secrets are read only through `src/lib/env/server.ts`, which imports
+  `server-only`: importing it from client code fails the build.
+- A `NEXT_PUBLIC_*` variable whose name looks like a secret fails validation.
+- `.env.example` lists every variable. Real values live in Vercel per
+  environment, never in the repo.
+
+### ADR-010 · Search engines stay out until launch
+
+`robots.txt` disallows everything and every page carries
+`noindex, nofollow` unless the deployment is production **and**
+`NEXT_PUBLIC_ALLOW_INDEXING=true`. Pages with placeholders can't end up in
+search results.
+
+### ADR-011 · Self-hosted fonts
+
+Manrope and Space Grotesk (variable, Latin, SIL OFL) are committed in
+`src/design/fonts/` and loaded with `next/font/local`. 47 KB in total, no
+third-party request, hermetic builds, size-adjusted fallbacks against layout
+shift.
+
+### ADR-012 · Copy is linted
+
+`npm run check:copy` scans content and source for the phrases the brief bans,
+promises the business can't make (guaranteed returns, risk-free), regulatory
+terms that imply advice (fiduciary, wealth management, adviser), and cultural
+mistakes (a generic "soldiers", branch slang, "thank you for your service").
+Errors fail CI. A line can carry `copy-lint-ignore: <reason>` when a flagged
+phrase is legitimate, so the reason is visible in review.
+
+---
+
+## Quality gates
+
+| Command            | What it checks                                                                                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check`    | Types, lint, formatting, unit tests, content, copy                                                                                                                              |
+| `npm run build`    | Production build, then the launch gate (report or strict)                                                                                                                       |
+| `npm run test:e2e` | Every page on desktop and mobile: status, one H1, title, description, canonical, `lang`, security headers, axe WCAG 2.1 AA, no console errors; skip link; 404s; robots; sitemap |
+| Daily workflow     | Review dates (strict)                                                                                                                                                           |
+
+## Known limitations (Phase 01)
+
+- Navigation, footer and page bodies are structural stubs. Phase 02 designs them.
+- Below 1024px the header offers a "Menu" link to the footer navigation; the
+  real menu sheet is Phase 02.
+- No MDX rendering yet. The loader returns the body; Phase 07 renders it.
+- No real content, reviewers or company details. All of these are supplied by MISSION 20.

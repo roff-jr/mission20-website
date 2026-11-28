@@ -1,0 +1,26 @@
+name: Content review dates
+
+# Daily: fails when a published entry's review is due, overdue or its rules
+# have expired, so GitHub notifies the maintainers.
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review-dates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check:content
+        env:
+          CONTENT_STRICT_REVIEWS: "true"

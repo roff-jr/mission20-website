@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MISSION 20
 
-## Getting Started
+_Your Service. Your Benefits. Your Next Mission._
 
-First, run the development server:
+The website for MISSION 20, an independent retirement-planning and
+financial-education platform for service members.
+
+**Status:** Phase 01 (architecture and creative direction). Pages are
+structural stubs. See `docs/` for the direction and decisions.
+
+## Documents
+
+- [`docs/creative-direction.md`](docs/creative-direction.md): First Light, the visual language, voice and review tests
+- [`docs/architecture.md`](docs/architecture.md): stack, structure and architecture decisions
+- [`docs/content-workflow.md`](docs/content-workflow.md): how content is written, reviewed, published and updated
+
+## Requirements
+
+Node 22.12 or later (see `.nvmrc`).
+
+## Getting started
+
+```bash
+npm install
+```
+
+```bash
+cp .env.example .env.local
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site runs at http://localhost:3000. Every variable is optional in local development.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command                 | Purpose                                                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------------------- |
+| `npm run dev`           | Development server                                                                             |
+| `npm run build`         | Production build, then the launch gate                                                         |
+| `npm run check`         | Types, lint, formatting, unit tests, content and copy checks                                   |
+| `npm test`              | Unit tests                                                                                     |
+| `npm run test:e2e`      | Playwright smoke + accessibility suite (run `npm run build` first)                             |
+| `npm run generate`      | Regenerate theme CSS and favicon after editing `src/design/tokens.ts` or `src/design/brand.ts` |
+| `npm run check:content` | Validate content, publication policy and review dates                                          |
+| `npm run check:copy`    | Banned-phrase lint                                                                             |
+| `npm run launch:check`  | What still blocks launch                                                                       |
 
-## Learn More
+## Deploying (Vercel)
 
-To learn more about Next.js, take a look at the following resources:
+- Preview deployments build normally. The launch gate reports blockers without failing.
+- **Production deployments fail until launch blockers are resolved:** placeholders,
+  reviewers, disclaimer approval, verified retirement systems, `NEXT_PUBLIC_SITE_URL`.
+  This is deliberate (ADR-007).
+- Search engines are kept out unless the deployment is production and
+  `NEXT_PUBLIC_ALLOW_INDEXING=true` (ADR-010).
+- Set environment variables per environment in Vercel. Never commit real values.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Ground rules
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Never invent company facts, people, credentials, statistics or testimonials. Use `placeholder("NAME")`.
+- Never add a military benefit formula without a sourced, reviewed specification.
+- Wording that depends on regulatory status comes from `src/config/business.ts`.
+- Content goes through expert review before publication (`docs/content-workflow.md`).
