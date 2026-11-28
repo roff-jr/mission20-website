@@ -182,6 +182,7 @@ export const motion = {
     ui: 240, // tabs, drawers, menus
     reveal: 480, // one section entrance
     data: 900, // chart draw, once
+    threshold: 1400, // the slit opening to first light: once on the whole site
   },
 } as const;
 

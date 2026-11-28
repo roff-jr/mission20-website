@@ -250,6 +250,15 @@ A test fails if any class uses `sm:`, because it would silently do nothing.
 Responsive dynamic class names are never built by string interpolation
 (Tailwind only generates classes it can read in the source).
 
+### ADR-016 · Interface copy is reviewed like content
+
+Page copy lives in copy decks (`src/copy/*.ts`), separate from components,
+with `// brief` marking wording supplied by MISSION 20. Each deck declares the
+reviewer roles that must approve it (`src/copy/review.ts`); the launch gate
+blocks production until registered reviewers in every role have approved.
+Visitor answers in the planning console stay in `sessionStorage` (this tab
+only), never in URLs, analytics or requests (`src/lib/console-session.ts`).
+
 ## Quality gates
 
 | Command            | What it checks                                                                                                                                                                  |
@@ -261,6 +270,6 @@ Responsive dynamic class names are never built by string interpolation
 
 ## Known limitations (Phase 02)
 
-- Page bodies (other than `/system`) are structural stubs until phases 03–07.
+- The homepage is complete without WebGL (phase 03); the room appears as line drawings until the 3D scene (phases 04–05). Other page bodies are structural stubs until phases 06–07.
 - No MDX rendering yet. The loader returns the body; Phase 07 renders it.
 - No real content, reviewers or company details. All of these are supplied by MISSION 20.

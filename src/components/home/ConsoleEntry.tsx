@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { Field } from "@/components/form/Field";
 import { TextInput } from "@/components/form/controls";
 import { MarginLog } from "@/components/layout/MarginLog";
@@ -19,15 +19,21 @@ import { cx } from "@/lib/cx";
  * the homepage. The answer stays in this browser tab and carries into the
  * full console.
  */
+/** sessionStorage has no same-tab change events; the value is read on render. */
+const noSubscription = () => () => {};
+
 export function ConsoleEntry() {
   const router = useRouter();
-  const [value, setValue] = useState("");
+  // A previously entered age, read from this tab's storage. Empty while
+  // prerendering, so the server HTML and the first client render match.
+  const saved = useSyncExternalStore(
+    noSubscription,
+    () => readConsole().age ?? null,
+    () => null,
+  );
+  const [draft, setDraft] = useState<string | null>(null);
   const [error, setError] = useState<string>();
-
-  useEffect(() => {
-    const saved = readConsole().age;
-    if (saved) setValue(String(saved));
-  }, []);
+  const value = draft ?? (saved ? String(saved) : "");
 
   const valid = parseAge(value) !== null;
 
@@ -67,7 +73,7 @@ export function ConsoleEntry() {
               <li key={step} className="flex items-center gap-3 py-2" aria-current={current ? "step" : undefined}>
                 <span className="type-data w-6 text-[0.75rem] text-silver">{String(i + 1).padStart(2, "0")}</span>
                 <span className={cx("flex-1 text-[0.875rem]", current ? "text-platinum" : "text-silver")}>{step}</span>
-                <StatusLamp state={done ? "ready" : current ? "review" : "pending"} />
+                <StatusLamp state={done ? "complete" : current ? "review" : "idle"} />
               </li>
             );
           })}
@@ -91,7 +97,7 @@ export function ConsoleEntry() {
                 maxLength={3}
                 value={value}
                 onChange={(e) => {
-                  setValue(e.target.value);
+                  setDraft(e.target.value);
                   if (error) setError(undefined);
                 }}
                 className="type-figure min-h-20 max-w-40 text-[2.5rem]"

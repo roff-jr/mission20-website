@@ -28,7 +28,7 @@ export function Opening({
   open?: boolean;
   trigger?: "view";
   origin?: OpeningOrigin;
-  duration?: "ui" | "reveal";
+  duration?: "ui" | "reveal" | "threshold";
   className?: string;
   children: ReactNode;
 }) {

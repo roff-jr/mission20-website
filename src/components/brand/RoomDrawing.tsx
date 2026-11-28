@@ -92,9 +92,9 @@ export function RoomDrawing({
   });
 
   const line = state === "daylight" ? "text-platinum/65" : lit ? "text-platinum/55" : "text-platinum/40";
-  // At night the figure stands beside the far end of the table; once light
+  // At night the figure stands at the near side of the table's far end (between the hero text and panel); once light
   // arrives, at the threshold of the opening. Scaled by depth, ~1.75m in a 3m room.
-  const [figX, figT] = lit ? [200, 0.97] : [272, 0.88];
+  const [figX, figT] = lit ? [200, 0.97] : [128, 0.94];
   const [figureX, figureBase] = p(figX, H, figT);
   const figureH = H * (1 - (1 - FAR) * figT) * 0.58;
 
@@ -109,8 +109,8 @@ export function RoomDrawing({
     >
       <defs>
         <linearGradient id={`beyond-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="var(--color-platinum)" stopOpacity={lit ? 0.22 : 0.1} />
-          <stop offset="1" stopColor="var(--color-gold)" stopOpacity={lit ? 0.32 : 0.08} />
+          <stop offset="0" stopColor="var(--color-platinum)" stopOpacity={lit ? 0.3 : 0.1} />
+          <stop offset="1" stopColor="var(--color-gold)" stopOpacity={lit ? 0.44 : 0.08} />
         </linearGradient>
         <clipPath id={`room-${id}`}>
           <rect width={W} height={H} />

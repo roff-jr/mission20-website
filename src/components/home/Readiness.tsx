@@ -15,11 +15,11 @@ export function Readiness() {
       wide
       aside={<MissionLabel number={readiness.number} name={readiness.label} />}
     >
-      <div className="max-w-(--measure-lead)">
-        <h2 id="readiness-heading" className="type-h2 text-balance">
+      <div>
+        <h2 id="readiness-heading" className="type-h2 max-w-[20ch] text-balance">
           {readiness.heading}
         </h2>
-        <p className="type-lead mt-6 text-silver">{readiness.lead}</p>
+        <p className="type-lead mt-6 max-w-(--measure-lead) text-silver">{readiness.lead}</p>
       </div>
       <div className="mt-14">
         <p className="type-label mb-6 text-silver">{readiness.example.split(".")[0]}</p>

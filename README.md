@@ -5,9 +5,10 @@ _Your Service. Your Benefits. Your Next Mission._
 The website for MISSION 20, an independent retirement-planning and
 financial-education platform for service members.
 
-**Status:** Phase 02 (design system). The living reference is at
-`/system` (development and preview deployments). Other pages are structural
-stubs. See `docs/` for the direction and decisions.
+**Status:** Phase 03 (homepage foundation, no WebGL). The design system's
+living reference is at `/system` (development and preview deployments).
+Pages other than the homepage are structural stubs. See `docs/` for the
+direction and decisions.
 
 ## Documents
 

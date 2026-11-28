@@ -58,6 +58,7 @@
   --duration-ui: 240ms;
   --duration-reveal: 480ms;
   --duration-data: 900ms;
+  --duration-threshold: 1400ms;
   --z-scene: 0;
   --z-content: 10;
   --z-rail: 20;

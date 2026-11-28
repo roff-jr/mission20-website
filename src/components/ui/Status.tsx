@@ -8,8 +8,9 @@ import { cx } from "@/lib/cx";
  *   ready    · gold outline        prepared, not yet done
  *   complete · gold filled        done
  *   ahead    · gold outline        the future: open, not pending
+ *   idle     · hairline outline    not reached yet (steps in a sequence)
  */
-export type StatusState = "pending" | "review" | "ready" | "complete" | "ahead";
+export type StatusState = "pending" | "review" | "ready" | "complete" | "ahead" | "idle";
 
 const lamp: Record<StatusState, string> = {
   pending: "border-amber",
@@ -17,6 +18,7 @@ const lamp: Record<StatusState, string> = {
   ready: "border-gold",
   complete: "border-gold bg-gold",
   ahead: "border-gold",
+  idle: "border-hairline-emphasis",
 };
 
 const word: Record<StatusState, string> = {
@@ -25,6 +27,7 @@ const word: Record<StatusState, string> = {
   ready: "text-gold",
   complete: "text-gold",
   ahead: "text-gold",
+  idle: "text-silver",
 };
 
 export function StatusLamp({ state, className }: { state: StatusState; className?: string }) {

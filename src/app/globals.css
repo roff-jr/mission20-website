@@ -132,6 +132,9 @@
 .opening-ui {
   transition-duration: var(--duration-ui);
 }
+.opening-threshold {
+  transition-duration: var(--duration-threshold);
+}
 .opening[data-state="closed"][data-origin="top"] {
   clip-path: inset(0 0 calc(100% - 1px) 0);
 }

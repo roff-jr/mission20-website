@@ -20,8 +20,12 @@ export function Briefing() {
 
   return (
     <MarginLog id="briefing" aria-labelledby="briefing-heading" wide aside={<MissionLabel name={briefing.label} />}>
-      <h2 id="briefing-heading" className="type-h2 max-w-[18ch] text-balance">
-        {briefing.heading}
+      <h2 id="briefing-heading" className="type-h2 max-w-[22ch] text-balance">
+        {briefing.heading.split(/(?<=\.)\s+/).map((sentence) => (
+          <span key={sentence} className="block">
+            {sentence}
+          </span>
+        ))}
       </h2>
       <p className="type-lead mt-6 max-w-(--measure-lead) text-silver">{briefing.lead}</p>
 

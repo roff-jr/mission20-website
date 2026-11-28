@@ -12,10 +12,13 @@ export type Phase = { id: string; label: string; number?: string };
 export function PhaseRail({
   phases,
   activeId,
+  labels = "active",
   className,
 }: {
   phases: readonly Phase[];
   activeId?: string;
+  /** "active": the current label always shows. "hover": labels only on hover/focus (beside content). */
+  labels?: "active" | "hover";
   className?: string;
 }) {
   return (
@@ -33,9 +36,12 @@ export function PhaseRail({
                 <span
                   className={cx(
                     "type-label whitespace-nowrap transition-opacity duration-(--duration-micro)",
-                    active
+                    active && labels === "active"
                       ? "text-platinum opacity-100"
-                      : "text-silver opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
+                      : cx(
+                          "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
+                          active ? "text-platinum" : "text-silver",
+                        ),
                   )}
                 >
                   {p.number && <span className="mr-2 text-silver">{p.number}</span>}

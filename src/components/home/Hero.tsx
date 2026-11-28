@@ -19,13 +19,13 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-32 pb-20 lg:pt-28"
     >
-      <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-20 w-full lg:w-[80%]">
-        <RoomDrawing state="before" fit="cover" className="size-full text-platinum" />
+      <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-20 hidden w-[80%] lg:block">
+        <RoomDrawing state="before" fit="cover" className="size-full text-platinum opacity-80" />
       </div>
       {/* Scrim from the text side only; on phones the whole scene steps back. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-obsidian/85 lg:bg-transparent lg:bg-linear-to-r lg:from-obsidian lg:from-35% lg:via-obsidian/80 lg:to-obsidian/5"
+        className="absolute inset-0 -z-10 hidden lg:block lg:bg-linear-to-r lg:from-obsidian lg:from-35% lg:via-obsidian/80 lg:to-obsidian/5"
       />
       <div
         aria-hidden="true"
@@ -33,9 +33,9 @@ export function Hero() {
       />
 
       <div className="page-grid items-center gap-y-14">
-        <div className="col-span-full lg:col-span-9">
+        <div className="col-span-full lg:col-span-10">
           <MissionLabel name={hero.label} />
-          <h1 id="hero-heading" className="type-h1 mt-6 max-w-[14ch] text-balance">
+          <h1 id="hero-heading" className="type-h1 mt-6 max-w-[17ch] text-balance">
             {hero.heading}
           </h1>
           <p className="type-lead mt-8 max-w-(--measure-lead) text-silver">{hero.lead}</p>
