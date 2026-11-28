@@ -333,6 +333,28 @@ validated with Zod on every read, live only in this tab's `sessionStorage`
 (never URLs, analytics or requests) and can be cleared from the console and
 the report. The report prints as a light document.
 
+### ADR-020 · Supporting pages say only what has been reviewed
+
+The benefits, planning, investment, resources, about and legal pages carry
+general education, questions to ask and links to official sources at their
+root addresses (`src/config/official-sources.ts`). Specific rules, amounts,
+dates and eligibility conditions live only in content entries with sources
+and expert approval; until an entry is approved, a list shows "Entries in
+review", never a plausible-looking stand-in. Company facts are visible
+placeholders filled from `src/config/company.ts`. The legal documents are
+drafts for counsel: the launch gate blocks production until
+`src/copy/legal.ts` records counsel's approval.
+
+**Contact.** A server action validates with Zod (server-side, whatever the
+browser did), refuses text that looks like a Social Security, ID, card or
+account number, uses a honeypot, a minimum fill time and a per-visitor rate
+limit keyed by a salted hash (no third-party challenge, so no extra CSP
+hosts). It writes one row through Supabase's REST API with the service key on
+the server only (`supabase/migrations/0001_contact_requests.sql`: row level
+security on, no policies). Without the Supabase variables it says the service
+isn't connected and stores nothing; the launch gate requires them in
+production. The form keeps what the visitor typed when the server answers.
+
 ## Quality gates
 
 | Command            | What it checks                                                                                                                                                                                    |
@@ -345,6 +367,6 @@ the report. The report prints as a light document.
 ## Known limitations (Phase 04)
 
 - The room is live in the hero and the threshold; the debrief is a still. On phones the hero shows no room yet (phase 09).
-- Pages other than the homepage, the console, the report and the methodology are structural stubs until phase 07.
-- No MDX rendering yet. The loader returns the body; Phase 07 renders it.
+- Benefit, resource and glossary entries need MDX rendering once the first reviewed entry exists; until then, lists show their review state.
+- The contact rate limit is per server instance; a shared store (for example a Supabase table) would make it global.
 - No real content, reviewers or company details. All of these are supplied by MISSION 20.

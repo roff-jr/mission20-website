@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PageStub } from "@/components/layout/PageStub";
+import { EntriesInReview } from "@/components/content/EntriesInReview";
+import { PageHeader, PageSection } from "@/components/layout/PageHeader";
+import { TextLink } from "@/components/ui/TextLink";
+import { resourcesCopy } from "@/copy/pages";
 import { routes } from "@/config/routes";
 import { getResourceCategory, resourceCategories } from "@/config/taxonomy";
 
@@ -22,14 +25,18 @@ export default async function ResourceCategoryPage({ params }: PageProps<"/resou
   const category = getResourceCategory((await params).category);
   if (!category) notFound();
   return (
-    <PageStub
-      heading={category.title}
-      route={{
-        ...routes.resources,
-        path: `/resources/${category.id}`,
-        label: `${category.code} · ${category.title.toUpperCase()}`,
-        plan: ["Index entries in this category", "Filters", "Related console steps"],
-      }}
-    />
+    <>
+      <PageHeader
+        label={`${category.code} · ${routes.resources.label}`}
+        heading={category.title}
+        lead={resourcesCopy.categories[category.id]}
+        aside={<TextLink href={routes.resources.path}>All resources</TextLink>}
+      />
+      <div className="pt-20 pb-40">
+        <PageSection id="entries" heading="Guides, checklists and explainers">
+          <EntriesInReview code={`${category.code}-01…`} />
+        </PageSection>
+      </div>
+    </>
   );
 }

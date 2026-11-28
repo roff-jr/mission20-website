@@ -13,6 +13,7 @@ import { company } from "../src/config/company";
 import { disclaimers } from "../src/config/disclaimers";
 import { reviewRoleIds } from "../src/config/review";
 import { copyDecks } from "../src/copy";
+import { counsel } from "../src/copy/legal";
 import { collections, loadCollection, loadReviewers, type CollectionName } from "../src/lib/content/load";
 import { unverifiedSystems } from "../src/lib/content/publication";
 import { collectPlaceholders, PLACEHOLDER_TEXT_PATTERN } from "../src/lib/placeholder";
@@ -49,6 +50,13 @@ for (const deck of copyDecks) {
     if (!ok) blockers.push(`copy deck "${deck.deck}": not approved by a registered ${role} reviewer`);
   }
 }
+
+// 3c. Legal documents approved by qualified counsel.
+if (!counsel.approvedBy) blockers.push("legal documents: not approved by counsel (src/copy/legal.ts)");
+
+// 3d. The contact form needs its service in production.
+if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY)
+  blockers.push("env: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are not set (contact form)");
 
 // 4. Published content must not rely on unverified retirement systems.
 for (const name of Object.keys(collections) as CollectionName[]) {
