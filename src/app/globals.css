@@ -6,16 +6,24 @@
  * belongs in components. See docs/creative-direction.md.
  */
 @layer base {
+  /*
+   * The field: obsidian, never flat. A faint falloff of light from the upper
+   * right (light rule 2) and a film grain that sits behind content.
+   */
   html {
     color-scheme: dark;
     background-color: var(--color-obsidian);
+    background-image: radial-gradient(110% 60% at 100% 0%, rgb(216 218 214 / 0.035), transparent 70%);
+    background-repeat: no-repeat;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+    scrollbar-gutter: stable;
   }
 
   body {
+    position: relative;
     min-height: 100dvh;
-    background-color: var(--color-obsidian);
     color: var(--color-platinum);
     font-family: var(--font-body);
     font-size: 1rem;
@@ -24,6 +32,22 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     font-feature-settings: "kern";
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+
+  @media (forced-colors: active) {
+    body::before {
+      display: none;
+    }
   }
 
   ::selection {
@@ -76,6 +100,8 @@
 /* The page grid: 4 / 10 / 20 columns. Values come from tokens. */
 @utility page-grid {
   display: grid;
+  /* Explicit width: auto margins inside a flex column would otherwise shrink it. */
+  width: 100%;
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   column-gap: var(--grid-gutter);
   padding-inline: var(--grid-margin);
@@ -93,4 +119,62 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/*
+ * The opening (see src/components/ui/Opening.tsx). Closed = a hairline:
+ * top: the seam of a drawer · center: a horizontal line · slit: the logo's gap.
+ */
+.opening {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--duration-reveal) var(--ease-standard);
+}
+.opening-ui {
+  transition-duration: var(--duration-ui);
+}
+.opening[data-state="closed"][data-origin="top"] {
+  clip-path: inset(0 0 calc(100% - 1px) 0);
+}
+.opening[data-state="closed"][data-origin="center"] {
+  clip-path: inset(calc(50% - 0.5px) 0 calc(50% - 0.5px) 0);
+}
+.opening[data-state="closed"][data-origin="slit"] {
+  clip-path: inset(0 40% 0 40%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening {
+    transition: none;
+  }
+}
+
+/* Charts draw once when first seen (DrawOnView). */
+.chart-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--duration-data) var(--ease-standard);
+}
+[data-drawn="false"] .chart-draw {
+  stroke-dashoffset: 1;
+}
+/* Line charts reveal left to right, the opening turned on its side. */
+[data-drawn="false"] .chart-reveal {
+  clip-path: inset(0 100% 0 0);
+}
+.chart-reveal {
+  clip-path: inset(-5% -2% -5% 0);
+  transition: clip-path var(--duration-data) var(--ease-standard);
+}
+[data-drawn="false"] .chart-grow {
+  transform: scaleX(0);
+}
+.chart-grow {
+  transform-origin: left center;
+  transition: transform var(--duration-data) var(--ease-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-draw,
+  .chart-grow,
+  .chart-reveal {
+    transition: none;
+  }
 }

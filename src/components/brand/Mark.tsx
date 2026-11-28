@@ -19,6 +19,7 @@ export function Mark({ size = 24, title, className }: MarkProps) {
       aria-label={title}
       aria-hidden={title ? undefined : true}
       focusable="false"
+      overflow="visible"
     >
       <path fill="currentColor" d={markPath} />
     </svg>

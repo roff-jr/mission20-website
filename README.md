@@ -5,8 +5,9 @@ _Your Service. Your Benefits. Your Next Mission._
 The website for MISSION 20, an independent retirement-planning and
 financial-education platform for service members.
 
-**Status:** Phase 01 (architecture and creative direction). Pages are
-structural stubs. See `docs/` for the direction and decisions.
+**Status:** Phase 02 (design system). The living reference is at
+`/system` (development and preview deployments). Other pages are structural
+stubs. See `docs/` for the direction and decisions.
 
 ## Documents
 
@@ -36,17 +37,18 @@ The site runs at http://localhost:3000. Every variable is optional in local deve
 
 ## Commands
 
-| Command                 | Purpose                                                                                        |
-| ----------------------- | ---------------------------------------------------------------------------------------------- |
-| `npm run dev`           | Development server                                                                             |
-| `npm run build`         | Production build, then the launch gate                                                         |
-| `npm run check`         | Types, lint, formatting, unit tests, content and copy checks                                   |
-| `npm test`              | Unit tests                                                                                     |
-| `npm run test:e2e`      | Playwright smoke + accessibility suite (run `npm run build` first)                             |
-| `npm run generate`      | Regenerate theme CSS and favicon after editing `src/design/tokens.ts` or `src/design/brand.ts` |
-| `npm run check:content` | Validate content, publication policy and review dates                                          |
-| `npm run check:copy`    | Banned-phrase lint                                                                             |
-| `npm run launch:check`  | What still blocks launch                                                                       |
+| Command                   | Purpose                                                                                               |
+| ------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `npm run dev`             | Development server                                                                                    |
+| `npm run build`           | Production build, then the launch gate                                                                |
+| `npm run check`           | Types, lint, formatting, unit tests, content and copy checks                                          |
+| `npm test`                | Unit tests                                                                                            |
+| `npm run test:e2e`        | Playwright smoke + accessibility suite (run `npm run build` first)                                    |
+| `npm run generate`        | Regenerate theme CSS, outlined wordmark, logo SVGs and favicon after editing tokens or brand geometry |
+| `npm run generate:raster` | Re-render ICO/PNG icons (needs Chromium)                                                              |
+| `npm run check:content`   | Validate content, publication policy and review dates                                                 |
+| `npm run check:copy`      | Banned-phrase lint                                                                                    |
+| `npm run launch:check`    | What still blocks launch                                                                              |
 
 ## Deploying (Vercel)
 

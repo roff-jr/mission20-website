@@ -150,6 +150,7 @@ export const spacing = {
 export const breakpoint = {
   md: 600, // tablet
   lg: 1024, // laptop — the 20-column grid starts here
+  nav: 1200, // full navigation bar (six links + CTA need ~950px); menu sheet below
   xl: 1440, // desktop
   "2xl": 1920, // large desktop
 } as const;

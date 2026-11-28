@@ -1,6 +1,6 @@
 # MISSION 20 — Architecture
 
-Version 1.0 · Phase 01 · 28 NOV 2026
+Version 1.1, Phase 02, 28 NOV 2026
 
 This document records how the site is built and why. Decisions are numbered
 (ADR-nnn) so later phases can refer to them. When a decision changes, add a new
@@ -32,9 +32,12 @@ scripts/                    generate (tokens, icon), check-content, check-copy, 
 src/
   app/                      Routes (all static), sitemap, robots, manifest, icon
   components/
-    brand/                  Mark, Wordmark
-    layout/                 SiteHeader, SiteFooter, SkipLink, NavLink, PageStub
-    ui/                     Placeholder tokens (Phase 02 adds the full kit)
+    brand/                  Logo (all lockups), Mark, RoomDrawing
+    dataviz/                ChartFrame, GapBars, ReadinessBezel, RangeChart, DrawOnView
+    form/                   Field, inputs, currency, select, segmented radio, checkbox, error summary
+    layout/                 HeaderBar, MobileMenu, PhaseRail, SiteHeader, SiteFooter, MarginLog, PageStub, SkipLink
+    ui/                     Button, TextLink, Icon (+ set), MissionLabel, Status, TitleBlock, DateStamp,
+                            Panel, IndexEntry, Disclosure, Opening, Placeholder
   config/                   Everything that is business, legal or editorial policy
     business.ts             Regulatory status and the wording that depends on it
     company.ts              Company facts (placeholders until supplied)
@@ -45,7 +48,7 @@ src/
     routes.ts               Every page's path, title, description, nav label
     taxonomy.ts             Benefit and resource categories
     banned-phrases.ts       Copy lint rules
-  design/                   Tokens, brand geometry, fonts, contrast maths
+  design/                   Tokens, brand geometry, lockups, outlined wordmark, fonts, contrast maths
   lib/
     content/                Schemas, loader, publication policy, review state
     env/                    Environment schemas and server-only accessor
@@ -220,6 +223,33 @@ phrase is legitimate, so the reason is visible in review.
 
 ---
 
+### ADR-013 · Brand assets are generated from geometry and the font files
+
+The mark (`brand.ts`), lockup proportions and outlined wordmark
+(`outline.ts`, using fontkit on the committed Space Grotesk and Manrope files)
+are the only sources. `npm run generate` writes the outlined wordmark module,
+all 16 lockup SVGs in `public/brand/` and the adaptive favicon.
+`npm run generate:raster` renders the ICO and PNG icons in Chromium and
+encodes them as RGBA PNGs (Chromium's own encoder drops alpha for opaque
+images, and ICO readers require RGBA). Tests fail if any vector file is stale,
+if a pixel-fitted favicon edge lands off a whole pixel, or if gold appears as a
+logo colour. Logo SVGs use `overflow="visible"`: bounds are tight to the ink,
+and pixel snapping at fractional positions otherwise shaves the final "0".
+
+### ADR-014 · The design system page is a working document
+
+`/system` renders every real component with its rules. It is `noindex`,
+excluded from the sitemap, and returns 404 on production deployments
+(`VERCEL_ENV=production`), so it is available locally and on previews only. It
+is covered by the same end-to-end and axe checks as every other page.
+
+### ADR-015 · Only breakpoints that exist
+
+Tailwind's default `sm` breakpoint is removed (phones are the base layout).
+A test fails if any class uses `sm:`, because it would silently do nothing.
+Responsive dynamic class names are never built by string interpolation
+(Tailwind only generates classes it can read in the source).
+
 ## Quality gates
 
 | Command            | What it checks                                                                                                                                                                  |
@@ -229,10 +259,8 @@ phrase is legitimate, so the reason is visible in review.
 | `npm run test:e2e` | Every page on desktop and mobile: status, one H1, title, description, canonical, `lang`, security headers, axe WCAG 2.1 AA, no console errors; skip link; 404s; robots; sitemap |
 | Daily workflow     | Review dates (strict)                                                                                                                                                           |
 
-## Known limitations (Phase 01)
+## Known limitations (Phase 02)
 
-- Navigation, footer and page bodies are structural stubs. Phase 02 designs them.
-- Below 1024px the header offers a "Menu" link to the footer navigation; the
-  real menu sheet is Phase 02.
+- Page bodies (other than `/system`) are structural stubs until phases 03–07.
 - No MDX rendering yet. The loader returns the body; Phase 07 renders it.
 - No real content, reviewers or company details. All of these are supplied by MISSION 20.

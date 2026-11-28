@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { contrastRatio } from "./contrast";
-import { faviconSvg } from "./favicon";
 import { fluid, renderTokensCss } from "./render-tokens";
 import { color, contrastPairs, forbiddenTextPairs, type } from "./tokens";
 
@@ -42,11 +41,6 @@ describe("generated files", () => {
     expect(committed).toBe(renderTokensCss());
   });
 
-  it("app/icon.svg is up to date (run `npm run generate`)", () => {
-    const committed = readFileSync(join(__dirname, "../app/icon.svg"), "utf8");
-    expect(committed).toBe(faviconSvg());
-  });
-
   it("resets Tailwind's default palette, radii and shadows", () => {
     const css = renderTokensCss();
     for (const reset of [
@@ -57,5 +51,20 @@ describe("generated files", () => {
     ]) {
       expect(css).toContain(reset);
     }
+  });
+});
+
+describe("utility classes use only breakpoints that exist", () => {
+  it("never uses Tailwind's removed `sm` breakpoint (it would silently do nothing)", async () => {
+    const { readdirSync, readFileSync: read, statSync } = await import("node:fs");
+    const walk = (dir: string): string[] =>
+      readdirSync(dir).flatMap((n) => {
+        const p = join(dir, n);
+        return statSync(p).isDirectory() ? walk(p) : [p];
+      });
+    const offenders = walk(join(process.cwd(), "src"))
+      .filter((f) => f.endsWith(".tsx"))
+      .filter((f) => /(?:^|[\s"'`])(?:max-)?sm:[a-z[(-]/m.test(read(f, "utf8")));
+    expect(offenders).toEqual([]);
   });
 });

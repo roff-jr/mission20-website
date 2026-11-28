@@ -1,7 +1,8 @@
 # MISSION 20 — Creative Direction
 
-Version 1.0 · Phase 01 · 28 NOV 2026
-Status: approved direction, working document
+Version 1.1, Phase 02, 28 NOV 2026
+Status: approved direction, working document. The living reference is the
+design system page at `/system` (development and preview deployments).
 
 This is the reference for every design, copy, motion and 3D decision. When a
 decision isn't covered here, choose the option that is more credible, more
@@ -273,3 +274,55 @@ tests. A "no" means a revision before moving on.
 - stock icon sets used as-is
 - tickers, candlesticks, up-arrows, dollar icons, piggy banks
 - camouflage, insignia, flags, weapons, memorial symbolism
+- an uppercase eyebrow above every heading; `A · B · C` metadata strings;
+  "WORD — fragment" labels; arrows appended to buttons and links
+
+---
+
+## 12. Phase 02 decisions
+
+Made while building the design system, after reviewing the Phase 01 kit
+against the common tells of generated design. The brief's own words were kept
+exactly (obsidian, uppercase for mission labels and system states, sentence-case
+headlines); where the brief left a choice, it was spent on something specific to
+MISSION 20.
+
+| Decision                                        | Instead of                      | Why                                                                              |
+| ----------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------- |
+| Buttons and links in sentence case, no arrows   | Tracked uppercase CTAs with "→" | Uppercase stays rare and meaningful; arrows on every action are a template habit |
+| Metadata in a **title block** (labelled cells)  | Values joined with middle dots  | A real planning-document convention; easier to scan                              |
+| Mission labels only on the journey sequence     | An eyebrow above every heading  | Numbering and labels only where the content is a sequence                        |
+| Hairlines for structure and _the one line_ only | Rules between every row         | Avoids the broadsheet look; spacing does the separating                          |
+| Gold bullets removed from lists                 | Gold as decoration              | Gold is light that has landed (rule 4)                                           |
+| No reveal-on-scroll for ordinary content        | Fade-up on every section        | One opening per journey section at most; charts draw once                        |
+| Full navigation from 1200px, menu sheet below   | Squeezing six links into 1024px | Keeps the brief's labels whole and legible                                       |
+
+### Logo system
+
+| Lockup                                               | Use                                                          | Minimum    |
+| ---------------------------------------------------- | ------------------------------------------------------------ | ---------- |
+| Primary (mark + wordmark)                            | Navigation, footer, documents, the report                    | 120px wide |
+| Horizontal (+ hairline + "Plan Beyond the Uniform.") | Letterhead, report header, email                             | 240px wide |
+| Stacked (mark over wordmark)                         | Social covers, title pages, the footer                       | 72px wide  |
+| Symbol                                               | Favicon, app icon, avatars, watermarks; anything under 120px | 16px       |
+
+- Proportions: mark height 1.75 × the wordmark's cap height; one pillar width
+  between mark and wordmark; stacked lockup separated by one cap height. The
+  space between MISSION and 20 equals the mark's gap at lockup size.
+- Wordmark: Space Grotesk 500, +0.08em, outlined into vector paths from the
+  font file, so the logo never depends on a font loading.
+- Colourways: platinum on dark, obsidian on light, black, white. One colour
+  each. Never gold, never a gradient, never outlined, never with effects.
+- Favicon: pixel-fitted (16px: 5 | 2 | 5, 32px: 11 | 6 | 11) so vertical
+  edges land on whole pixels; the SVG favicon follows the browser's light or
+  dark theme.
+- Files: `public/brand/` (generated; see `npm run generate` and
+  `npm run generate:raster`).
+
+### Rules carried into Phase 04 (3D)
+
+- The top band of every scene frame stays dark (ceiling in shadow). The
+  transparent navigation bar sits over it and must stay legible.
+- The scene's composition follows the room drawings on `/system` §13: text on
+  columns 1–9, panel on 14–19, the figure small between them, light from the
+  upper right.

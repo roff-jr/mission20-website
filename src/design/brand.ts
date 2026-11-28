@@ -67,3 +67,55 @@ export function markSvg({
   const bg = background ? `<rect width="${size}" height="${size}" fill="${background}"/>` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">${bg}<path transform="translate(${padding} ${padding})" fill="${fill}" d="${markPath}"/></svg>`;
 }
+
+/**
+ * Lockup proportions, all relative to the wordmark's cap height.
+ * Tuned visually in Phase 02 (see docs/creative-direction.md §4).
+ */
+export const LOCKUP = {
+  /** Mark height in the horizontal lockups, as a multiple of cap height. */
+  markToCap: 1.75,
+  /** Space between mark and wordmark: one pillar width of the mark. */
+  markGap: PILLAR_WIDTH / MARK_GRID,
+  /** Stacked lockup: mark height as a multiple of cap height. */
+  stackedMarkToCap: 3,
+  /** Stacked lockup: vertical space between mark and wordmark, in cap heights. */
+  stackedGapCap: 1,
+  /** Smallest width for lockups with the wordmark (px). Below this, use the symbol. */
+  minLockupWidthPx: 120,
+  /** Letter spacing of the wordmark, in em. */
+  tracking: 0.08,
+  /** Wordmark weight on Space Grotesk's weight axis. */
+  weight: 500,
+} as const;
+
+/**
+ * Pixel-fitted mark for small raster sizes (favicons). Picks whole-pixel
+ * pillar and gap widths closest to the true 8 | 4 | 8 proportion, so the
+ * vertical edges land on pixel boundaries and stay sharp. The 45° cut is kept.
+ */
+export function pixelFitMark(size: number, minPadding: number) {
+  const available = size - minPadding * 2;
+  let best: { pillar: number; gap: number; error: number } | undefined;
+  for (let pillar = 1; pillar * 2 < available; pillar++) {
+    for (let gap = 1; pillar * 2 + gap <= available; gap++) {
+      const total = pillar * 2 + gap;
+      if ((size - total) % 2 !== 0) continue; // must centre on whole pixels
+      // Balance the true proportion against using the space available.
+      const error = Math.abs(gap / total - GAP_RATIO) + 0.3 * ((available - total) / available);
+      if (!best || error < best.error) best = { pillar, gap, error };
+    }
+  }
+  if (!best) throw new Error(`Cannot fit the mark in ${size}px with ${minPadding}px padding`);
+  const { pillar, gap } = best;
+  const total = pillar * 2 + gap;
+  const o = (size - total) / 2;
+  const left: Point[] = [
+    [o, o],
+    [o + pillar, o + pillar],
+    [o + pillar, o + total],
+    [o, o + total],
+  ];
+  const right: Point[] = left.map(([x, y]) => [size - x, y]);
+  return { size, pillar, gap, total, offset: o, path: `${toPath(left)}${toPath(right)}` };
+}

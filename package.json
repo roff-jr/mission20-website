@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build && tsx scripts/launch-gate.ts",
     "start": "next start",
-    "generate": "tsx scripts/generate-tokens.ts && tsx scripts/generate-icon.ts",
+    "generate": "tsx scripts/generate-tokens.ts && tsx scripts/generate-brand.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint",
     "format": "prettier --write .",
@@ -17,7 +17,8 @@
     "check:content": "tsx scripts/check-content.ts",
     "check:copy": "tsx scripts/check-copy.ts",
     "launch:check": "tsx scripts/launch-gate.ts",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run check:content && npm run check:copy"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run check:content && npm run check:copy",
+    "generate:raster": "tsx scripts/generate-brand-raster.ts"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -36,6 +37,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "fontkit": "^3.0.0",
     "playwright-core": "^1.63.0",
     "prettier": "^3.10.1",
     "tailwindcss": "4.3.3",
