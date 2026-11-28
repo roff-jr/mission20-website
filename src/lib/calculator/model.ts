@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 /**
  * The planning console's model. Plain, visible arithmetic: compound growth
@@ -13,34 +13,37 @@ import { z } from "zod";
  * added without a sourced, reviewed specification: README, ground rules.)
  */
 
-const money = z.number().finite().min(0).max(100_000_000);
+// zod/mini: the same validation at a fraction of the bundle (this runs in the browser).
+const money = (max: number) => z.number().check(z.minimum(0), z.maximum(max));
+const whole = (min: number, max: number) => z.int().check(z.minimum(min), z.maximum(max));
 
 export const answersSchema = z.object({
-  age: z.number().int().min(17).max(75),
-  yearsOfService: z.number().int().min(0).max(45),
-  retirementAge: z.number().int().min(17).max(80),
-  savings: money,
-  monthlyExpenses: money.max(1_000_000),
-  monthlyRetiredPay: money.max(1_000_000),
-  monthlyOtherIncome: money.max(1_000_000),
-  monthlyContribution: money.max(1_000_000),
+  age: whole(17, 75),
+  yearsOfService: whole(0, 45),
+  retirementAge: whole(17, 80),
+  savings: money(100_000_000),
+  monthlyExpenses: money(1_000_000),
+  monthlyRetiredPay: money(1_000_000),
+  monthlyOtherIncome: money(1_000_000),
+  monthlyContribution: money(1_000_000),
 });
 export type Answers = z.infer<typeof answersSchema>;
 
 /** The optional protection check (it feeds one readiness factor only). */
 export const protectionSchema = z.object({
-  emergencyMonths: z.number().min(0).max(60),
+  emergencyMonths: z.number().check(z.minimum(0), z.maximum(60)),
   lifeInsurance: z.enum(["yes", "no", "unsure"]),
   estateDocuments: z.enum(["yes", "no", "unsure"]),
   budget: z.enum(["yes", "rough", "no"]),
 });
 export type Protection = z.infer<typeof protectionSchema>;
 
+const rate = () => z.number().check(z.minimum(-0.05), z.maximum(0.12));
 export const assumptionsSchema = z.object({
   /** Annual real returns for the lower, base and higher scenarios. */
-  returns: z.tuple([z.number().min(-0.05).max(0.12), z.number().min(-0.05).max(0.12), z.number().min(-0.05).max(0.12)]),
+  returns: z.tuple([rate(), rate(), rate()]),
   /** The age the plan is tested to. */
-  horizon: z.number().int().min(70).max(105),
+  horizon: whole(70, 105),
 });
 export type Assumptions = z.infer<typeof assumptionsSchema>;
 

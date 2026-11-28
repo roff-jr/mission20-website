@@ -355,6 +355,18 @@ security on, no policies). Without the Supabase variables it says the service
 isn't connected and stores nothing; the launch gate requires them in
 production. The form keeps what the visitor typed when the server answers.
 
+### ADR-021 · Performance budgets are tests
+
+`tests/e2e/performance.spec.ts` measures the production build on desktop and
+phone: JavaScript downloaded by page load (under 190 KB gzipped; the homepage
+is about 160 KB), images at load (under 60 KB; the hero poster is about 9 KB),
+layout shift (under 0.02; measured 0) and largest contentful paint (under 2.5 s
+locally; measured about 0.2 s). The live 3D chunk must stay under 160 KB
+gzipped and is the only chunk carrying three.js. The planning console
+validates its saved state with `zod/mini` (the full Zod build cost 37 KB
+gzipped on the conversion path, and was prefetched from the homepage); server
+code keeps full Zod.
+
 ## Quality gates
 
 | Command            | What it checks                                                                                                                                                                                    |

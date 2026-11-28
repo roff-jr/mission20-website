@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { CONSOLE_KEY } from "@/lib/console-session";
 import { answersSchema, assumptionsSchema, defaultAssumptions, protectionSchema } from "./model";
 
@@ -8,10 +8,10 @@ import { answersSchema, assumptionsSchema, defaultAssumptions, protectionSchema 
  * damaged or old record is treated as partial answers, never trusted.
  */
 export const savedSchema = z.object({
-  answers: answersSchema.partial().default({}),
-  protection: protectionSchema.nullable().default(null),
-  assumptions: assumptionsSchema.default(defaultAssumptions),
-  completedAt: z.string().nullable().default(null),
+  answers: z._default(z.partial(answersSchema), {}),
+  protection: z._default(z.nullable(protectionSchema), null),
+  assumptions: z._default(assumptionsSchema, defaultAssumptions),
+  completedAt: z._default(z.nullable(z.string()), null),
 });
 export type Saved = z.infer<typeof savedSchema>;
 
@@ -25,7 +25,7 @@ export function readSaved(): Saved {
     const parsed = savedSchema.safeParse(data);
     if (parsed.success) return parsed.data;
     // Keep whatever answers are still valid.
-    const answers = answersSchema.partial().safeParse(data.answers);
+    const answers = z.partial(answersSchema).safeParse(data.answers);
     return { ...empty(), answers: answers.success ? answers.data : {} };
   } catch {
     return empty();
