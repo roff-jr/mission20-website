@@ -144,7 +144,7 @@ export function LogoSection() {
           {lockupVariants.map((v) => (
             <div key={v} className="flex flex-col justify-between gap-10 bg-obsidian p-8">
               <div className="flex min-h-28 items-center text-platinum">
-                <Logo variant={v} height={v === "stacked" ? 96 : v === "symbol" ? 64 : 40} />
+                <Logo fluid variant={v} height={v === "stacked" ? 96 : v === "symbol" ? 64 : 40} />
               </div>
               <div>
                 <p className="font-semibold text-platinum">{lockupUse[v].name}</p>
@@ -158,10 +158,10 @@ export function LogoSection() {
         <Specimen label="Light and dark applications">
           <div className="grid gap-px border border-hairline bg-hairline md:grid-cols-2">
             <div className="flex min-h-40 items-center justify-center bg-obsidian p-8 text-platinum">
-              <Logo variant="horizontal" height={36} />
+              <Logo fluid variant="horizontal" height={36} />
             </div>
             <div className="flex min-h-40 items-center justify-center bg-platinum p-8 text-obsidian">
-              <Logo variant="horizontal" height={36} />
+              <Logo fluid variant="horizontal" height={36} />
             </div>
           </div>
         </Specimen>
@@ -177,7 +177,7 @@ export function LogoSection() {
               ] as const
             ).map(([name, bg, fg]) => (
               <div key={name} className="p-6" style={{ background: bg, color: fg }}>
-                <Logo variant="stacked" height={64} />
+                <Logo fluid variant="stacked" height={64} />
                 <p className="mt-6 text-[0.8125rem]" style={{ color: fg, opacity: 0.75 }}>
                   {name}, {fg}
                 </p>

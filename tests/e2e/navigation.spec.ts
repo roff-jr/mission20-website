@@ -68,3 +68,14 @@ test("the design system's form demo validates and warns about sensitive numbers"
   await page.getByLabel("Message").fill("my number is 123-45-6789");
   await expect(page.getByText("This looks like a Social Security number")).toBeVisible();
 });
+
+test("the logo renders at full size in the header and footer at every width", async ({ page }) => {
+  for (const width of [390, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const header = await page.locator('header a[aria-label="MISSION 20, home"] svg').first().boundingBox();
+    const footer = await page.locator("footer svg").first().boundingBox();
+    expect(header?.width, `header logo at ${width}px`).toBeGreaterThan(120);
+    expect(footer?.width, `footer logo at ${width}px`).toBeGreaterThan(100);
+  }
+});

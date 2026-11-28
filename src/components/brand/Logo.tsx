@@ -6,6 +6,12 @@ type LogoProps = {
   height: number;
   /** Accessible name. Pass "" when the logo sits inside a link that has its own name. */
   title?: string;
+  /**
+   * Scale down to fit a container of known width (tiles, panels). Leave off
+   * inside shrink-to-fit parents such as links in a flex row, where a
+   * percentage max-width would collapse the logo.
+   */
+  fluid?: boolean;
   className?: string;
 };
 
@@ -13,7 +19,7 @@ type LogoProps = {
  * The MISSION 20 logo, rendered from the same geometry as the brand files in
  * public/brand. Inherits text colour, so it is monochrome by construction.
  */
-export function Logo({ variant = "primary", height, title, className }: LogoProps) {
+export function Logo({ variant = "primary", height, title, fluid, className }: LogoProps) {
   const lockup = getLockup(variant);
   const width = (lockup.width / lockup.height) * height;
   const name = title ?? lockup.label;
@@ -22,7 +28,7 @@ export function Logo({ variant = "primary", height, title, className }: LogoProp
       viewBox={`0 0 ${lockup.width} ${lockup.height}`}
       width={Math.round(width * 100) / 100}
       height={height}
-      className={className}
+      className={[fluid && "h-auto max-w-full", className].filter(Boolean).join(" ")}
       role={name ? "img" : undefined}
       aria-label={name || undefined}
       aria-hidden={name ? undefined : true}
