@@ -1,4 +1,4 @@
-import { RoomDrawing } from "@/components/brand/RoomDrawing";
+import { RoomStage } from "@/components/room/RoomStage";
 import { ButtonLink } from "@/components/ui/Button";
 import { MissionLabel } from "@/components/ui/MissionLabel";
 import { MissionPanel } from "@/components/ui/Status";
@@ -9,8 +9,9 @@ import { routes } from "@/config/routes";
 /**
  * 00 · Service. The visitor arrives in the planning room before first light.
  * Text on columns 1–9, the mission panel on 14–19, the figure small between
- * them. The room is the still tier until the 3D scene arrives (phase 04);
- * every word here is HTML, so nothing depends on the scene.
+ * them. The room is a still that the live scene replaces on capable devices
+ * (src/components/room/RoomStage.tsx); every word here is HTML, so nothing
+ * depends on the scene.
  */
 export function Hero() {
   return (
@@ -19,13 +20,11 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-32 pb-20 lg:pt-28"
     >
-      <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-20 hidden w-[80%] lg:block">
-        <RoomDrawing state="before" fit="cover" className="size-full text-platinum opacity-80" />
-      </div>
-      {/* Scrim from the text side only; on phones the whole scene steps back. */}
+      <RoomStage still="hero-before" priority className="absolute inset-0 -z-20 hidden lg:block" />
+      {/* Scrim from the text side only, so reading never depends on the scene. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 hidden lg:block lg:bg-linear-to-r lg:from-obsidian lg:from-35% lg:via-obsidian/80 lg:to-obsidian/5"
+        className="absolute inset-0 -z-10 hidden lg:block lg:bg-linear-to-r lg:from-obsidian/85 lg:from-25% lg:via-obsidian/45 lg:via-45% lg:to-transparent lg:to-60%"
       />
       <div
         aria-hidden="true"

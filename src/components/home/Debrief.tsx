@@ -1,4 +1,4 @@
-import { RoomDrawing } from "@/components/brand/RoomDrawing";
+import { RoomStill } from "@/components/room/RoomStill";
 import { ButtonLink } from "@/components/ui/Button";
 import { MissionLabel } from "@/components/ui/MissionLabel";
 import { SuppliedText } from "@/components/ui/Placeholder";
@@ -8,8 +8,8 @@ import { routes } from "@/config/routes";
 import { debrief } from "@/copy/home";
 
 /**
- * Debrief. The same room as the hero, now in daylight: the journey's
- * bookend. The status board reads complete; the second of the site's two
+ * Debrief. The same room as the hero, from the same place, now in daylight:
+ * the journey's bookend. The figure has gone through the opening. The status board reads complete; the second of the site's two
  * uppercase statements; one gold action.
  */
 export function Debrief() {
@@ -19,12 +19,12 @@ export function Debrief() {
       aria-labelledby="debrief-heading"
       className="relative isolate flex min-h-[90svh] items-center overflow-hidden py-28"
     >
-      <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-20 hidden w-[72%] lg:block">
-        <RoomDrawing state="daylight" fit="cover" className="size-full text-platinum" />
+      <div aria-hidden="true" className="absolute inset-0 -z-20 hidden lg:block">
+        <RoomStill id="debrief-daylight" />
       </div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 hidden lg:block lg:bg-linear-to-r lg:from-obsidian lg:from-30% lg:via-obsidian/60 lg:to-transparent"
+        className="absolute inset-0 -z-10 hidden lg:block lg:bg-linear-to-r lg:from-obsidian/90 lg:from-25% lg:via-obsidian/55 lg:via-45% lg:to-transparent lg:to-62%"
       />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-48 bg-linear-to-b from-dawn to-transparent" />
 

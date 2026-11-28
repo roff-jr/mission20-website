@@ -1,4 +1,6 @@
 import { RoomDrawing, type RoomState } from "@/components/brand/RoomDrawing";
+import { RoomStill } from "@/components/room/RoomStill";
+import type { StillId } from "@/3d/stills";
 import { Logo } from "@/components/brand/Logo";
 import { GapBars } from "@/components/dataviz/GapBars";
 import { RangeChart, type Scenario } from "@/components/dataviz/RangeChart";
@@ -194,24 +196,28 @@ export function MotionSection() {
   );
 }
 
-const roomStates: Array<{ state: RoomState; name: string; text: string }> = [
+const roomStates: Array<{ state: RoomState; still: StillId; name: string; text: string }> = [
   {
     state: "before",
+    still: "hero-before",
     name: "Before first light",
     text: "Hero, briefing, vault. A pendant over the table, a hairline of pale light in the far wall.",
   },
   {
     state: "working",
+    still: "working",
     name: "Working light",
     text: "Readiness to investment. The plan is drawn on the table; the scene steps back behind the interface.",
   },
   {
     state: "first-light",
+    still: "threshold-wide",
     name: "First light",
     text: "The threshold. The slit opens and light comes across the floor. The figure stands at the opening.",
   },
   {
     state: "daylight",
+    still: "debrief-daylight",
     name: "Daylight",
     text: "The debrief. The same room, open and evenly lit. The plan reads complete.",
   },
@@ -223,14 +229,14 @@ export function RoomSection() {
       id="room"
       number="13"
       title="The room: 3D and interface"
-      intro="One planning room and the view beyond it, in four states of light. The scene sets the mood and the progress; the interface carries every word and number. If the 3D never loads, nothing is lost. These line drawings fix the composition, scale and light that the rendered scene (phase 04) will follow."
+      intro="One planning room and the view beyond it, in four states of light, built entirely in code (src/3d/). The scene sets the mood and the progress; the interface carries every word and number. Capable devices get the live scene; everyone else gets these stills of the same scene, rendered by npm run render:stills. If WebGL never loads, nothing is lost."
     >
       <div className="grid gap-16">
         <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
           {roomStates.map((r) => (
             <figure key={r.state}>
-              <div className="border border-hairline">
-                <RoomDrawing state={r.state} className="block h-auto w-full text-platinum" />
+              <div className="aspect-[16/9] overflow-hidden border border-hairline">
+                <RoomStill id={r.still} sizes="(min-width: 1024px) 40vw, 100vw" />
               </div>
               <figcaption className="mt-3">
                 <span className="font-semibold text-platinum">{r.name}.</span>{" "}
@@ -240,10 +246,22 @@ export function RoomSection() {
           ))}
         </div>
 
+        <Specimen label="Line drawings: the diagrams the scene was composed from">
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+            {roomStates.map((r) => (
+              <div key={r.state} className="border border-hairline">
+                <RoomDrawing state={r.state} title={r.name} className="block h-auto w-full text-platinum" />
+              </div>
+            ))}
+          </div>
+        </Specimen>
+
         <Specimen label="Composition study: the hero, before first light">
           <div className="@container relative aspect-[16/9] overflow-hidden border border-hairline">
-            <RoomDrawing state="before" className="absolute inset-0 h-full w-full text-platinum" />
-            <div className="absolute inset-y-0 left-0 w-[62%] bg-linear-to-r from-obsidian via-obsidian/85 to-transparent" />
+            <div className="absolute inset-0">
+              <RoomStill id="hero-before" sizes="(min-width: 1024px) 70vw, 100vw" />
+            </div>
+            <div className="absolute inset-y-0 left-0 w-[62%] bg-linear-to-r from-obsidian/85 via-obsidian/45 to-transparent" />
             <div className="absolute top-[14%] left-[5%] w-[44%]">
               <MissionLabel name="Active service" className="text-[1.6cqw]" />
               <p className="mt-[1.5cqw] font-display text-[4.2cqw] leading-[1.02] font-medium tracking-[-0.02em] text-platinum">

@@ -1,12 +1,13 @@
 import { useId } from "react";
 import { GAP_RATIO } from "@/design/brand";
+import { figurePath } from "@/design/figure";
 
 /**
  * The planning room as a one-point perspective line drawing: the long table,
  * the low pendant, the map cabinet on the left wall, the far wall with its
  * slit, and a figure at architectural scale. Four lighting states, matching
- * the 3D scene (docs/creative-direction.md §5). Phase 04 replaces this with
- * the rendered scene; the composition and proportions carry over.
+ * the 3D scene (docs/creative-direction.md §5). The rendered room
+ * (src/3d/) replaced it on the homepage; it remains the diagram on /system.
  */
 export type RoomState = "before" | "working" | "first-light" | "daylight";
 
@@ -25,16 +26,12 @@ const pt = ([x, y]: [number, number]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
 const poly = (pts: Array<[number, number]>) => `M${pts.map(pt).join("L")}Z`;
 const seg = (a: [number, number], b: [number, number]) => `M${pt(a)}L${pt(b)}`;
 
-/** Figure outline on a 100-unit height, centred on x = 50. Back view, neutral, featureless. */
-const FIGURE =
-  "M46 16L36.5 20L33.5 26L32.5 54L35.5 55L37.5 31L39 52L40 94L39 100L47 100L48.5 58L51.5 58L53 100L61 100L60 94L61 52L62.5 31L64.5 55L67.5 54L66.5 26L63.5 20L54 16Z";
-
+/** The shared figure (src/design/figure.ts): 100 units tall, centred on x = 50, seen from behind. */
 function Figure({ x, base, height, className }: { x: number; base: number; height: number; className?: string }) {
   const s = height / 100;
   return (
     <g transform={`translate(${x - 50 * s} ${base - height}) scale(${s})`} className={className}>
-      <circle cx="50" cy="8.5" r="6.5" />
-      <path d={FIGURE} />
+      <path d={figurePath} fillRule="evenodd" />
     </g>
   );
 }
@@ -52,7 +49,13 @@ export function RoomDrawing({
   fit?: "contain" | "cover";
 }) {
   const id = useId().replace(/:/g, "");
-  const opening = { before: GAP_RATIO * 0.32, working: GAP_RATIO * 0.32, "first-light": 0.42, daylight: 1 }[state];
+  // Closed: a slit. Open: the mark's proportion, pillar 8 | gap 4 | pillar 8 (as in the 3D scene).
+  const opening = {
+    before: GAP_RATIO * 0.32,
+    working: GAP_RATIO * 0.32,
+    "first-light": GAP_RATIO,
+    daylight: GAP_RATIO,
+  }[state];
   const lit = state === "first-light" || state === "daylight";
 
   // Room box
@@ -137,8 +140,8 @@ export function RoomDrawing({
             d={poly([
               [slitX, farBL[1]],
               [slitX + slitW, farBL[1]],
-              [VP.x + (slitW / FAR) * (state === "daylight" ? 0.62 : 0.5), H],
-              [VP.x - (slitW / FAR) * (state === "daylight" ? 0.62 : 0.5), H],
+              [VP.x + (slitW / FAR) * 0.62, H],
+              [VP.x - (slitW / FAR) * 0.62, H],
             ])}
             fill="var(--color-gold)"
             fillOpacity={state === "daylight" ? 0.07 : 0.11}

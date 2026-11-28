@@ -21,18 +21,24 @@ ADR that supersedes the old one rather than editing history.
 | End-to-end   | Playwright 1.63 + axe-core                               | Desktop and mobile, against the production build      |
 | Hosting      | Vercel                                                   | Static output, security headers from `next.config.ts` |
 | Backend      | Supabase, only where needed                              | Contact requests (Phase 07). Nothing else in the MVP  |
-| Later phases | Three.js + React Three Fiber (Phase 04), GSAP (Phase 05) | Not installed until needed                            |
+| 3D           | three.js 0.187 (plain WebGL renderer, no React renderer) | Live tier only, loaded on demand (ADR-017)            |
+| Later phases | GSAP (Phase 05)                                          | Not installed until needed                            |
 
 ## Directory map
 
 ```
 content/                    Benefits, resources, glossary (MDX) and reviewers.yaml
 docs/                       Creative direction, architecture, content workflow
-scripts/                    generate (tokens, icon), check-content, check-copy, launch-gate
+scripts/                    generate (tokens, icon), render-stills, generate-ltc, check-content, check-copy, launch-gate
 src/
+  3d/                       The room: dimensions, lighting states, camera shots, tiers, stills (pure data)
+    scene/                  The three.js rig, materials, procedural textures, shaders, the figure
+    RoomCanvas.tsx          The live scene (dynamic import, full and lite tiers only)
   app/                      Routes (all static), sitemap, robots, manifest, icon
+    render/room/            Stills renderer (development and previews only)
   components/
-    brand/                  Logo (all lockups), Mark, RoomDrawing
+    brand/                  Logo (all lockups), Mark, RoomDrawing (diagram)
+    room/                   RoomStill (picture), RoomStage (poster, then the live scene)
     dataviz/                ChartFrame, GapBars, ReadinessBezel, RangeChart, DrawOnView
     form/                   Field, inputs, currency, select, segmented radio, checkbox, error summary
     layout/                 HeaderBar, MobileMenu, PhaseRail, SiteHeader, SiteFooter, MarginLog, PageStub, SkipLink
@@ -48,17 +54,17 @@ src/
     routes.ts               Every page's path, title, description, nav label
     taxonomy.ts             Benefit and resource categories
     banned-phrases.ts       Copy lint rules
-  design/                   Tokens, brand geometry, lockups, outlined wordmark, fonts, contrast maths
+  design/                   Tokens, brand geometry, the figure, lockups, outlined wordmark, fonts, contrast maths
   lib/
     content/                Schemas, loader, publication policy, review state
     env/                    Environment schemas and server-only accessor
     security/               Security headers
     seo/                    Metadata helpers
+  stores/                   The journey store (lighting position, camera shot); phase 05 drives it
 tests/e2e/                  Playwright smoke suite
 ```
 
-Phases 04–06 add `src/3d/`, `src/stores/` and `src/lib/calculator/` as described
-in the proposal. They are not created empty ahead of time.
+Phase 06 adds `src/lib/calculator/`. It is not created empty ahead of time.
 
 ---
 
@@ -259,17 +265,61 @@ blocks production until registered reviewers in every role have approved.
 Visitor answers in the planning console stay in `sessionStorage` (this tab
 only), never in URLs, analytics or requests (`src/lib/console-session.ts`).
 
+### ADR-017 · The room: three tiers, one scene, no React renderer
+
+**Tiers.** `src/3d/tier.ts` gives each device one of three versions of the
+same room: **full** (live, up to 2× density, multisampling, 2048 shadow
+maps), **lite** (live at 1×, 1024 shadow maps) or **still** (pre-rendered
+images). Stills go to reduced motion, Save-Data, viewports under 1024px, no
+WebGL 2, a performance-caveat context, any software renderer (SwiftShader,
+llvmpipe) and devices with 2 GB or 2 cores or fewer. Cheap signals are read
+first, so a device that gets stills never creates a WebGL context. `?tier=`
+forces a tier (tests, the stills renderer).
+
+**One scene.** The live canvas and the stills come from the same code
+(`src/3d/scene/rig.ts`). `npm run render:stills` renders each still in headless
+Chromium through `/render/room` (development and previews only), at 2×
+supersampling, then encodes AVIF and WebP with sharp. The outputs are committed
+and tested: they exist at every width, stay under budget, and keep the top 10%
+of the frame dark enough for the navigation (measured luminance).
+
+**Handoff.** `RoomStage` always renders the still first (the hero's is the LCP
+image, about 9 KB). On the live tiers it loads the scene after the page is
+idle and the stage is on screen, then fades the canvas in over the still once
+the canvas has drawn a complete frame. Both are the same shot: camera
+framing is computed as `object-fit: cover` of a reference frame
+(`coverFraming`), so the handoff changes fidelity, not the picture. A lost or
+failed context reveals the still underneath.
+
+**No React renderer.** React Three Fiber was planned (Phase 01). Measured, its
+`<Canvas>` registers the whole three.js namespace, which defeats
+tree-shaking: the 3D chunk was 352 KB gzipped. The room is a fixed scene
+built in code, so it needs no JSX scene graph; a plain `WebGLRenderer` and
+the rig bring it to 145 KB gzipped (119 KB brotli). The area-light lookup
+tables (315 KB of numbers in three's JavaScript) are fetched as a 64 KB
+half-float binary instead (`public/room/ltc.bin`, `npm run generate:ltc`,
+byte-checked against three's tables in tests). Nothing three.js-related loads
+on the still tier.
+
+**Rendering.** AgX tone mapping, PCF soft shadows from the one key light,
+area lights for the opening and the pendant, procedural textures (plaster,
+concrete with saw-cut joints) and occlusion strips where surfaces meet. No
+post-processing library: grain and vignette stay in CSS. The canvas renders
+on demand only (when the journey changes or it resizes), so an idle room
+costs nothing. The camera never tilts; composition uses lens shift.
+
 ## Quality gates
 
-| Command            | What it checks                                                                                                                                                                  |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run check`    | Types, lint, formatting, unit tests, content, copy                                                                                                                              |
-| `npm run build`    | Production build, then the launch gate (report or strict)                                                                                                                       |
-| `npm run test:e2e` | Every page on desktop and mobile: status, one H1, title, description, canonical, `lang`, security headers, axe WCAG 2.1 AA, no console errors; skip link; 404s; robots; sitemap |
-| Daily workflow     | Review dates (strict)                                                                                                                                                           |
+| Command            | What it checks                                                                                                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check`    | Types, lint, formatting, unit tests, content, copy                                                                                                                                                |
+| `npm run build`    | Production build, then the launch gate (report or strict)                                                                                                                                         |
+| `npm run test:e2e` | Every page on desktop and mobile: status, one H1, title, description, canonical, `lang`, security headers, axe WCAG 2.1 AA, no console errors; skip link; 404s; robots; sitemap; the room's tiers |
+| Daily workflow     | Review dates (strict)                                                                                                                                                                             |
 
-## Known limitations (Phase 02)
+## Known limitations (Phase 04)
 
-- The homepage is complete without WebGL (phase 03); the room appears as line drawings until the 3D scene (phases 04–05). Other page bodies are structural stubs until phases 06–07.
+- The room is live in the hero only; the threshold and debrief use stills until the scroll system (phase 05) drives one scene through the journey. On phones the hero shows no room yet (phase 09).
+- Other page bodies are structural stubs until phases 06–07.
 - No MDX rendering yet. The loader returns the body; Phase 07 renders it.
 - No real content, reviewers or company details. All of these are supplied by MISSION 20.

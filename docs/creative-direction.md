@@ -326,3 +326,35 @@ MISSION 20.
 - The scene's composition follows the room drawings on `/system` §13: text on
   columns 1–9, panel on 14–19, the figure small between them, light from the
   upper right.
+
+---
+
+## 13. Phase 04 decisions: the room as built
+
+The scene follows §5 and the Phase 02 rules above. Where building it forced a
+choice, the choice went to the real-room test (§10).
+
+| Decision                                                                       | Instead of                             | Why                                                                                                         |
+| ------------------------------------------------------------------------------ | -------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| The opening widens to the mark's proportion exactly: wall 8, opening 4, wall 8 | The drawings' wider "daylight" opening | The far wall becomes the logo at architectural scale without drawing it (§2: the proportion is fixed)       |
+| The table stands off the room's axis, to the left                              | A centred, symmetrical corridor        | Light from the upper right then crosses the table (§5), and the pendant never hangs in front of the opening |
+| A level camera with lens shift for every shot                                  | Tilting the camera to compose          | Verticals stay vertical, as in architectural photography; it reads as a photograph of a room, not a game    |
+| The figure stands against the edge of the slit at night                        | Lit from the front                     | It reads as a silhouette at the brief's scale; lit flat, it read as a cut-out                               |
+| No figure in daylight: it has gone through the opening                         | The figure at the threshold again      | The debrief is the same room from the same place; the change is the light and the empty doorway             |
+| Standing-height table on steel trestles, no chairs                             | Slab legs; chairs                      | Slab legs read as a block; any chair risks the empty-place-setting reading (§6)                             |
+| Polished concrete with saw-cut joints; mineral plaster                         | Untextured surfaces                    | Flat CG surfaces are the clearest tell of a generated scene; the floor's reflections carry the light        |
+| The beyond is haze, ground receding into it, one hairline horizon              | A sky, a landscape, a sun              | Distance, not a place (§1, rule 5); nothing in it can be mistaken for a sunrise                             |
+| Gold appears only on the display (the plan) and as light                       | Gold objects or fittings               | Gold is light that has landed (§1, rule 4)                                                                  |
+
+**Composition, checked by tests** (`src/3d/scene-data.test.ts`, `src/3d/stills.test.ts`):
+in the hero the opening falls between the text and the panel (52–64% of the
+width) with the figure just left of it; the figure is at most about a sixth of
+the frame height (≤ 17.5%) in every shot that shows it; the top 10% of every
+still stays near obsidian so the navigation over it is legible.
+
+**Four states** (`src/3d/lighting.ts`): before first light (the pendant, a cool
+slit, the plan dark); working light (neutral, the plan drawn, contour lines at
+6%); first light (the opening at 4/20, warm light from the upper right across
+the table and floor, the figure in the opening); daylight (even, the plan
+complete, the doorway empty). Positions between states blend; the figure never
+moves between places, it steps out of one before it appears in the other.
