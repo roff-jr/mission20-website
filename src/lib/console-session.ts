@@ -7,18 +7,31 @@ export const CONSOLE_KEY = "m20.console.v1";
 
 export type ConsoleAnswers = { age?: number };
 
-export function readConsole(): ConsoleAnswers {
+type Stored = { answers?: ConsoleAnswers & Record<string, unknown> } & Record<string, unknown>;
+
+function readStored(): Stored {
   try {
     const raw = window.sessionStorage.getItem(CONSOLE_KEY);
-    return raw ? (JSON.parse(raw) as ConsoleAnswers) : {};
+    const data = raw ? (JSON.parse(raw) as Stored) : {};
+    return typeof data === "object" && data ? data : {};
   } catch {
     return {};
   }
 }
 
+/** The homepage's view of the record (the full console lives in src/lib/calculator/session.ts). */
+export function readConsole(): ConsoleAnswers {
+  const age = readStored().answers?.age;
+  return typeof age === "number" ? { age } : {};
+}
+
 export function writeConsole(answers: ConsoleAnswers): void {
   try {
-    window.sessionStorage.setItem(CONSOLE_KEY, JSON.stringify({ ...readConsole(), ...answers }));
+    const stored = readStored();
+    window.sessionStorage.setItem(
+      CONSOLE_KEY,
+      JSON.stringify({ ...stored, answers: { ...(stored.answers ?? {}), ...answers } }),
+    );
   } catch {
     // Storage unavailable (private mode, blocked): the console still works for this page view.
   }

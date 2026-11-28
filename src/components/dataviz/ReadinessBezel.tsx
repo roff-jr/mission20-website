@@ -2,7 +2,8 @@ import { cx } from "@/lib/cx";
 import { ChartFrame } from "./ChartFrame";
 import { DrawOnView } from "./DrawOnView";
 
-export type Factor = { name: string; description: string; score: number };
+/** score is null when the visitor skipped the question that feeds it. */
+export type Factor = { name: string; description: string; score: number | null };
 
 /** Words, not numbers: a precise score would imply a validated assessment. */
 export function levelFor(score: number): "Limited" | "Developing" | "Solid" | "Strong" {
@@ -32,22 +33,26 @@ function arc(start: number, end: number, r: number) {
  * Retirement readiness as an instrument bezel: fine ticks around the edge,
  * six factor arcs clockwise from the top, and a band word in the centre.
  */
+const NOT_ANSWERED = "Not answered";
+const level = (score: number | null) => (score === null ? NOT_ANSWERED : levelFor(score));
+
 export function ReadinessBezel({ factors, band, note }: { factors: readonly Factor[]; band: string; note?: string }) {
   const ticks = Array.from({ length: 120 }, (_, i) => i * 3);
+  const answered = factors.filter((f): f is Factor & { score: number } => f.score !== null);
   return (
     <ChartFrame
       summary={
         <>
           Readiness reads <strong className="font-semibold">{band.toLowerCase()}</strong>. Strongest:{" "}
-          {[...factors].sort((a, b) => b.score - a.score)[0].name.toLowerCase()}. Most room to improve:{" "}
-          {[...factors].sort((a, b) => a.score - b.score)[0].name.toLowerCase()}.
+          {[...answered].sort((a, b) => b.score - a.score)[0]?.name.toLowerCase()}. Most room to improve:{" "}
+          {[...answered].sort((a, b) => a.score - b.score)[0]?.name.toLowerCase()}.
         </>
       }
       note={note}
       table={{
         caption: "Retirement readiness by factor",
         columns: ["Factor", "Level"],
-        rows: factors.map((f) => [f.name, levelFor(f.score)]),
+        rows: factors.map((f) => [f.name, level(f.score)]),
       }}
     >
       <div className="grid items-center gap-10 md:grid-cols-[minmax(0,18rem)_1fr]">
@@ -73,7 +78,7 @@ export function ReadinessBezel({ factors, band, note }: { factors: readonly Fact
             {factors.map((f, i) => {
               const start = i * SPAN + GAP / 2;
               const end = start + SPAN - GAP;
-              const filled = start + (end - start) * Math.max(0, Math.min(1, f.score));
+              const filled = start + (end - start) * Math.max(0, Math.min(1, f.score ?? 0));
               return (
                 <g key={f.name}>
                   <path
@@ -83,7 +88,7 @@ export function ReadinessBezel({ factors, band, note }: { factors: readonly Fact
                     strokeWidth={6}
                     className="text-platinum/10"
                   />
-                  {f.score > 0 && (
+                  {(f.score ?? 0) > 0 && (
                     <path
                       d={arc(start, filled, R)}
                       fill="none"
@@ -111,8 +116,13 @@ export function ReadinessBezel({ factors, band, note }: { factors: readonly Fact
               <div>
                 <p className="flex items-baseline justify-between gap-3">
                   <span className="font-semibold text-platinum">{f.name}</span>
-                  <span className={cx("text-[0.8125rem]", f.score < 0.35 ? "text-amber" : "text-silver")}>
-                    {levelFor(f.score)}
+                  <span
+                    className={cx(
+                      "text-[0.8125rem]",
+                      f.score !== null && f.score < 0.35 ? "text-amber" : "text-silver",
+                    )}
+                  >
+                    {level(f.score)}
                   </span>
                 </p>
                 <p className="mt-1 text-[0.875rem] text-silver">{f.description}</p>

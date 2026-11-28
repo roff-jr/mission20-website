@@ -199,3 +199,27 @@
     animation: none;
   }
 }
+
+/* The retirement report prints as a light document: no field, no navigation. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: #fff;
+    color: #111;
+  }
+  body::before,
+  header,
+  footer:not([data-report] footer),
+  nav,
+  [data-journey-rail] {
+    display: none !important;
+  }
+  main * {
+    color: #111 !important;
+    border-color: #bbb !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}

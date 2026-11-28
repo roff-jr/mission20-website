@@ -63,7 +63,7 @@ src/
 tests/e2e/                  Playwright smoke suite
 ```
 
-Phase 06 adds `src/lib/calculator/`. It is not created empty ahead of time.
+`src/lib/calculator/` holds the planning console's model, readiness rules and session storage (phase 06).
 
 ---
 
@@ -319,6 +319,20 @@ it scrolls away; the threshold's opening widens from the slit to 4/20 and first
 light arrives as the frame reaches the middle of the screen. Stills and
 reduced motion keep the one-time CSS opening.
 
+### ADR-019 · The planning console calculates nothing it can't show
+
+The console (`src/lib/calculator/`) is plain arithmetic in today's dollars
+with real (after-inflation) returns: compound growth until the planned
+retirement age, then a level withdrawal covering the monthly gap. Three return
+scenarios run side by side and can be changed. Military retired pay is never
+calculated: the visitor enters it from an official estimate (no benefit
+formula without a sourced, reviewed specification). Readiness is six simple,
+published rules, shown only as words. Every rule is written out on
+`/methodology`, which also shows the copy's review status. Answers are
+validated with Zod on every read, live only in this tab's `sessionStorage`
+(never URLs, analytics or requests) and can be cleared from the console and
+the report. The report prints as a light document.
+
 ## Quality gates
 
 | Command            | What it checks                                                                                                                                                                                    |
@@ -331,6 +345,6 @@ reduced motion keep the one-time CSS opening.
 ## Known limitations (Phase 04)
 
 - The room is live in the hero and the threshold; the debrief is a still. On phones the hero shows no room yet (phase 09).
-- Other page bodies are structural stubs until phases 06–07.
+- Pages other than the homepage, the console, the report and the methodology are structural stubs until phase 07.
 - No MDX rendering yet. The loader returns the body; Phase 07 renders it.
 - No real content, reviewers or company details. All of these are supplied by MISSION 20.

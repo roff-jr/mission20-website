@@ -81,7 +81,9 @@ export function HeaderBar({
     };
   }, [preview]);
 
-  const label = sectionLabel(pathname, labels);
+  // One "you are here" at a time: on a page in the navigation, its underline says it.
+  const inNav = nav.some((item) => pathname === item.href || pathname.startsWith(`${item.href}/`));
+  const label = inNav ? undefined : sectionLabel(pathname, labels);
   const onCtaPage = pathname === cta.href;
 
   return (

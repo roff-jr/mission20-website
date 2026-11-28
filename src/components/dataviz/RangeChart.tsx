@@ -31,7 +31,10 @@ export function RangeChart({
   const n = base.values.length;
   const endAge = startAge + n - 1;
   const yMax = Math.max(...scenarios.flatMap((s) => s.values));
-  const niceMax = Math.ceil(yMax / 250_000) * 250_000;
+  // About five gridlines whatever the scale: 250K, 500K, 1M, 2M, 5M…
+  const step =
+    [100_000, 250_000, 500_000, 1_000_000, 2_000_000, 5_000_000, 10_000_000].find((s) => yMax / s <= 6) ?? 20_000_000;
+  const niceMax = Math.max(step, Math.ceil(yMax / step) * step);
   const x = (i: number) => (i / (n - 1)) * 100;
   const y = (v: number) => 100 - (Math.max(0, v) / niceMax) * 100;
   const path = (values: readonly number[]) =>
@@ -47,7 +50,7 @@ export function RangeChart({
     .map(([i, v]) => `L${x(i).toFixed(2)} ${y(v).toFixed(2)}`)
     .join("")}Z`;
   const ages = [low, base, high].map((s) => ({ s, age: depletionAge(s.values, startAge) }));
-  const yTicks = Array.from({ length: niceMax / 250_000 + 1 }, (_, i) => i * 250_000);
+  const yTicks = Array.from({ length: niceMax / step + 1 }, (_, i) => i * step);
   const xTicks = Array.from(
     { length: Math.floor((endAge - startAge) / 10) + 1 },
     (_, i) => Math.ceil(startAge / 10) * 10 + i * 10,

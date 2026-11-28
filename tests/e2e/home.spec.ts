@@ -67,7 +67,7 @@ test.describe("homepage journey", () => {
     await plan.getByRole("button", { name: "Continue" }).click();
     await expect(page).toHaveURL(/\/calculator$/);
     const stored = await page.evaluate(() => sessionStorage.getItem("m20.console.v1"));
-    expect(JSON.parse(stored ?? "{}")).toEqual({ age: 42 });
+    expect(JSON.parse(stored ?? "{}")).toMatchObject({ answers: { age: 42 } });
 
     // Coming back shows the answer already given, from this tab's storage only.
     await page.goBack();
