@@ -74,9 +74,14 @@ function walk(dir: string): string[] {
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
 }
-const appDir = join(process.cwd(), ".next/server/app");
-if (existsSync(appDir)) {
-  const pages = walk(appDir).filter((f) => f.endsWith(".html"));
+// Next.js writes prerendered pages to .next/server/app locally; on Vercel the
+// build may place them in Vercel's output instead. Look in both, and never
+// pass silently when there is nothing to scan.
+const outputDirs = [".next/server/app", ".vercel/output/static", ".vercel/output/functions"]
+  .map((d) => join(process.cwd(), d))
+  .filter((d) => existsSync(d));
+const pages = outputDirs.flatMap((d) => walk(d)).filter((f) => f.endsWith(".html"));
+if (pages.length) {
   // placeholder name -> pages that show it
   const shownOn = new Map<string, string[]>();
   for (const page of pages) {
@@ -88,15 +93,25 @@ if (existsSync(appDir)) {
     const found = new Set<string>();
     for (const m of html.matchAll(/data-placeholder="([^"]+)"/g)) found.add(m[1]);
     for (const m of visible.matchAll(PLACEHOLDER_TEXT_PATTERN)) found.add(m[0].slice(1, -1));
-    for (const name of found) shownOn.set(name, [...(shownOn.get(name) ?? []), relative(appDir, page)]);
+    const name = relative(process.cwd(), page).replace(/^\.next\/server\/app\//, "");
+    for (const p of found) shownOn.set(p, [...(shownOn.get(p) ?? []), name]);
   }
   for (const [name, onPages] of [...shownOn].sort()) {
     const where = onPages.length > 3 ? `${onPages.length} pages` : onPages.join(", ");
     blockers.push(`rendered [${name}] on ${where}`);
   }
-  notes.push(`${pages.length} prerendered pages scanned`);
+  notes.push(
+    `${pages.length} prerendered pages scanned (${outputDirs.map((d) => relative(process.cwd(), d)).join(", ")})`,
+  );
 } else {
-  notes.push("no build output found; run after `next build` to scan rendered pages");
+  // Say what is there, so the location can be added if a build layout changes.
+  const kinds = new Map<string, number>();
+  for (const f of outputDirs.flatMap((d) => walk(d))) {
+    const ext = f.includes(".") ? f.slice(f.lastIndexOf(".")) : "(none)";
+    kinds.set(ext, (kinds.get(ext) ?? 0) + 1);
+  }
+  const seen = [...kinds].map(([k, n]) => `${k} ${n}`).join(", ") || "nothing";
+  blockers.push(`rendered pages: no prerendered HTML found to scan for placeholders (found ${seen})`);
 }
 
 // 6. Production configuration.

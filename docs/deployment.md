@@ -15,10 +15,12 @@ every placeholder, so the site can be reviewed safely before launch.
 1. In Vercel, **Add New → Project** and import `roff-jr/mission20-website`.
 2. Framework preset: **Next.js**. Leave the build command as `npm run build`
    (it runs the launch gate after the build). Node version comes from `.nvmrc`.
-3. Until launch, set **Settings → Git → Production Branch** to a branch that
-   doesn't exist yet, for example `release`. Every push to `main` then makes a
-   preview deployment (report mode) instead of a production build that the
-   gate stops. At launch, create `release` from `main`.
+3. Until launch, skip production builds with **Settings → Git → Ignored Build
+   Step**, set to:
+   `if [ "$VERCEL_ENV" = "production" ]; then exit 0; else exit 1; fi`.
+   Pushes to `main` are then skipped instead of failing at the gate; previews
+   (any branch, or **Create Deployment** with `main` as a preview) build in
+   report mode. This is how the project is set up now.
 4. Add the environment variables below, per environment.
 
 | Variable                     | Production        | Preview                     | Notes                                                          |
@@ -64,8 +66,8 @@ list. In groups:
 
 1. `npm run launch:check` reports no blockers.
 2. Set `NEXT_PUBLIC_ALLOW_INDEXING=true` for Production.
-3. Create the `release` branch from `main` (or point the production branch back
-   at `main`). The production build runs the gate in strict mode.
+3. Clear the Ignored Build Step (Settings → Git) and redeploy `main`. The
+   production build runs the gate in strict mode.
 4. Add the domain in Vercel and follow its DNS instructions.
 5. After the first production deployment: submit the sitemap
    (`/sitemap.xml`) in search consoles, send a test contact message and check
