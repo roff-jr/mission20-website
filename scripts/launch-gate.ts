@@ -68,12 +68,6 @@ for (const name of Object.keys(collections) as CollectionName[]) {
 }
 
 // 5. Rendered pages must not show placeholders.
-function walk(dir: string): string[] {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name);
-    return statSync(path).isDirectory() ? walk(path) : [path];
-  });
-}
 // Next.js writes prerendered pages under .next (.next/server/app) locally. On
 // Vercel its build adapter may keep them elsewhere until the platform
 // collects them (/vercel/output, written after this script). Look everywhere
@@ -103,10 +97,19 @@ if (pages.length) {
     const found = new Set<string>();
     for (const m of html.matchAll(/data-placeholder="([^"]+)"/g)) found.add(m[1]);
     for (const m of visible.matchAll(PLACEHOLDER_TEXT_PATTERN)) found.add(m[0].slice(1, -1));
+    // One name per page, however many copies the build keeps of it.
     const name = page
       .replace(`${process.cwd()}/`, "")
-      .replace(/^(\.next\/server\/app|\.?\/?vercel\/output\/(static|functions))\//, "");
-    for (const p of found) shownOn.set(p, [...(shownOn.get(p) ?? []), name]);
+      .replace(/^\.next\/server\/route-cache\/[^/]+\/[^/]+\/\$\//, "")
+      .replace(
+        /^(\.next\/server\/(app|pages)|\.next\/output\/(static|functions)|\.?\/?vercel\/output\/(static|functions))\//,
+        "",
+      )
+      .replace(/\.prerender-fallback\.html$/, ".html");
+    for (const p of found) {
+      const list = shownOn.get(p) ?? [];
+      if (!list.includes(name)) shownOn.set(p, [...list, name]);
+    }
   }
   for (const [name, onPages] of [...shownOn].sort()) {
     const where = onPages.length > 3 ? `${onPages.length} pages` : onPages.join(", ");
