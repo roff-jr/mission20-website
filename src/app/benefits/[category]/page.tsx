@@ -31,10 +31,15 @@ export default async function BenefitCategoryPage({ params }: PageProps<"/benefi
   return (
     <>
       <PageHeader
-        label={`${category.code} · ${routes.benefits.label}`}
+        label={routes.benefits.label}
         heading={category.title}
         lead={c.intro}
-        aside={<TextLink href={routes.benefits.path}>All six drawers</TextLink>}
+        aside={
+          <>
+            <p className="type-data text-silver">{category.code}</p>
+            <TextLink href={routes.benefits.path}>All six drawers</TextLink>
+          </>
+        }
       />
       <div className="space-y-24 pt-20 pb-40">
         <PageSection id="ask" heading="Before the details: what to ask">

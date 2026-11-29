@@ -11,7 +11,8 @@ import { vault } from "@/copy/home";
  * files. Each opens from its seam, says what it covers and what to ask, and
  * is honest about its review status until the benefits reviewer signs it off.
  */
-export function Vault() {
+/** `heading` replaces the homepage heading where a page already says it (the benefits hub). */
+export function Vault({ heading = vault.heading }: { heading?: string } = {}) {
   return (
     <MarginLog
       id="understand"
@@ -19,7 +20,7 @@ export function Vault() {
       aside={<MissionLabel number={vault.number} name={vault.label} />}
     >
       <h2 id="vault-heading" className="type-h2">
-        {vault.heading}
+        {heading}
       </h2>
       <p className="type-lead mt-6 max-w-(--measure-lead) text-silver">{vault.lead}</p>
 

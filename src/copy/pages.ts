@@ -28,7 +28,7 @@ export const benefitsCopy = {
   configHeading: "What applies to you",
   config:
     "Benefits depend on your component (active, Guard or Reserve), your service history and the retirement system you serve under. Every entry says which of these it applies to, when it was last reviewed and where the details come from.",
-  vaultHeading: "The six drawers",
+  vaultHeading: "Six drawers, one for each part of a retirement.",
   categories: {
     "retirement-income": {
       intro:
@@ -99,6 +99,7 @@ export const benefitsCopy = {
 } as const;
 
 export const retirementPlanningCopy = {
+  stagesHeading: "The six stages.",
   lead: "Retirement isn't one decision. It's a sequence: understand what you've earned, see the gap, build the plan, then make the transition. Here is the whole sequence, and what to do when.",
   checklistsHeading: "What to do, and when",
   checklistsLead:
@@ -144,6 +145,7 @@ export const retirementPlanningCopy = {
 } as const;
 
 export const investmentPlanningCopy = {
+  stagesHeading: "Protect. Grow. Preserve. Distribute.",
   lead: "A simple way to think about money across a career in service and the years after it. Four stages, each with one job. This is general education, not advice about what you should buy or sell.",
   principlesHeading: "Principles that hold at every stage",
   principles: [
@@ -173,8 +175,9 @@ export const investmentPlanningCopy = {
 } as const;
 
 export const resourcesCopy = {
+  heading: "Briefing material, with every source shown.",
   lead: "Guides, checklists and explainers, each with its sources, the retirement systems it applies to and the date it was last reviewed.",
-  categoriesHeading: "Categories",
+  categoriesHeading: "Eight categories",
   glossaryLink: "Glossary of terms",
   categories: {
     "retirement-basics": "How military retirement works, in plain language.",

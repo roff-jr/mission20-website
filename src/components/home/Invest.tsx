@@ -30,7 +30,8 @@ const WITHDRAWALS = [790, 840, 890, 940, 990].map((x) => {
   return `M${x} ${y.toFixed(1)} V${(y + 22).toFixed(1)}`;
 });
 
-export function Invest() {
+/** `heading` replaces the homepage heading where a page already says it (investment planning). */
+export function Invest({ heading = invest.heading }: { heading?: string } = {}) {
   const stages = invest.stages;
   const { index, changed, tab, panel } = useTabs(stages.length);
   const stage = stages[index];
@@ -44,7 +45,7 @@ export function Invest() {
     >
       <div>
         <h2 id="invest-heading" className="type-h2 max-w-[20ch] text-balance">
-          {invest.heading}
+          {heading}
         </h2>
         <p className="type-lead mt-6 max-w-(--measure-lead) text-silver">{invest.lead}</p>
       </div>

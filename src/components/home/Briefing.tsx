@@ -12,7 +12,8 @@ import { cx } from "@/lib/cx";
  * the line is lit in gold up to the stage you are reading, the plan so far.
  * Tabs: arrow keys move between stages.
  */
-export function Briefing() {
+/** `heading` replaces the homepage heading where a page already says it (retirement planning). */
+export function Briefing({ heading = briefing.heading }: { heading?: string } = {}) {
   const stages = briefing.stages;
   const { index, changed, tab, panel } = useTabs(stages.length);
   const stage = stages[index];
@@ -21,7 +22,7 @@ export function Briefing() {
   return (
     <MarginLog id="briefing" aria-labelledby="briefing-heading" wide aside={<MissionLabel name={briefing.label} />}>
       <h2 id="briefing-heading" className="type-h2 max-w-[22ch] text-balance">
-        {briefing.heading.split(/(?<=\.)\s+/).map((sentence) => (
+        {heading.split(/(?<=\.)\s+/).map((sentence) => (
           <span key={sentence} className="block">
             {sentence}
           </span>

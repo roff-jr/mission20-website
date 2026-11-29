@@ -1,19 +1,38 @@
 import Link from "next/link";
+import type { Route } from "next";
+import { routes } from "@/config/routes";
+
+const ways = [
+  { path: routes.home.path, label: "The start" },
+  { path: routes.calculator.path, label: "The planning console" },
+  { path: routes.benefits.path, label: routes.benefits.navLabel },
+  { path: routes.resources.path, label: routes.resources.navLabel },
+] as const;
 
 export default function NotFound() {
   return (
-    <div className="page-grid gap-y-10 pt-24 pb-8 lg:pt-32">
-      <p className="type-label col-span-full text-silver lg:col-span-4">404 · Not found</p>
+    <div className="page-grid gap-y-10 pt-36 pb-28 lg:pt-44">
+      <div className="col-span-full space-y-2 lg:col-span-4">
+        <p className="type-label text-silver">Not found</p>
+        <p className="type-data text-silver">404</p>
+      </div>
       <div className="col-span-full lg:col-start-5 lg:col-end-17">
         <h1 className="type-h1">{"We couldn't find that page."}</h1>
         <p className="type-lead mt-8 max-w-(--measure-lead) text-silver">
-          It may have moved, or the address may be mistyped.
+          It may have moved, or the address may be mistyped. One of these may be what you were looking for.
         </p>
-        <p className="mt-10">
-          <Link href="/" className="text-platinum hover:decoration-gold">
-            Return to the start
-          </Link>
-        </p>
+        <ul className="mt-10 grid gap-3">
+          {ways.map((r) => (
+            <li key={r.path}>
+              <Link
+                href={r.path as Route}
+                className="text-platinum underline decoration-hairline-emphasis underline-offset-4 hover:decoration-gold"
+              >
+                {r.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

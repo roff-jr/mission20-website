@@ -15,7 +15,7 @@ export default function Page() {
     <>
       <PageHeader label={routes.retirementPlanning.label} heading={routes.retirementPlanning.title} lead={c.lead} />
       <div className="space-y-40 pt-24 pb-40">
-        <Briefing />
+        <Briefing heading={c.stagesHeading} />
         <Readiness />
         <Gap />
         <PageSection id="checklists" heading={c.checklistsHeading} lead={c.checklistsLead} wide>

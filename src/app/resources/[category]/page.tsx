@@ -27,10 +27,15 @@ export default async function ResourceCategoryPage({ params }: PageProps<"/resou
   return (
     <>
       <PageHeader
-        label={`${category.code} · ${routes.resources.label}`}
+        label={routes.resources.label}
         heading={category.title}
         lead={resourcesCopy.categories[category.id]}
-        aside={<TextLink href={routes.resources.path}>All resources</TextLink>}
+        aside={
+          <>
+            <p className="type-data text-silver">{category.code}</p>
+            <TextLink href={routes.resources.path}>All resources</TextLink>
+          </>
+        }
       />
       <div className="pt-20 pb-40">
         <PageSection id="entries" heading="Guides, checklists and explainers">

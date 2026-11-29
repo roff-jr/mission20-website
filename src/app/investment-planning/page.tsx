@@ -13,7 +13,7 @@ export default function Page() {
     <>
       <PageHeader label={routes.investmentPlanning.label} heading={routes.investmentPlanning.title} lead={c.lead} />
       <div className="space-y-40 pt-24 pb-40">
-        <Invest />
+        <Invest heading={c.stagesHeading} />
         <PageSection id="principles" heading={c.principlesHeading} wide>
           <dl className="grid gap-x-12 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
             {c.principles.map((p) => (

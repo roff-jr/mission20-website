@@ -28,7 +28,7 @@ export default function Page() {
           </ul>
           <p className="mt-6 max-w-(--measure-body) text-[0.875rem] text-silver">{disclaimers.benefitsVerify.text}</p>
         </PageSection>
-        <Vault />
+        <Vault heading={benefitsCopy.vaultHeading} />
         <PageSection id="confirm" heading="Confirm with official sources">
           <div className="grid gap-16">
             <OfficialSources ids={["militaryPay", "dfas", "tricare", "va", "tsp", "militaryOneSource"]} />

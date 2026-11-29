@@ -19,7 +19,7 @@ export function IndexEntry({
   code: string;
   title: string;
   summary: string;
-  meta: ReadonlyArray<{ label: string; value: ReactNode }>;
+  meta?: ReadonlyArray<{ label: string; value: ReactNode }>;
 }) {
   return (
     <article className="group relative grid gap-x-6 gap-y-3 py-6 md:grid-cols-[5rem_1fr]">
@@ -38,7 +38,7 @@ export function IndexEntry({
           </Link>
         </h3>
         <p className="mt-2 max-w-(--measure-body) text-silver">{summary}</p>
-        <TitleBlock items={meta} columns={3} className="mt-4 max-w-xl" />
+        {meta && meta.length > 0 && <TitleBlock items={meta} columns={3} className="mt-4 max-w-xl" />}
       </div>
     </article>
   );
