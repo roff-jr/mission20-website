@@ -37,3 +37,27 @@ jobs:
 
       # Every page: status, structure, metadata, security headers, axe (WCAG 2.1 AA).
       - run: npm run test:e2e
+
+  cross-browser:
+    name: Firefox and WebKit
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - run: npx playwright install --with-deps firefox webkit
+
+      # The same suite on desktop Firefox and an iPhone (WebKit). Live-WebGL tests stay Chromium-only.
+      - run: npx playwright test --project=firefox --project=webkit-iphone --trace off
+        env:
+          E2E_ALL_BROWSERS: "1"

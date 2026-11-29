@@ -47,13 +47,13 @@ test.describe("the room", () => {
     expect(errors).toEqual([]);
   });
 
-  test("the threshold is art-directed: a closer crop on phones", async ({ page }, info) => {
+  test("the threshold is art-directed: a closer crop on phones", async ({ page }) => {
     await page.goto("/");
     const img = page.locator("#retire img");
     await img.scrollIntoViewIfNeeded();
     await expect(img).toHaveJSProperty("complete", true);
     const src = await img.evaluate((el: HTMLImageElement) => el.currentSrc);
-    expect(src).toMatch(info.project.name === "mobile" ? /threshold-tall/ : /threshold-wide/);
+    expect(src).toMatch(page.viewportSize()!.width < 600 ? /threshold-tall/ : /threshold-wide/);
   });
 
   test("the stills renderer is available outside production", async ({ page }, info) => {

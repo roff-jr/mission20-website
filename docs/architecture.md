@@ -367,6 +367,18 @@ validates its saved state with `zod/mini` (the full Zod build cost 37 KB
 gzipped on the conversion path, and was prefetched from the homepage); server
 code keeps full Zod.
 
+### ADR-022 · Supported browsers
+
+The current versions of Chrome, Edge, Firefox and Safari, on desktop and
+mobile, back to the baseline Tailwind CSS 4 and Next.js 16 need: Chrome and
+Edge 111, Safari 16.4, Firefox 128 (`color-mix()`, cascade layers,
+`@property`, `:has()`). Anything the site depends on degrades rather than
+breaks: AVIF falls back to WebP; Safari, which has no `requestIdleCallback`,
+loads the live room on a short timeout; no WebGL 2 means the stills.
+Chromium runs the whole suite locally and in CI; a second CI job runs it on
+desktop Firefox and an iPhone (WebKit) profile (`E2E_ALL_BROWSERS=1`).
+Live-WebGL tests stay on Chromium.
+
 ## Quality gates
 
 | Command            | What it checks                                                                                                                                                                                    |

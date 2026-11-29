@@ -3,6 +3,17 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = Number(process.env.E2E_PORT ?? 3100);
 
 /**
+ * Chromium runs everywhere. Firefox and WebKit (Safari's engine, on an iPhone
+ * profile) run in CI, where the browsers are installed: E2E_ALL_BROWSERS=1.
+ */
+const otherBrowsers = process.env.E2E_ALL_BROWSERS
+  ? [
+      { name: "firefox", use: { ...devices["Desktop Firefox"], viewport: { width: 1440, height: 900 } } },
+      { name: "webkit-iphone", use: { ...devices["iPhone 15"] } },
+    ]
+  : [];
+
+/**
  * Smoke tests against the production build (`npm run build` first).
  * Traces are off by default; run a failing test again with --trace on.
  */
@@ -16,6 +27,7 @@ export default defineConfig({
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
+    ...otherBrowsers,
   ],
   webServer: {
     command: `npx next start -p ${PORT}`,
