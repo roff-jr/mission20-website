@@ -5,18 +5,18 @@ _Your Service. Your Benefits. Your Next Mission._
 The website for MISSION 20, an independent retirement-planning and
 financial-education platform for service members.
 
-**Status:** Phase 04 (the 3D room). The homepage's room is a procedural
-three.js scene on capable desktops and pre-rendered stills of the same scene
-everywhere else (`docs/architecture.md`, ADR-017). The design system's living
-reference is at `/system` (development and preview deployments). Pages other
-than the homepage are structural stubs. See `docs/` for the direction and
-decisions.
+**Status:** all thirteen phases built. Production launch waits on what only
+MISSION 20 can supply: company facts, expert reviewers and their approvals,
+legal counsel and the contact service (`npm run launch:check`;
+[`docs/deployment.md`](docs/deployment.md)). The design system's living
+reference is at `/system` (development and preview deployments).
 
 ## Documents
 
 - [`docs/creative-direction.md`](docs/creative-direction.md): First Light, the visual language, voice and review tests
 - [`docs/architecture.md`](docs/architecture.md): stack, structure and architecture decisions
 - [`docs/content-workflow.md`](docs/content-workflow.md): how content is written, reviewed, published and updated
+- [`docs/deployment.md`](docs/deployment.md): Vercel, Supabase, what blocks launch and how to launch
 
 ## Requirements
 
@@ -56,6 +56,8 @@ The site runs at http://localhost:3000. Every variable is optional in local deve
 | `npm run launch:check`    | What still blocks launch                                                                              |
 
 ## Deploying (Vercel)
+
+Step by step in [`docs/deployment.md`](docs/deployment.md). In short:
 
 - Preview deployments build normally. The launch gate reports blockers without failing.
 - **Production deployments fail until launch blockers are resolved:** placeholders,

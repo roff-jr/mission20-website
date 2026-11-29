@@ -388,9 +388,9 @@ Live-WebGL tests stay on Chromium.
 | `npm run test:e2e` | Every page on desktop and mobile: status, one H1, title, description, canonical, `lang`, security headers, axe WCAG 2.1 AA, no console errors; skip link; 404s; robots; sitemap; the room's tiers |
 | Daily workflow     | Review dates (strict)                                                                                                                                                                             |
 
-## Known limitations (Phase 04)
+## Known limitations
 
-- The room is live in the hero and the threshold; the debrief is a still. On phones the hero shows no room yet (phase 09).
+- The room is live in the hero and the threshold on capable desktops; everywhere else, and in the debrief, it is a still.
 - Benefit, resource and glossary entries need MDX rendering once the first reviewed entry exists; until then, lists show their review state.
 - The contact rate limit is per server instance; a shared store (for example a Supabase table) would make it global.
 - No real content, reviewers or company details. All of these are supplied by MISSION 20.
