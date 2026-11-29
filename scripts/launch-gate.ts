@@ -74,12 +74,17 @@ function walk(dir: string): string[] {
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
 }
-// Next.js writes prerendered pages to .next/server/app locally; on Vercel the
-// build may place them in Vercel's output instead. Look in both, and never
-// pass silently when there is nothing to scan.
-const outputDirs = [".next/server/app", ".vercel/output/static", ".vercel/output/functions"]
-  .map((d) => join(process.cwd(), d))
-  .filter((d) => existsSync(d));
+// Next.js writes prerendered pages to .next/server/app locally. On Vercel its
+// build adapter writes them to Vercel's Build Output instead (/vercel/output;
+// .vercel/output with `vercel build`). Look in all of them, and never pass
+// silently when there is nothing to scan.
+const outputDirs = [
+  join(process.cwd(), ".next/server/app"),
+  join(process.cwd(), ".vercel/output/static"),
+  join(process.cwd(), ".vercel/output/functions"),
+  "/vercel/output/static",
+  "/vercel/output/functions",
+].filter((d) => existsSync(d));
 const pages = outputDirs.flatMap((d) => walk(d)).filter((f) => f.endsWith(".html"));
 if (pages.length) {
   // placeholder name -> pages that show it
@@ -93,7 +98,9 @@ if (pages.length) {
     const found = new Set<string>();
     for (const m of html.matchAll(/data-placeholder="([^"]+)"/g)) found.add(m[1]);
     for (const m of visible.matchAll(PLACEHOLDER_TEXT_PATTERN)) found.add(m[0].slice(1, -1));
-    const name = relative(process.cwd(), page).replace(/^\.next\/server\/app\//, "");
+    const name = page
+      .replace(`${process.cwd()}/`, "")
+      .replace(/^(\.next\/server\/app|\.?\/?vercel\/output\/(static|functions))\//, "");
     for (const p of found) shownOn.set(p, [...(shownOn.get(p) ?? []), name]);
   }
   for (const [name, onPages] of [...shownOn].sort()) {
