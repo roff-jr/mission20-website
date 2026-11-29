@@ -1,5 +1,6 @@
 import { choreography } from "@/3d/choreography";
 import { RoomStage } from "@/components/room/RoomStage";
+import { RoomStill } from "@/components/room/RoomStill";
 import { ButtonLink } from "@/components/ui/Button";
 import { MissionLabel } from "@/components/ui/MissionLabel";
 import { MissionPanel } from "@/components/ui/Status";
@@ -51,6 +52,10 @@ export function Hero() {
             </ButtonLink>
           </div>
           <p className="mt-8 max-w-(--measure-body) text-[0.8125rem] text-silver">{business.independence.short}</p>
+        </div>
+        {/* Phones and tablets: the room as a band between the words and the panel. */}
+        <div aria-hidden="true" className="col-span-full aspect-[4/3] overflow-hidden lg:hidden">
+          <RoomStill id="hero-tall" sizes="100vw" />
         </div>
         <div className="col-span-full md:col-span-6 lg:col-start-14 lg:col-end-21 xl:col-end-20">
           <MissionPanel title={hero.panel.title} status={hero.panel.status} rows={hero.panel.rows} />

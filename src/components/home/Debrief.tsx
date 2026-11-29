@@ -44,6 +44,9 @@ export function Debrief() {
             <SuppliedText value={business.specialist.framing} />
           </p>
         </div>
+        <div aria-hidden="true" className="col-span-full aspect-[4/3] overflow-hidden lg:hidden">
+          <RoomStill id="debrief-tall" sizes="100vw" />
+        </div>
         <div className="col-span-full md:col-span-6 lg:col-start-15 lg:col-end-21">
           <MissionPanel title={debrief.panel.title} rows={debrief.panel.rows} />
         </div>

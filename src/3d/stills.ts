@@ -34,6 +34,16 @@ export const stills = {
     widths: [640, 960, 1280],
     supersample: 2,
   },
+  /** Phones: the hero's room, closer and centred, as a band under the headline. */
+  "hero-tall": { id: "hero-tall", shot: "thresholdTall", light: "before", widths: [640, 960, 1280], supersample: 2 },
+  /** Phones: the debrief's room in daylight, the same framing as hero-tall (the bookend). */
+  "debrief-tall": {
+    id: "debrief-tall",
+    shot: "thresholdTall",
+    light: "daylight",
+    widths: [640, 960, 1280],
+    supersample: 2,
+  },
   "debrief-daylight": {
     id: "debrief-daylight",
     shot: "hero",
