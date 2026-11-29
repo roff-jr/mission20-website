@@ -74,18 +74,23 @@ function walk(dir: string): string[] {
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
 }
-// Next.js writes prerendered pages to .next/server/app locally. On Vercel its
-// build adapter writes them to Vercel's Build Output instead (/vercel/output;
-// .vercel/output with `vercel build`). Look in all of them, and never pass
-// silently when there is nothing to scan.
-const outputDirs = [
-  join(process.cwd(), ".next/server/app"),
-  join(process.cwd(), ".vercel/output/static"),
-  join(process.cwd(), ".vercel/output/functions"),
-  "/vercel/output/static",
-  "/vercel/output/functions",
-].filter((d) => existsSync(d));
-const pages = outputDirs.flatMap((d) => walk(d)).filter((f) => f.endsWith(".html"));
+// Next.js writes prerendered pages under .next (.next/server/app) locally. On
+// Vercel its build adapter may keep them elsewhere until the platform
+// collects them (/vercel/output, written after this script). Look everywhere
+// they could be, and never pass silently when there is nothing to scan.
+function walkSkipping(dir: string, skip: readonly string[]): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    if (skip.includes(name)) return [];
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walkSkipping(path, skip) : [path];
+  });
+}
+const outputDirs = [join(process.cwd(), ".next"), join(process.cwd(), ".vercel/output"), "/vercel/output"].filter((d) =>
+  existsSync(d),
+);
+const pages = outputDirs
+  .flatMap((d) => walkSkipping(d, ["cache", "dev", "node_modules"]))
+  .filter((f) => f.endsWith(".html"));
 if (pages.length) {
   // placeholder name -> pages that show it
   const shownOn = new Map<string, string[]>();
@@ -111,13 +116,17 @@ if (pages.length) {
     `${pages.length} prerendered pages scanned (${outputDirs.map((d) => relative(process.cwd(), d)).join(", ")})`,
   );
 } else {
-  // Say what is there, so the location can be added if a build layout changes.
+  // Say what is there, so the location can be added if a build layout changes:
+  // file types by folder (two levels deep), across the project outside node_modules.
   const kinds = new Map<string, number>();
-  for (const f of outputDirs.flatMap((d) => walk(d))) {
+  for (const f of walkSkipping(process.cwd(), ["node_modules", ".git", "cache"])) {
+    const rel = relative(process.cwd(), f);
+    const dir = rel.split("/").slice(0, 2).join("/");
     const ext = f.includes(".") ? f.slice(f.lastIndexOf(".")) : "(none)";
-    kinds.set(ext, (kinds.get(ext) ?? 0) + 1);
+    if ([".html", ".rsc", ".meta", ".body", ".prerender"].includes(ext))
+      kinds.set(`${dir} ${ext}`, (kinds.get(`${dir} ${ext}`) ?? 0) + 1);
   }
-  const seen = [...kinds].map(([k, n]) => `${k} ${n}`).join(", ") || "nothing";
+  const seen = [...kinds].map(([k, n]) => `${k} ${n}`).join(", ") || "no page-like files anywhere";
   blockers.push(`rendered pages: no prerendered HTML found to scan for placeholders (found ${seen})`);
 }
 
