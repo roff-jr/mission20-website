@@ -1,6 +1,7 @@
 import { Briefing } from "@/components/home/Briefing";
 import { ConsoleEntry } from "@/components/home/ConsoleEntry";
 import { Debrief } from "@/components/home/Debrief";
+import { FamilySection } from "@/components/home/FamilySection";
 import { Gap } from "@/components/home/Gap";
 import { Hero } from "@/components/home/Hero";
 import { Invest } from "@/components/home/Invest";
@@ -18,7 +19,8 @@ export const metadata = pageMetadata(routes.home);
 
 /**
  * The journey: Service → Understand → Prepare → Plan → Invest → Retire →
- * Next mission → Debrief. Phase 03: complete without WebGL. The room appears
+ * Next mission → Debrief. The family section, the site's second journey,
+ * sits between Next mission and Debrief. Phase 03: complete without WebGL. The room appears
  * as line drawings (the still tier); phases 04–05 add the scene behind it.
  */
 export default function HomePage() {
@@ -36,6 +38,7 @@ export default function HomePage() {
       <Threshold />
       <LifeAfterService />
       <Legacy />
+      <FamilySection />
       <Debrief />
       <JourneyRail phases={journey} />
     </>

@@ -379,6 +379,30 @@ Chromium runs the whole suite locally and in CI; a second CI job runs it on
 desktop Firefox and an iPhone (WebKit) profile (`E2E_ALL_BROWSERS=1`).
 Live-WebGL tests stay on Chromium.
 
+### ADR-023 · Military Family Assistance, phase F1
+
+A second journey for spouses, parents and families, under `/family`. F1 is
+information only: it collects nothing and stays static.
+
+- Copy lives in `src/copy/family.ts`, a deck that needs benefits, legal and
+  community approval. Unlike the supporting pages (ADR-020) it states
+  procedures, because a family in an emergency needs the steps on the page.
+  Every procedural statement cites specific official pages
+  (`src/config/family.ts`), each with the date it was last checked. The launch
+  gate blocks production when a check is older than six months.
+- Branch rules appear only where the current regulation is confirmed (Army,
+  AR 600-8-10). Elsewhere the copy sends families to the personnel office.
+- A fourth reviewer role, `legal` (a licensed attorney), also gates the legal
+  documents deck.
+- Navigation: Family Assistance replaced About in the primary nav; About moved
+  to the menu's secondary links and the footer. The header action becomes
+  "Get family assistance" anywhere under `/family`.
+- Checklists keep ticks in `localStorage` (`m20.family.checklists.v1`). There
+  is no free text, so nothing a family types is stored anywhere.
+- Questions go through the existing contact form until F2 adds the request
+  portal (Supabase Auth, consent confirmation by the service member, internal
+  status tracking with RLS). Uploads wait for F3.
+
 ## Quality gates
 
 | Command            | What it checks                                                                                                                                                                                    |

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { legalDocs, routes } from "@/config/routes";
 import { resolveSiteUrl } from "@/config/site";
 import { benefitCategories, resourceCategories } from "@/config/taxonomy";
+import { documentsCopy } from "@/copy/family";
 
 /**
  * Indexable pages only. No lastModified dates are invented: content entries
@@ -33,5 +34,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.3,
   }));
 
-  return [...pages, ...benefitPages, ...resourcePages, ...legal];
+  const checklists = documentsCopy.checklists.map((l) => ({
+    url: url(`${routes.familyDocuments.path}/${l.slug}`),
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+
+  return [...pages, ...benefitPages, ...resourcePages, ...checklists, ...legal];
 }

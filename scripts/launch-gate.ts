@@ -10,6 +10,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { business } from "../src/config/business";
 import { company } from "../src/config/company";
+import { familyService, familySourcePolicy, familySources } from "../src/config/family";
 import { disclaimers } from "../src/config/disclaimers";
 import { reviewRoleIds } from "../src/config/review";
 import { copyDecks } from "../src/copy";
@@ -23,7 +24,7 @@ const blockers: string[] = [];
 const notes: string[] = [];
 
 // 1. Company and business facts still to be supplied.
-for (const { path, name } of collectPlaceholders({ company, business })) {
+for (const { path, name } of collectPlaceholders({ company, business, familyService })) {
   blockers.push(`config ${path}: [${name}]`);
 }
 
@@ -53,6 +54,18 @@ for (const deck of copyDecks) {
 
 // 3c. Legal documents approved by qualified counsel.
 if (!counsel.approvedBy) blockers.push("legal documents: not approved by counsel (src/copy/legal.ts)");
+
+// 3e. Family procedures: every cited official page re-checked recently.
+{
+  const limit = new Date();
+  limit.setMonth(limit.getMonth() - familySourcePolicy.maxAgeMonths);
+  for (const [id, s] of Object.entries(familySources)) {
+    if (new Date(s.checked) < limit)
+      blockers.push(
+        `family source ${id}: last checked ${s.checked}, more than ${familySourcePolicy.maxAgeMonths} months ago (src/config/family.ts)`,
+      );
+  }
+}
 
 // 3d. The contact form needs its service in production.
 if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY)

@@ -10,6 +10,7 @@ import { site } from "@/config/site";
 
 const explore = [
   ...primaryNav.map((r) => ({ href: r.path, label: r.navLabel })),
+  { href: routes.about.path, label: "About" },
   { href: routes.contact.path, label: "Contact" },
   { href: routes.methodology.path, label: "Methodology" },
 ];

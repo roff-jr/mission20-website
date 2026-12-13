@@ -295,7 +295,8 @@ export const contactCopy = {
     ],
     message: "What would you like to plan?",
     messageHelp: "A few sentences is plenty.",
-    consent: "I understand MISSION 20 provides education, not individualized financial, tax or legal advice.",
+    consent:
+      "I understand MISSION 20 provides education, not individualized financial, tax or legal advice, and that a message here isn't an official military application or request.",
     submit: "Send message",
     sending: "Sending",
   },

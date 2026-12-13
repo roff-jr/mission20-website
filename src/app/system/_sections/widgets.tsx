@@ -132,7 +132,7 @@ export function FormDemo() {
   return (
     <form noValidate onSubmit={submit} className="grid max-w-2xl gap-8">
       <ErrorSummary id="demo-errors" errors={errors} />
-      <div className="grid gap-8 md:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-2">
         <Field id="demo-name" label="Name" required error={err("demo-name")}>
           {(p) => <TextInput {...p} name="name" autoComplete="name" />}
         </Field>

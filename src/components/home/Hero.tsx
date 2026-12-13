@@ -4,6 +4,8 @@ import { RoomStill } from "@/components/room/RoomStill";
 import { ButtonLink } from "@/components/ui/Button";
 import { MissionLabel } from "@/components/ui/MissionLabel";
 import { MissionPanel } from "@/components/ui/Status";
+import { TextLink } from "@/components/ui/TextLink";
+import { familyHomeCopy } from "@/copy/family";
 import { hero } from "@/copy/home";
 import { business } from "@/config/business";
 import { routes } from "@/config/routes";
@@ -51,6 +53,9 @@ export function Hero() {
               {hero.secondary}
             </ButtonLink>
           </div>
+          <p className="mt-6 text-[0.9375rem] text-silver">
+            {familyHomeCopy.switchPrompt} <TextLink href={routes.family.path}>{familyHomeCopy.switchLink}</TextLink>
+          </p>
           <p className="mt-8 max-w-(--measure-body) text-[0.8125rem] text-silver">{business.independence.short}</p>
         </div>
         {/* Phones and tablets: the room as a band between the words and the panel. */}

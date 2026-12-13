@@ -1,5 +1,6 @@
 import type { CopyReview } from "./review";
 import { calculatorCopyReview } from "./calculator";
+import { familyCopyReview } from "./family";
 import { homeCopyReview } from "./home";
 import { legalCopyReview } from "./legal";
 import { pagesCopyReview } from "./pages";
@@ -10,4 +11,5 @@ export const copyDecks: readonly CopyReview[] = [
   calculatorCopyReview,
   pagesCopyReview,
   legalCopyReview,
+  familyCopyReview,
 ];

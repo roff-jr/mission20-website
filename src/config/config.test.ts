@@ -30,7 +30,7 @@ describe("route registry", () => {
       "Investment Planning",
       "Calculator",
       "Resources",
-      "About",
+      "Family Assistance",
     ]);
   });
 

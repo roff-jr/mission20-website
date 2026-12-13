@@ -127,7 +127,7 @@ export function LogoSection() {
         </>
       }
     >
-      <div className="grid gap-16">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-16">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,28rem)_1fr]">
           <Construction />
           <Rules
@@ -140,7 +140,7 @@ export function LogoSection() {
           />
         </div>
 
-        <div className="grid gap-px border border-hairline bg-hairline md:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-px border border-hairline bg-hairline md:grid-cols-2">
           {lockupVariants.map((v) => (
             <div key={v} className="flex flex-col justify-between gap-10 bg-obsidian p-8">
               <div className="flex min-h-28 items-center text-platinum">
@@ -156,7 +156,7 @@ export function LogoSection() {
         </div>
 
         <Specimen label="Light and dark applications">
-          <div className="grid gap-px border border-hairline bg-hairline md:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-px border border-hairline bg-hairline md:grid-cols-2">
             <div className="flex min-h-40 items-center justify-center bg-obsidian p-8 text-platinum">
               <Logo fluid variant="horizontal" height={36} />
             </div>
@@ -186,7 +186,7 @@ export function LogoSection() {
           </div>
         </Specimen>
 
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-2">
           <Specimen label="Small sizes: the symbol at actual size">
             <div className="flex items-end gap-8 text-platinum">
               {[48, 32, 24, 20, 16].map((s) => (
@@ -214,7 +214,7 @@ export function LogoSection() {
           </Specimen>
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-2">
           <Specimen label="Clear space: two gap-widths of the mark on every side">
             <div className="inline-block border border-dashed border-gold/50" style={{ padding: clearPx }}>
               <div className="text-platinum outline outline-1 outline-hairline">

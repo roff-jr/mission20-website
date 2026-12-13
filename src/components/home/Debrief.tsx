@@ -26,7 +26,6 @@ export function Debrief() {
         aria-hidden="true"
         className="absolute inset-0 -z-10 hidden lg:block lg:bg-linear-to-r lg:from-obsidian/90 lg:from-25% lg:via-obsidian/55 lg:via-45% lg:to-transparent lg:to-62%"
       />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-48 bg-linear-to-b from-dawn to-transparent" />
 
       <div className="page-grid items-center gap-y-14">
         <div className="col-span-full lg:col-span-10">

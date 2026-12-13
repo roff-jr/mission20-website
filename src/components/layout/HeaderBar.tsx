@@ -36,7 +36,8 @@ export function HeaderBar({
   nav,
   secondary,
   labels,
-  cta,
+  cta: defaultCta,
+  sectionCtas = [],
   independence,
   contact,
   preview,
@@ -45,6 +46,8 @@ export function HeaderBar({
   secondary: NavItem[];
   labels: ReadonlyArray<{ path: string; label: string }>;
   cta: NavItem;
+  /** A different action for a section, e.g. the family pages. */
+  sectionCtas?: ReadonlyArray<NavItem & { under: string }>;
   independence: string;
   contact: { phone: Supplied<string>; email: Supplied<string> };
   /** Style page only: render statically in a given scroll state. */
@@ -84,6 +87,7 @@ export function HeaderBar({
   // One "you are here" at a time: on a page in the navigation, its underline says it.
   const inNav = nav.some((item) => pathname === item.href || pathname.startsWith(`${item.href}/`));
   const label = inNav ? undefined : sectionLabel(pathname, labels);
+  const cta = sectionCtas.find((s) => pathname === s.under || pathname.startsWith(`${s.under}/`)) ?? defaultCta;
   const onCtaPage = pathname === cta.href;
 
   return (
@@ -102,20 +106,20 @@ export function HeaderBar({
           scroll === "top" ? "py-5" : "py-3",
         )}
       >
-        <div className="col-span-2 flex items-center gap-5 md:col-span-5 lg:col-span-6 nav:col-span-5 xl:col-span-6">
+        <div className="col-span-2 flex items-center gap-5 md:col-span-5 lg:col-span-6 nav:col-span-3 2xl:col-span-6">
           <Link href="/" aria-label="MISSION 20, home" className="text-platinum">
             <Logo height={20} title="" />
           </Link>
           {label && (
-            <span className="type-label hidden items-center gap-5 text-silver xl:flex">
+            <span className="type-label hidden items-center gap-5 text-silver 2xl:flex">
               <span aria-hidden="true" className="h-4 w-px bg-hairline-strong" />
               {label}
             </span>
           )}
         </div>
 
-        <nav aria-label="Primary" className="hidden nav:col-span-11 nav:block xl:col-span-10">
-          <ul className="flex justify-end gap-7">
+        <nav aria-label="Primary" className="hidden nav:col-span-13 nav:block 2xl:col-span-10">
+          <ul className="flex justify-end gap-4 xl:gap-7">
             {nav.map((item) => {
               const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
@@ -123,7 +127,7 @@ export function HeaderBar({
                   <Link
                     href={item.href as Route}
                     aria-current={current ? "page" : undefined}
-                    className="text-[0.875rem] font-medium whitespace-nowrap text-silver no-underline decoration-gold decoration-1 underline-offset-[6px] transition-colors duration-(--duration-micro) hover:text-platinum aria-[current=page]:text-platinum aria-[current=page]:underline"
+                    className="text-[0.8125rem] font-medium whitespace-nowrap text-silver xl:text-[0.875rem] no-underline decoration-gold decoration-1 underline-offset-[6px] transition-colors duration-(--duration-micro) hover:text-platinum aria-[current=page]:text-platinum aria-[current=page]:underline"
                   >
                     {item.label}
                   </Link>

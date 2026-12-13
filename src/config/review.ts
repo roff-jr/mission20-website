@@ -1,7 +1,7 @@
 /**
  * Expert review before publication.
  *
- * Three reviewer roles. Real reviewers are listed in content/reviewers.yaml
+ * Four reviewer roles. Real reviewers are listed in content/reviewers.yaml
  * only once MISSION 20 supplies their names and credentials. Until then the
  * registry is empty, and nothing can be published: that is intended.
  */
@@ -19,6 +19,11 @@ export const reviewRoles = {
   community: {
     label: "Community reviewer",
     scope: "Tone, terminology, cultural accuracy and respect for service members, veterans and families.",
+  },
+  legal: {
+    label: "Legal reviewer",
+    scope:
+      "A licensed attorney. Family-assistance procedures, consent, privacy and terms, and the line between general information and legal advice.",
   },
 } as const;
 

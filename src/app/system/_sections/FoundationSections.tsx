@@ -50,7 +50,7 @@ export function ColourSection() {
       title="Colour"
       intro="A dark, restrained palette that gets its depth from light, texture and surface rather than from flat blocks of colour. Gold is scarce on purpose: when it appears, it means something."
     >
-      <div className="grid gap-16">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           {roles.map((r) => (
             <div key={r.token}>
@@ -216,11 +216,14 @@ export function TypeSection() {
         </>
       }
     >
-      <div className="grid gap-12">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
         {typeSamples.map(({ token, sample, use }) => {
           const t = type[token];
           return (
-            <div key={token} className="grid gap-4 border-t border-hairline-subtle pt-6 lg:grid-cols-[12rem_1fr]">
+            <div
+              key={token}
+              className="grid grid-cols-[minmax(0,1fr)] gap-4 border-t border-hairline-subtle pt-6 lg:grid-cols-[12rem_1fr]"
+            >
               <div className="text-[0.8125rem] text-silver">
                 <p className="font-semibold text-platinum">{token}</p>
                 <p className="mt-1">
@@ -239,7 +242,7 @@ export function TypeSection() {
         })}
 
         <Specimen label="Composed: margin log, heading, introduction and title block">
-          <div className="grid gap-8 border border-hairline p-8 lg:grid-cols-[10rem_1fr]">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-8 border border-hairline p-8 lg:grid-cols-[10rem_1fr]">
             <MissionLabel number="01" name="Understand" />
             <div>
               <h3 className="type-h2">Know what you&apos;ve earned.</h3>
@@ -281,7 +284,7 @@ export function GridSection() {
       title="Grid and spacing"
       intro="Twenty columns on laptops and up, ten on tablets, four on phones. Twenty divides into halves, quarters, fifths and tenths, and quietly carries the name. Layouts are asymmetric by default: the margin log on the left, content from column five."
     >
-      <div className="grid gap-14">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-14">
         <div>
           <div className="grid grid-cols-20 gap-1 max-lg:hidden" aria-hidden="true">
             {Array.from({ length: 20 }, (_, i) => (
@@ -319,7 +322,7 @@ export function GridSection() {
           </div>
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-2">
           <Specimen label="Spacing scale (4px base)">
             <div className="space-y-2">
               {spacing.scale.map((s) => (

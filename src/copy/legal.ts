@@ -9,7 +9,7 @@ import type { CopyReview } from "./review";
  */
 export const legalCopyReview: CopyReview = {
   deck: "Legal documents",
-  requiredRoles: ["financial", "community"],
+  requiredRoles: ["financial", "legal", "community"],
   approvals: [],
 };
 

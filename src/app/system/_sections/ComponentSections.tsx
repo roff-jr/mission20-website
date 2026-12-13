@@ -24,8 +24,8 @@ export function SurfacesSection() {
       title="Surfaces"
       intro="Square corners and real depth: one light direction, a single soft shadow falling down and to the left, never a coloured glow. There are no card grids. Content sits on the field, in a panel, in a well, or in a list."
     >
-      <div className="grid gap-16">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-16">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2 lg:grid-cols-4">
           <Specimen label="Field: the page">
             <div className="h-36 border border-hairline-strong" />
           </Specimen>
@@ -122,7 +122,7 @@ export function ButtonsSection() {
       title="Buttons and links"
       intro="One gold action per screen: the one that moves the visitor forward. Everything else steps back. Sentence case, no arrows; an icon only when it adds meaning."
     >
-      <div className="grid gap-14">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-14">
         <div className="flex flex-wrap items-center gap-6">
           <ButtonLink href={routes.calculator.path}>Start your mission</ButtonLink>
           <ButtonLink href={routes.retirementPlanning.path} variant="secondary">
@@ -180,7 +180,7 @@ export function ButtonsSection() {
           </ScrollRegion>
         </Specimen>
 
-        <div className="grid gap-10 lg:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-2">
           <Specimen label="Links in text">
             <p className="max-w-(--measure-body)">
               Read <TextLink href={routes.methodology.path}>how the console works</TextLink>, or check the{" "}
@@ -231,7 +231,7 @@ export function LabelsSection() {
       title="Mission labels and status"
       intro="The structure borrowed from planning, not the costume. Mission labels mark only the steps of the journey. Status words and lamps report state, as a board in an operations room would. Metadata lives in a title block, like the corner of a technical drawing."
     >
-      <div className="grid gap-16">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-16">
         <Specimen label="Mission labels: the journey's sequence, and nothing else">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {journey.map((j) => (
@@ -240,7 +240,7 @@ export function LabelsSection() {
           </div>
         </Specimen>
 
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-2">
           <Specimen label="Status: a word, always, with a lamp">
             <dl className="space-y-3">
               {legend.map((l) => (
@@ -273,7 +273,7 @@ export function LabelsSection() {
           </Specimen>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-2">
           <Specimen label="Mission panel: arrival (hero)">
             <MissionPanel
               title="Retirement mission"
@@ -361,8 +361,8 @@ export function NavigationSection() {
       }
       intro="Part of the brand, not a website template. It stays out of the way at the top of a page, compacts into the one glass surface as you read, and tells you where you are with a position label. Below 1200px the links move into a full-screen sheet."
     >
-      <div className="grid gap-14">
-        <div className="grid gap-12 lg:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-14">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-2">
           <Specimen label="Menu sheet (phones, tablets, small laptops)">
             <p className="mb-5 max-w-(--measure-body) text-[0.9375rem] text-silver">
               Opens like a drawer from the hairline under the bar. Focus stays inside; Escape closes it and returns you

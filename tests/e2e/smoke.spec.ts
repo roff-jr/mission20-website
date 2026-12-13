@@ -2,11 +2,13 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { legalDocs, routes } from "../../src/config/routes";
 import { benefitCategories, resourceCategories } from "../../src/config/taxonomy";
+import { documentsCopy } from "../../src/copy/family";
 
 const paths = [
   ...Object.values(routes).map((r) => r.path),
   ...benefitCategories.map((c) => `/benefits/${c.id}`),
   ...resourceCategories.map((c) => `/resources/${c.id}`),
+  ...documentsCopy.checklists.map((l) => `/family/documents/${l.slug}`),
   ...legalDocs.map((d) => `/legal/${d.slug}`),
 ];
 

@@ -5,9 +5,10 @@ _Your Service. Your Benefits. Your Next Mission._
 The website for MISSION 20, an independent retirement-planning and
 financial-education platform for service members.
 
-**Status:** all thirteen phases built. Production launch waits on what only
-MISSION 20 can supply: company facts, expert reviewers and their approvals,
-legal counsel and the contact service (`npm run launch:check`;
+**Status:** all thirteen phases built, plus phase F1 of Military Family
+Assistance (`/family`, ADR-023). Production launch waits on what only
+MISSION 20 can supply: company facts, expert reviewers (benefits, financial,
+community and legal) and their approvals, legal counsel and the contact service (`npm run launch:check`;
 [`docs/deployment.md`](docs/deployment.md)). The design system's living
 reference is at `/system` (development and preview deployments).
 

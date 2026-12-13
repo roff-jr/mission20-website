@@ -23,7 +23,7 @@ export function FormsSection() {
       title="Forms"
       intro="Labels always visible above the field. Help text says why we ask. Required and optional are written out. Errors are sentences, with an icon, never colour alone. Submit the form empty to see the error summary; type 123-45-6789 in the message to see the privacy warning."
     >
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,42rem)_1fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,42rem)_1fr]">
         <FormDemo />
         <Rules
           items={[
@@ -63,7 +63,7 @@ export function DataSection() {
       title="Data visualisation"
       intro="Charts answer a question in words first, then show it. Gold is the visitor's own numbers, platinum is reference, amber hatching marks a shortfall. Projections are always ranges. Every chart has a table."
     >
-      <div className="grid gap-24">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-24">
         <GapBars
           expenses={5200}
           income={[
@@ -134,8 +134,8 @@ export function MotionSection() {
       title="Motion: the opening"
       intro="One gesture for the whole brand. The logo's gap, a vault drawer and the room's far wall are the same idea at three scales: a narrow opening widens to show what is behind it. Content opens from a hairline; it doesn't fade up, slide or bounce."
     >
-      <div className="grid gap-14">
-        <div className="grid gap-8 md:grid-cols-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-14">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-3">
           <OpeningDemo origin="top" label="Drawer: from the seam. Vault, menu, report.">
             <div className="flex h-full flex-col justify-end bg-forest p-5">
               <p className="type-h3">Retirement income</p>
@@ -155,7 +155,7 @@ export function MotionSection() {
             </div>
           </OpeningDemo>
         </div>
-        <div className="grid gap-10 lg:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-2">
           <Specimen label="Timing">
             <table className="w-full border-collapse text-left text-[0.875rem]">
               <tbody className="tabular-nums">
@@ -231,8 +231,8 @@ export function RoomSection() {
       title="The room: 3D and interface"
       intro="One planning room and the view beyond it, in four states of light, built entirely in code (src/3d/). The scene sets the mood and the progress; the interface carries every word and number. Capable devices get the live scene; everyone else gets these stills of the same scene, rendered by npm run render:stills. If WebGL never loads, nothing is lost."
     >
-      <div className="grid gap-16">
-        <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-16">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 md:grid-cols-2">
           {roomStates.map((r) => (
             <figure key={r.state}>
               <div className="aspect-[16/9] overflow-hidden border border-hairline">
@@ -309,7 +309,7 @@ export function RoomSection() {
           </p>
         </Specimen>
 
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-2">
           <Specimen label="Layers, front to back">
             <ol className="space-y-2">
               {[
@@ -383,7 +383,7 @@ export function ResponsiveSection() {
       title="Responsive behaviour"
       intro="Phones get their own layout, not a shrunken desktop: vertical interactions, thumb-reach actions, 56px buttons, no hover-only information. Large screens get more of the room, not bigger type."
     >
-      <div className="grid gap-10">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10">
         <BreakpointIndicator />
         <ScrollRegion label="Responsive behaviour by screen size">
           <table className="w-full min-w-2xl border-collapse text-left text-[0.875rem]">

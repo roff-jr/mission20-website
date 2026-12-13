@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { legalDocs, routes } from "../../src/config/routes";
 import { benefitCategories, resourceCategories } from "../../src/config/taxonomy";
+import { documentsCopy } from "../../src/copy/family";
 
 const paths = [
   ...Object.values(routes).map((r) => r.path),
   ...benefitCategories.map((c) => `/benefits/${c.id}`),
   ...resourceCategories.map((c) => `/resources/${c.id}`),
+  ...documentsCopy.checklists.map((l) => `/family/documents/${l.slug}`),
   ...legalDocs.map((d) => `/legal/${d.slug}`),
 ];
 
@@ -15,8 +17,11 @@ test.describe("phones", () => {
   for (const path of paths) {
     test(`${path} never scrolls sideways`, async ({ page }) => {
       await page.goto(path);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      expect(overflow).toBeLessThanOrEqual(0);
+      // Compare with the device width, not innerWidth: mobile emulation widens
+      // the layout viewport to fit overflowing content, which hides the bug.
+      const device = page.viewportSize()!.width;
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width).toBeLessThanOrEqual(device);
     });
   }
 
