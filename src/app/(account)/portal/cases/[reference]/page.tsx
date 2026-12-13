@@ -1,0 +1,154 @@
+import type { Metadata } from "next";
+import { notFound, redirect } from "next/navigation";
+import type { Route } from "next";
+import { Suspense } from "react";
+import { PageHeader, PageSection } from "@/components/layout/PageHeader";
+import { MarginLog } from "@/components/layout/MarginLog";
+import { AccountBadge } from "@/components/portal/AccountBadge";
+import { Facts, History, MessageList, StatusPanel, Timestamp } from "@/components/portal/CaseParts";
+import { MessageForm } from "@/components/portal/MessageForm";
+import { NotConnected } from "@/components/portal/NotConnected";
+import { Notice } from "@/components/portal/Notice";
+import { TextLink } from "@/components/ui/TextLink";
+import {
+  branches,
+  caseCategories,
+  consentLabels,
+  labelFor,
+  relationships,
+  type ConsentState,
+} from "@/config/family-cases";
+import { accountRoutes } from "@/config/routes";
+import { caseCopy as c, createdCopy, portalCopy } from "@/copy/portal";
+import { postMessageAction } from "../../actions";
+import { caseByReference } from "@/lib/family/cases";
+import { requireViewer } from "@/lib/family/session";
+import { familyPortalConfigured } from "@/lib/supabase/server";
+
+export const metadata: Metadata = {
+  title: "Your request",
+  description: "One family assistance request: where it stands, its history and its messages. Private to you.",
+  robots: { index: false, follow: false },
+};
+
+export default function Page({ params, searchParams }: PageProps<"/portal/cases/[reference]">) {
+  const configured = familyPortalConfigured();
+  return (
+    <>
+      <PageHeader
+        label="REQUEST"
+        heading="Your request"
+        lead={portalCopy.free}
+        aside={
+          configured ? (
+            <div className="space-y-4">
+              <TextLink href={accountRoutes.portal.path} className="text-[0.875rem]">
+                {portalCopy.backToRequests}
+              </TextLink>
+              <Suspense fallback={null}>
+                <AccountBadge />
+              </Suspense>
+            </div>
+          ) : undefined
+        }
+      />
+      {configured ? (
+        <Suspense
+          fallback={
+            <MarginLog as="div" className="pt-16 pb-40">
+              <p className="text-silver">{portalCopy.loading}</p>
+            </MarginLog>
+          }
+        >
+          <CaseView params={params} searchParams={searchParams} />
+        </Suspense>
+      ) : (
+        <MarginLog as="div" className="pt-16 pb-40">
+          <NotConnected />
+        </MarginLog>
+      )}
+    </>
+  );
+}
+
+async function CaseView({ params, searchParams }: PageProps<"/portal/cases/[reference]">) {
+  const { reference } = await params;
+  const viewer = await requireViewer(`/portal/cases/${reference}`);
+  const found = await caseByReference(reference);
+  if (!found) notFound();
+  const { row, events, messages } = found;
+
+  const isFamily = row.applicant_id === viewer.id || row.member_id === viewer.id;
+  if (!isFamily) redirect(`/staff/cases/${row.reference}` as Route);
+
+  const query = await searchParams;
+  const justOpened = query.new === "1";
+  const consentNote =
+    row.consent === "pending" || row.consent === "declined" || row.consent === "expired"
+      ? c.consentNotes[row.consent]
+      : null;
+  const closed = row.status === "case-closed";
+
+  return (
+    <div className="space-y-24 pt-16 pb-40">
+      {justOpened && (
+        <MarginLog as="div">
+          <Notice tone="info" live="status" className="max-w-2xl space-y-3">
+            <h2 className="font-semibold">{createdCopy.heading}</h2>
+            <p className="text-silver">{createdCopy.body(row.reference)}</p>
+            {query.consent === "sent" && <p className="text-silver">{createdCopy.consentSent}</p>}
+            {query.consent === "unsent" && <p className="text-silver">{createdCopy.consentNotSent}</p>}
+          </Notice>
+        </MarginLog>
+      )}
+
+      <PageSection id="status" heading={c.statusHeading}>
+        <div className="max-w-3xl">
+          <StatusPanel status={row.status}>
+            {consentNote && <p className="mt-4 max-w-(--measure-body) text-silver">{consentNote}</p>}
+          </StatusPanel>
+        </div>
+      </PageSection>
+
+      <PageSection id="details" heading={c.detailsHeading}>
+        <div className="max-w-3xl space-y-8">
+          <Facts
+            items={[
+              [
+                c.labels.reference,
+                <span key="r" className="font-mono">
+                  {row.reference}
+                </span>,
+              ],
+              [c.labels.opened, <Timestamp key="o" iso={row.created_at} />],
+              [c.labels.category, labelFor(caseCategories, row.category)],
+              [c.labels.branch, labelFor(branches, row.branch)],
+              [c.labels.relationship, labelFor(relationships, row.relationship)],
+              ...(row.consent !== "not-needed"
+                ? [[c.labels.consent, consentLabels[row.consent as ConsentState]] as [string, string]]
+                : []),
+            ]}
+          />
+          <p className="max-w-(--measure-body) whitespace-pre-line text-platinum">{row.summary}</p>
+        </div>
+      </PageSection>
+
+      <PageSection id="messages" heading={c.messagesHeading}>
+        <div className="max-w-3xl space-y-10">
+          <MessageList messages={messages} viewerId={viewer.id} applicantName={row.applicant_name} />
+          {closed ? (
+            <p className="text-silver">{c.closed}</p>
+          ) : (
+            <MessageForm action={postMessageAction.bind(null, row.reference)} />
+          )}
+        </div>
+      </PageSection>
+
+      <PageSection id="history" heading={c.historyHeading}>
+        <div className="max-w-3xl">
+          <History events={events} />
+        </div>
+      </PageSection>
+    </div>
+  );
+}

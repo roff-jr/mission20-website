@@ -58,6 +58,7 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
       body: [
         "The planning console runs in your browser. Your answers stay in that browser tab and are never sent to us.",
         "If you contact us, we keep what you send only to reply, for {contactRetention}, and then delete it.",
+        "A family assistance request lives in a private account. Only you, a service member who confirmed the request, and our staff can open it. We keep a closed request for {familyCaseRetention}, and then delete it.",
         "We never ask for your Social Security number, military ID number, passwords, account credentials or medical details.",
       ],
     },
@@ -65,20 +66,23 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
       heading: "What we collect",
       body: [
         "Contact form: your name, email address, optional phone number, a broad description of your service and timeline, and your message.",
+        "Family assistance: your email address, the name you give, your relationship to the service member, their branch, the kind of help you need, your summary and the messages on the request. When you ask about a service member's own retirement or separation, we also keep the email address you give for them, so we can ask whether they agree.",
+        "We record when a request changes and who changed it, so you and our staff can see its history.",
         "Technical data: our hosting provider processes standard request data (such as IP address and browser type) to deliver and protect the site. We don't use advertising trackers.",
       ],
     },
     {
       heading: "Who processes it",
       body: [
-        "Hosting: Vercel. Contact requests: stored with Supabase. Both act as processors on our behalf.",
+        "Hosting: Vercel. Contact and family assistance requests: stored with Supabase. Emails about family requests: sent through Resend. Each acts as a processor on our behalf.",
+        "Emails about a family request only say that something changed, with a link to the private page. They don't contain anything from the request itself.",
         "We don't sell personal information or share it for advertising.",
       ],
     },
     {
       heading: "Your choices",
       body: [
-        "You can ask us what we hold about you, ask us to correct it or ask us to delete it by writing to {email}.",
+        "You can ask us what we hold about you, ask us to correct it or ask us to delete it by writing to {email}. That includes a family assistance request, open or closed.",
         "You can clear the planning console's answers at any time with 'Clear my numbers', or by closing the tab.",
       ],
     },
@@ -101,6 +105,16 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
     {
       heading: "Your responsibilities",
       body: ["Don't send sensitive identifiers through the site. Don't misuse the site or try to disrupt it."],
+    },
+    {
+      heading: "Family assistance",
+      body: [
+        "A family assistance request isn't an official military application, and it doesn't start any military process. Leave, retirement and separation are decided by the service member's command and the military offices our guides name.",
+        "Our help is general information and administrative assistance. It isn't legal advice, and we don't represent you or the service member to anyone.",
+        "We help with a service member's own retirement or separation only after they confirm by email that they agree. That email tells us they agreed. It doesn't prove who they are or give anyone legal authority, and we never act in their place.",
+        "Family assistance is free. No payment, to us or anyone else, makes a military approval more likely.",
+        "Only share what you have the right to share. Never include Social Security numbers, military ID numbers, passwords, account details, medical records, classified information or anything about where a unit is or what it's doing.",
+      ],
     },
     { heading: "Who we are", body: ["{legalName}, {address}."] },
   ],

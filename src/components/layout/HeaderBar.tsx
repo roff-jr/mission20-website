@@ -32,7 +32,7 @@ function sectionLabel(pathname: string, labels: ReadonlyArray<{ path: string; la
  *   scroll up
  * The position label tells you where you are, like a page code in a briefing.
  */
-export function HeaderBar({
+function HeaderBarView({
   nav,
   secondary,
   labels,
@@ -41,6 +41,7 @@ export function HeaderBar({
   independence,
   contact,
   preview,
+  pathname,
 }: {
   nav: NavItem[];
   secondary: NavItem[];
@@ -52,8 +53,9 @@ export function HeaderBar({
   contact: { phone: Supplied<string>; email: Supplied<string> };
   /** Style page only: render statically in a given scroll state. */
   preview?: ScrollState;
+  /** "" before the address is known: nothing is marked current. */
+  pathname: string;
 }) {
-  const pathname = usePathname();
   const [scrollState, setScroll] = useState<ScrollState>("top");
   const scroll = preview ?? scrollState;
   const [hidden, setHidden] = useState(false);
@@ -175,4 +177,19 @@ export function HeaderBar({
       )}
     </header>
   );
+}
+
+type HeaderBarProps = Omit<Parameters<typeof HeaderBarView>[0], "pathname">;
+
+export function HeaderBar(props: HeaderBarProps) {
+  return <HeaderBarView {...props} pathname={usePathname()} />;
+}
+
+/**
+ * The same bar before the address is known. Public pages never show it (their
+ * address is known when they're built); private pages rendered on request
+ * show it for a moment while the real one streams in.
+ */
+export function HeaderBarPlaceholder(props: HeaderBarProps) {
+  return <HeaderBarView {...props} pathname="" />;
 }

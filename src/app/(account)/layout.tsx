@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { SiteChrome } from "@/components/layout/SiteChrome";
+
+/**
+ * The family portal and the staff console. Unlike app/(site), these pages
+ * read the visitor's session, so they render per request: no ensureStatic
+ * here. Each page keeps its session read inside <Suspense> so the page frame
+ * still prerenders.
+ *
+ * next.config.ts adds no-store, noindex and no-referrer headers to every
+ * response under /portal and /staff.
+ */
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
+
+/** Case pages only learn their address on request, so the header waits for it. */
+export default function AccountLayout({ children }: { children: ReactNode }) {
+  return <SiteChrome deferHeader>{children}</SiteChrome>;
+}

@@ -325,6 +325,68 @@ export const routes = {
 export type RouteKey = keyof typeof routes;
 
 /**
+ * The family portal and staff console. They render per request, need a
+ * session and are never indexed, so they're kept apart from `routes`: the
+ * sitemap and the public page tests don't see them. Case pages
+ * (/portal/cases/[reference], /staff/cases/[reference]) are not listed here
+ * because their titles come from the case.
+ */
+export const accountRoutes = {
+  portal: {
+    path: "/portal",
+    label: "FAMILY PORTAL",
+    title: "Your family assistance requests",
+    metaTitle: "Family portal",
+    description:
+      "Requests you've made to MISSION 20 family assistance, where each one stands and the messages about it. Private to you.",
+    indexable: false,
+    changeFrequency: "never",
+    priority: 0,
+    plan: ["Your requests", "Status in MISSION 20's own terms", "Messages"],
+    phase: "F2",
+  },
+  portalSignIn: {
+    path: "/portal/sign-in",
+    label: "SIGN IN",
+    title: "Sign in with your email",
+    metaTitle: "Sign in to the family portal",
+    description:
+      "We email you a one-time code. No password to remember, and nothing to sign in with except an address you can read.",
+    indexable: false,
+    changeFrequency: "never",
+    priority: 0,
+    plan: ["Email", "One-time code"],
+    phase: "F2",
+  },
+  portalNew: {
+    path: "/portal/new",
+    label: "NEW REQUEST",
+    title: "Request family assistance",
+    metaTitle: "New family assistance request",
+    description:
+      "Tell MISSION 20 what's happening so someone can point you to the right office and procedure. Free, with a reply within two weeks.",
+    indexable: false,
+    changeFrequency: "never",
+    priority: 0,
+    plan: ["Scam check", "About you", "What's happening", "Acknowledgments"],
+    phase: "F2",
+  },
+  staff: {
+    path: "/staff",
+    label: "STAFF CONSOLE",
+    title: "Family assistance queue",
+    metaTitle: "Staff console",
+    description:
+      "Open family assistance cases for MISSION 20 staff: unclaimed requests first, then your own, with the date each was last touched.",
+    indexable: false,
+    changeFrequency: "never",
+    priority: 0,
+    plan: ["Unclaimed", "Assigned to you", "Recently closed"],
+    phase: "F2",
+  },
+} as const satisfies Record<string, RouteDef>;
+
+/**
  * Primary navigation, in the order given in the brief. Family Assistance
  * took About's place (approved 13 DEC 2026); About is in the menu's
  * secondary links and the footer.
@@ -341,6 +403,7 @@ export const primaryNav = [
 /** Header action by section: the family pages get their own. */
 export const sectionCtas = [
   { under: routes.family.path, href: routes.familyRequest.path, label: "Get family assistance" },
+  { under: accountRoutes.portal.path, href: accountRoutes.portalNew.path, label: "New request" },
 ] as const;
 
 export const defaultCta = { href: routes.calculator.path, label: "Start your mission" } as const;

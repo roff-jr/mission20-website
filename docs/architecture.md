@@ -33,7 +33,9 @@ src/
   3d/                       The room: dimensions, lighting states, camera shots, tiers, stills (pure data)
     scene/                  The three.js rig, materials, procedural textures, shaders, the figure
     RoomCanvas.tsx          The live scene (dynamic import, full and lite tiers only)
-  app/                      Routes (all static), sitemap, robots, manifest, icon
+  app/                      Sitemap, robots, manifest, icon
+    (site)/                 Every public page (all static)
+    (account)/              Family portal and staff console (per request, private)
     render/room/            Stills renderer (development and previews only)
   components/
     brand/                  Logo (all lockups), Mark, RoomDrawing (diagram)
@@ -71,9 +73,11 @@ tests/e2e/                  Playwright smoke suite
 
 ### ADR-001 · The whole site is static
 
-The root layout exports `ensureStatic = "navigation"`. Every page must
-prerender completely at build time. A change that introduces request-time
-rendering fails the build instead of quietly slowing the site down.
+The public pages' layout (`src/app/(site)/layout.tsx`) exports
+`ensureStatic = "navigation"`. Every public page must prerender completely at
+build time. A change that introduces request-time rendering fails the build
+instead of quietly slowing the site down. The family portal and staff console
+are the one exception, kept in their own route group (ADR-024).
 
 - Content is read with synchronous file reads, which Cache Components treats as
   predictable and includes in the static output.
@@ -399,9 +403,56 @@ information only: it collects nothing and stays static.
   "Get family assistance" anywhere under `/family`.
 - Checklists keep ticks in `localStorage` (`m20.family.checklists.v1`). There
   is no free text, so nothing a family types is stored anywhere.
-- Questions go through the existing contact form until F2 adds the request
-  portal (Supabase Auth, consent confirmation by the service member, internal
-  status tracking with RLS). Uploads wait for F3.
+- F2 added the request portal (ADR-024). The contact form stays for families
+  who'd rather not sign in. Uploads wait for F3.
+
+### ADR-024 · The family portal renders per request, and the database decides access
+
+Phase F2 adds sign-in, requests, consent and a staff console
+(`docs/family-portal.md` is the runbook).
+
+- **Two route groups.** `app/(site)` holds every public page and keeps
+  `ensureStatic = "navigation"` (ADR-001). `app/(account)` holds `/portal` and
+  `/staff`, which read the session cookie and render per request. The root
+  layout is only the document; each group draws the header, main landmark and
+  footer (`SiteChrome`). The header reads the address, which case pages only
+  learn on request, so in `(account)` it waits behind `<Suspense>` with a
+  placeholder bar. Public pages render it directly: a header behind a
+  boundary hydrates late, and a tap on Menu in that moment was lost.
+  `app/(site)/not-found.tsx` exists so a public page's 404 doesn't nest a
+  second set of chrome inside the first.
+- **No service role key in the portal.** Server Components and Server Actions
+  create a Supabase client with the publishable key and the visitor's cookie
+  (`src/lib/supabase/server.ts`). Reads go through row level security. Writes
+  go through `SECURITY DEFINER` functions that check the caller first. A bug
+  in this app can't show one family another family's request, because the
+  database refuses. `supabase/tests/family_access.sql` proves it.
+- **The browser never talks to Supabase.** Sign-in, reads and writes are
+  server-side, so the CSP keeps `connect-src 'self'` (ADR-004), and the
+  session cookies are `HttpOnly` (`src/lib/supabase/cookies.ts`): page
+  scripts can't read them.
+- **Sign-in is an emailed code.** No passwords. The code page and the link
+  both work; the link uses `token_hash` so it opens on any device.
+  `src/proxy.ts` refreshes the session and sends signed-out visitors to
+  sign-in. Pages check again (`requireViewer`, `requireStaff`); the proxy is a
+  convenience, not the check.
+- **Consent is the database's rule.** A request about a service member's own
+  retirement or separation can't move into document work, referral or
+  waiting on a decision until the member confirms by email. The app greys
+  those statuses out; the database refuses them regardless.
+- **Statuses are MISSION 20's own**, listed once in
+  `src/config/family-cases.ts` and tested against the migration. Every page
+  that shows one says it tracks our review, not a military decision.
+- **Email says nothing about the request.** Resend over its HTTP API, plain
+  text, reference and link only. Sending never blocks a save: if Resend is
+  down the request is still stored and staff can resend.
+- **Caching and indexing.** `/portal` and `/staff` send
+  `Cache-Control: private, no-store`, `X-Robots-Tag: noindex` and
+  `Referrer-Policy: no-referrer`, are disallowed in robots.txt and are absent
+  from the sitemap.
+- **Retention.** A function deletes closed requests older than the period in
+  the privacy notice and refuses anything under 30 days. It isn't scheduled
+  until MISSION 20 sets that period.
 
 ## Quality gates
 
@@ -416,5 +467,6 @@ information only: it collects nothing and stays static.
 
 - The room is live in the hero and the threshold on capable desktops; everywhere else, and in the debrief, it is a still.
 - Benefit, resource and glossary entries need MDX rendering once the first reviewed entry exists; until then, lists show their review state.
-- The contact rate limit is per server instance; a shared store (for example a Supabase table) would make it global.
+- The contact and sign-in rate limits are per server instance; a shared store (for example a Supabase table) would make them global. The database's own limits on requests and messages per person per day are global.
+- Uploads are not supported yet (phase F3).
 - No real content, reviewers or company details. All of these are supplied by MISSION 20.

@@ -5,7 +5,7 @@ import { PageHeader, PageSection } from "@/components/layout/PageHeader";
 import { ButtonLink } from "@/components/ui/Button";
 import { SuppliedText } from "@/components/ui/Placeholder";
 import { familyService } from "@/config/family";
-import { routes } from "@/config/routes";
+import { accountRoutes, routes } from "@/config/routes";
 import { requestCopy as c } from "@/copy/family";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -48,12 +48,15 @@ export default function Page() {
           <div className="mt-6">
             <RuleList items={c.before} />
           </div>
-          <ButtonLink href={routes.contact.path} className="mt-12">
+          <ButtonLink href={accountRoutes.portalNew.path} className="mt-12">
             {c.questionCta}
           </ButtonLink>
         </PageSection>
-        <PageSection id="portal" heading={c.portalHeading}>
+        <PageSection id="contact-form" heading={c.portalHeading}>
           <p className="max-w-(--measure-body) text-silver">{c.portal}</p>
+          <ButtonLink href={routes.contact.path} variant="secondary" className="mt-10">
+            {c.portalCta}
+          </ButtonLink>
         </PageSection>
       </div>
     </>

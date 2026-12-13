@@ -71,6 +71,22 @@ if (!counsel.approvedBy) blockers.push("legal documents: not approved by counsel
 if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY)
   blockers.push("env: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are not set (contact form)");
 
+// 3f. The family portal: sign-in and cases, consent emails, staff notices.
+// Without the first group the portal says it isn't connected. Without the
+// second a service member is never asked to confirm, so their case can't
+// move past initial review.
+{
+  const groups = {
+    "family portal": ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY"],
+    "family portal emails": ["RESEND_API_KEY", "FAMILY_EMAIL_FROM", "FAMILY_NOTIFY_TO"],
+    "family portal rate limits": ["RATE_LIMIT_SALT"],
+  } as const;
+  for (const [what, names] of Object.entries(groups)) {
+    const missing = names.filter((n) => !process.env[n]);
+    if (missing.length) blockers.push(`env: ${missing.join(", ")} not set (${what})`);
+  }
+}
+
 // 4. Published content must not rely on unverified retirement systems.
 for (const name of Object.keys(collections) as CollectionName[]) {
   for (const { file, data } of loadCollection(name).entries) {

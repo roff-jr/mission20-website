@@ -1,6 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { business } from "@/config/business";
 import { indexingAllowed, resolveSiteUrl, site } from "@/config/site";
@@ -9,12 +7,12 @@ import { fontVariables } from "@/design/fonts";
 import "./globals.css";
 
 /**
- * The whole site is static: every route must prerender completely. A change
- * that adds request-time rendering fails the build instead of silently
- * slowing the site down. (Server Actions and route handlers are unaffected.)
+ * The document shared by every page. It reads nothing from the request, so it
+ * stays static. The header, main landmark and footer come from each route
+ * group's layout (SiteChrome): public pages are held static by
+ * app/(site)/layout.tsx; the family portal and staff console (app/(account))
+ * render per request.
  */
-export const ensureStatic = "navigation";
-
 export const metadata: Metadata = {
   metadataBase: resolveSiteUrl(),
   title: { default: site.name, template: `%s · ${site.name}` },
@@ -35,11 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang={site.language} className={fontVariables}>
       <body>
         <SkipLink />
-        <SiteHeader />
-        <main id="main" tabIndex={-1} className="focus:outline-none">
-          {children}
-        </main>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );

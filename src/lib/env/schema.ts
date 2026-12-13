@@ -22,6 +22,17 @@ export const ServerEnvSchema = z.object({
   // Contact requests (Phase 07). Supabase is used only where a backend is needed.
   SUPABASE_URL: z.url().optional(),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(20).optional(),
+  // Family portal (F2). The publishable key is safe in a browser by design, but
+  // the portal only uses it on the server, so it stays out of NEXT_PUBLIC_.
+  // Row level security, not the key, decides what each person can read.
+  SUPABASE_PUBLISHABLE_KEY: z.string().min(20).optional(),
+  // Transactional email through Resend (installed from the Vercel Marketplace).
+  RESEND_API_KEY: z.string().min(10).optional(),
+  // Sender for family portal email, e.g. "MISSION 20 <family@example.com>".
+  // The domain must be verified with the email provider.
+  FAMILY_EMAIL_FROM: z.string().min(3).max(200).optional(),
+  // Staff inbox told about new family cases and replies (no case details).
+  FAMILY_NOTIFY_TO: z.email().optional(),
   // Form abuse protection.
   TURNSTILE_SECRET_KEY: z.string().min(10).optional(),
   // Salt for hashing IP addresses in rate limiting (never stored in clear).

@@ -11,7 +11,8 @@ if (envProblems.length) {
 }
 
 const nextConfig: NextConfig = {
-  // Static by default. The root layout also sets ensureStatic = "navigation".
+  // Static by default: app/(site) sets ensureStatic = "navigation". Only the
+  // family portal and staff console in app/(account) render per request.
   cacheComponents: true,
   partialPrefetching: true,
   typedRoutes: true,
@@ -34,6 +35,17 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders({ dev, allowInlineScripts: true }),
+      },
+      {
+        // The family portal and staff console hold private case information.
+        // Never cache it, never index it, and never leak a consent link in a
+        // Referer header. (Later entries win over the defaults above.)
+        source: "/:area(portal|staff)/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
       },
     ];
   },

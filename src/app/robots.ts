@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { routes } from "@/config/routes";
+import { accountRoutes, routes } from "@/config/routes";
 import { indexingAllowed, resolveSiteUrl } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
@@ -8,7 +8,13 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {
-    rules: { userAgent: "*", allow: "/", disallow: [routes.calculatorReport.path] },
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      // The portal and staff console also send noindex headers; this keeps
+      // crawlers from requesting them at all.
+      disallow: [routes.calculatorReport.path, accountRoutes.portal.path, accountRoutes.staff.path],
+    },
     sitemap: new URL("/sitemap.xml", resolveSiteUrl()).toString(),
   };
 }

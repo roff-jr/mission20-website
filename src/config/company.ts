@@ -20,6 +20,11 @@ export type CompanyInfo = {
   responseTime: Supplied<string>;
   /** How long contact requests are kept before deletion. */
   contactRetention: Supplied<string>;
+  /**
+   * How long a closed family assistance request is kept before deletion.
+   * The database refuses anything under 30 days (purge_closed_family_cases).
+   */
+  familyCaseRetention: Supplied<string>;
 };
 
 export const company: CompanyInfo = {
@@ -33,4 +38,5 @@ export const company: CompanyInfo = {
   specialistBackground: placeholder("SPECIALIST BACKGROUND AND CREDENTIALS"),
   responseTime: placeholder("RESPONSE TIME"),
   contactRetention: placeholder("CONTACT DATA RETENTION PERIOD"),
+  familyCaseRetention: placeholder("FAMILY CASE RETENTION PERIOD"),
 };

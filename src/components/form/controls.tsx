@@ -13,11 +13,17 @@ export function TextInput({ className, ...props }: ComponentProps<"input"> & Par
 /** Native select (best on phones), styled as a well with our chevron. */
 export function Select({
   className,
+  width,
   children,
   ...props
-}: ComponentProps<"select"> & Partial<ControlProps> & { children: ReactNode }) {
+}: ComponentProps<"select"> &
+  Partial<ControlProps> & {
+    children: ReactNode;
+    /** Narrows the control and its arrow together, e.g. "max-w-sm". */
+    width?: string;
+  }) {
   return (
-    <div className="relative">
+    <div className={cx("relative", width)}>
       <select className={cx(controlClasses, "appearance-none pr-12", className)} {...props}>
         {children}
       </select>

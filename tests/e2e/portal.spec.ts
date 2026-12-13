@@ -1,0 +1,82 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { accountRoutes } from "../../src/config/routes";
+import { requestCopy } from "../../src/copy/family";
+import { portalCopy } from "../../src/copy/portal";
+
+/**
+ * The test build has no Supabase project, so the portal must say plainly that
+ * it isn't connected and never pretend to work. Sign-in, intake and the staff
+ * console against a real project are checked by hand (docs/family-portal.md);
+ * who can see what is proved in the database (supabase/tests/family_access.sql).
+ */
+const paths = [
+  ...Object.values(accountRoutes).map((r) => r.path),
+  "/portal/cases/M20-ABCDEF",
+  "/staff/cases/M20-ABCDEF",
+  "/portal/confirm/not-a-real-token",
+];
+
+for (const path of paths) {
+  test(`${path} is private, accessible and says the portal isn't connected`, async ({ page }) => {
+    const problems: string[] = [];
+    page.on("console", (m) => {
+      if (m.type() === "error" || m.type() === "warning") problems.push(m.text());
+    });
+    page.on("pageerror", (e) => problems.push(e.message));
+
+    const response = await page.goto(path, { waitUntil: "networkidle" });
+    expect(response?.status()).toBe(200);
+    const headers = response!.headers();
+    expect(headers["cache-control"]).toContain("no-store");
+    expect(headers["x-robots-tag"]).toContain("noindex");
+    expect(headers["referrer-policy"]).toBe("no-referrer");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page).toHaveTitle(/MISSION 20/);
+    const notice = page.getByRole("heading", { name: portalCopy.notConnected.heading });
+    await expect(notice).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: portalCopy.notConnected.cta })).toHaveAttribute(
+      "href",
+      "/contact",
+    );
+    // Nothing that looks like a working form.
+    await expect(page.getByRole("main").getByRole("textbox")).toHaveCount(0);
+
+    const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(axe.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+    expect(problems).toEqual([]);
+  });
+}
+
+test("the sign-in link handler goes back to sign-in without a token", async ({ page }) => {
+  await page.goto("/portal/auth/confirm?token_hash=nope&type=email");
+  await expect(page).toHaveURL(/\/portal\/sign-in$/);
+});
+
+test("the request page leads to the portal, with the contact form as the other way in", async ({ page }) => {
+  await page.goto("/family/request");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("link", { name: requestCopy.questionCta })).toHaveAttribute(
+    "href",
+    accountRoutes.portalNew.path,
+  );
+  await expect(main.getByRole("link", { name: requestCopy.portalCta })).toHaveAttribute("href", "/contact");
+});
+
+test("the portal stays out of the sitemap and robots", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).not.toContain("/portal");
+  expect(sitemap).not.toContain("/staff");
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toMatch(/Disallow: \//);
+});
+
+test("the privacy notice covers family requests", async ({ page }) => {
+  await page.goto("/legal/privacy");
+  const main = page.getByRole("main");
+  await expect(main).toContainText("family assistance request lives in a private account");
+  await expect(main).toContainText("[FAMILY CASE RETENTION PERIOD]");
+  await expect(main).toContainText("sent through Resend");
+});

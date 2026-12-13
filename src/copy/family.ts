@@ -502,8 +502,8 @@ export const requestCopy = {
   urgentHeading: "Is this an emergency?",
   questionHeading: "If it isn't an emergency",
   question:
-    "Send your question through our contact form, and choose “Family member” when it asks about your connection to service.",
-  questionCta: "Write to us",
+    "Start a private request. You sign in with a code we email you, so there's no password to remember, and the request gets its own page where you can follow our review and write back.",
+  questionCta: "Request family assistance",
   beforeHeading: "Before you write",
   before: [
     "A message to MISSION 20 isn't an official military application or request, and it doesn't start any military process.",
@@ -515,9 +515,10 @@ export const requestCopy = {
   responseLabel: "Reply time",
   costLabel: "Cost",
   cost: "Free",
-  portalHeading: "Coming next: a private request page",
+  portalHeading: "Rather not sign in?",
   portal:
-    "We're building a request form with a private page where you can follow your question through our review. Its progress steps will be MISSION 20's own, separate from any military decision. Until it opens, the contact form is the way to reach us.",
+    "Send your question through our contact form, and choose “Family member” when it asks about your connection to service. We'll reply by email. There's no tracking page for a contact form message.",
+  portalCta: "Write to us",
 } as const;
 
 export const familyHomeCopy = {

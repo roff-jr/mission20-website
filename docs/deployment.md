@@ -1,8 +1,10 @@
 # Deploying MISSION 20
 
-The site is a static Next.js build with one server action (the contact form).
-It is designed for Vercel, with Supabase holding contact requests and nothing
-else.
+The public site is a static Next.js build with one server action (the
+contact form). The family portal and staff console (`/portal`, `/staff`)
+render per request. It is designed for Vercel, with Supabase holding contact
+requests and family assistance requests, and Resend sending the portal's
+email. The portal's own setup is in `docs/family-portal.md`.
 
 **Read this first:** production builds fail on purpose until the launch gate
 is clear (ADR-007). Today it reports about 40 blockers, all of them things only
@@ -30,12 +32,16 @@ every placeholder, so the site can be reviewed safely before launch.
 | `SUPABASE_URL`               | Required          | A separate project, or none | Without it the form says it isn't connected and stores nothing |
 | `SUPABASE_SERVICE_ROLE_KEY`  | Required (secret) | As above                    | Server only. Never prefix with `NEXT_PUBLIC_`                  |
 | `RATE_LIMIT_SALT`            | Required (secret) | Recommended                 | 32+ random characters                                          |
+| `SUPABASE_PUBLISHABLE_KEY`   | Required          | Same project, or none       | Family portal. Public by design; RLS protects the data         |
+| `RESEND_API_KEY`             | Required (secret) | Recommended                 | Family portal emails (consent, updates, staff notices)         |
+| `FAMILY_EMAIL_FROM`          | Required          | As above                    | Sender on a domain verified in Resend                          |
+| `FAMILY_NOTIFY_TO`           | Required          | As above                    | Staff inbox for new requests and family replies                |
 
 The build validates these on start and refuses a secret that's been made
-public by mistake. Nothing else is needed: the 3D room, the stills and the
-planning console run entirely in the browser.
+public by mistake. The 3D room, the stills and the planning console need
+nothing: they run entirely in the browser.
 
-## 2. Supabase (contact requests only)
+## 2. Supabase
 
 1. Create a project (a region close to your visitors).
 2. Run `supabase/migrations/0001_contact_requests.sql` in the SQL editor, or
@@ -45,6 +51,10 @@ planning console run entirely in the browser.
 3. Copy the project URL and the **service role** key into Vercel (above).
 4. Once MISSION 20 confirms the retention period in the privacy notice,
    schedule the deletion job shown at the end of the migration.
+5. For the family portal, apply `0002` and `0003` as well, then follow
+   `docs/family-portal.md` (email settings, redirect URLs, the first
+   administrator, retention). These are already applied on the current
+   project.
 
 ## 3. What only MISSION 20 can do before launch
 

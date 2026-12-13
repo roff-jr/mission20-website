@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-import { submitContact, type ContactState } from "@/app/contact/actions";
+import { submitContact, type ContactState } from "@/app/(site)/contact/actions";
 import { Checkbox, ErrorSummary, RadioGroup } from "@/components/form/choices";
 import { Select, Textarea, TextInput } from "@/components/form/controls";
 import { Field } from "@/components/form/Field";

@@ -7,15 +7,21 @@ import { business, REGULATORY_STATUS } from "./business";
 import { disclaimers } from "./disclaimers";
 import { jurisdictions } from "./jurisdictions";
 import { retirementSystems } from "./retirement-systems";
-import { legalDocs, primaryNav, routes, type RouteDef } from "./routes";
+import { accountRoutes, legalDocs, primaryNav, routes, type RouteDef } from "./routes";
 import { site } from "./site";
 
 const appDir = join(process.cwd(), "src/app");
-const allRoutes: RouteDef[] = Object.values(routes);
+/** Route groups add a folder to the file path but not to the URL. */
+const routeGroups = ["(site)", "(account)"];
+const allRoutes: RouteDef[] = [...Object.values(routes), ...Object.values(accountRoutes)];
+
+function hasPageFile(path: string): boolean {
+  return routeGroups.some((group) => existsSync(join(appDir, group, path, "page.tsx")));
+}
 
 describe("route registry", () => {
   it.each(allRoutes.map((r) => [r.path, r] as const))("%s has a page file", (path) => {
-    expect(existsSync(join(appDir, path, "page.tsx"))).toBe(true);
+    expect(hasPageFile(path)).toBe(true);
   });
 
   it("has unique paths", () => {

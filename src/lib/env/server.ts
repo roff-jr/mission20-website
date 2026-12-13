@@ -24,6 +24,10 @@ export const envGroups = {
     "CONTACT_NOTIFY_TO",
     "EMAIL_PROVIDER_API_KEY",
   ],
+  /** Sign-in and reading cases. Without these the portal says it isn't connected. */
+  familyPortal: ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY"],
+  /** Consent requests and update notices. */
+  familyEmail: ["RESEND_API_KEY", "FAMILY_EMAIL_FROM", "FAMILY_NOTIFY_TO"],
 } as const satisfies Record<string, ReadonlyArray<keyof ServerEnv>>;
 
 type Group = keyof typeof envGroups;
