@@ -58,7 +58,7 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
       body: [
         "The planning console runs in your browser. Your answers stay in that browser tab and are never sent to us.",
         "If you contact us, we keep what you send only to reply, for {contactRetention}, and then delete it.",
-        "A family assistance request lives in a private account. Only you, a service member who confirmed the request, and our staff can open it. We keep a closed request for {familyCaseRetention}, and then delete it.",
+        "A family assistance request lives in a private account. Only you, a service member who confirmed the request, and our staff can open it. We keep a closed request for {familyCaseRetention}, and then delete it, apart from a short record of its dates that we keep for {familyRecordRetention}.",
         "We never ask for your Social Security number, military ID number, passwords, account credentials or medical details.",
       ],
     },
@@ -98,7 +98,8 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
     {
       heading: "How long we keep it",
       body: [
-        "A closed family request is kept for {familyCaseRetention}, then deleted with its messages, its history and the service member's answer. An open request is kept while it's open.",
+        "A closed family request is kept for {familyCaseRetention}, then deleted with its messages and history. An open request is kept while it's open.",
+        "When we delete a closed request, we keep a short record of it for {familyRecordRetention} from the day it closed: its reference, when it opened and closed, and whether the service member agreed, declined or withdrew, with the date. It holds no names, email addresses, summary or messages. It lets us answer a question or a complaint about a request after the request itself is gone.",
         "Contact form messages are kept for {contactRetention}, then deleted.",
         "Supabase keeps daily backups of the database for {backupRetention}, so a deleted request can remain in a backup for up to {backupRetention} after it's deleted.",
         "Vercel and Supabase keep records of requests to the site and of sign-ins, such as IP addresses and times, for {securityLogRetention}. Resend keeps a record of each email we send for {emailLogRetention}.",

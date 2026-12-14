@@ -454,7 +454,9 @@ Phase F2 adds sign-in, requests, consent and a staff console
   MISSION 20 set on 14 DEC 2026. An hourly pg_cron job (migration 0004)
   deletes those closed more than 71 hours ago; the function refuses a period
   under one day. The family sees the deletion time and gets a closing email
-  that says so, the one email that names a status.
+  that says so, the one email that names a status. A short record (reference,
+  dates, last agreement answer) is kept for 30 days in the private schema,
+  out of the website's reach (migration 0006).
 
 ## Quality gates
 

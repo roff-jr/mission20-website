@@ -145,6 +145,14 @@ request, and the closing email tells them to copy what they want to keep.
 To change the period, change all four and add a migration that reschedules
 the job (`cron.schedule` with the same name replaces it).
 
+Since migration 0006 the same job first copies a short record of each request
+it deletes into `private.family_case_records`: the reference, when it opened
+and closed, and the service member's last answer with its date. No names,
+email addresses, summary or messages. Records are deleted 30 days after the
+request closed (`caseLimits.closedRecordDays`, `company.familyRecordRetention`).
+The website can't read them; use the Supabase dashboard when a question about
+an old request comes up. See `docs/data-retention.md`.
+
 ### 5. Before launch
 
 - **Upgrade Supabase to Pro.** Free projects pause after a week without

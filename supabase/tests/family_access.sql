@@ -427,6 +427,42 @@ do $$ begin
   end if;
 end $$;
 
+-- A short record outlives the request: four facts, no names or text, for 30 days.
+do $$ begin
+  if not exists (select 1 from private.family_case_records r
+                  where r.opened_at is not null and r.closed_at < now() - interval '72 hours'
+                    and r.consent = 'not-needed') then
+    raise exception 'FAIL records: no record of the deleted request';
+  end if;
+  if (select array_agg(column_name::text order by column_name) from information_schema.columns
+       where table_schema = 'private' and table_name = 'family_case_records')
+     <> array['closed_at', 'consent', 'consent_changed_at', 'opened_at', 'reference', 'request_deleted_at'] then
+    raise exception 'FAIL records: the record holds more than the agreed facts';
+  end if;
+end $$;
+do $$ begin
+  perform private.purge_family_case_records(interval '1 day');
+  raise exception 'FAIL records: accepted a period shorter than the request''s own';
+exception when others then if sqlerrm not like 'record period under 3 days%' then raise; end if; end $$;
+insert into private.family_case_records (reference, opened_at, closed_at, consent)
+values ('M20-OLDREC', now() - interval '40 days', now() - interval '31 days', 'confirmed'),
+       ('M20-NEWREC', now() - interval '35 days', now() - interval '29 days', 'withdrawn');
+do $$ begin
+  perform private.purge_family_case_records(interval '30 days');
+  if exists (select 1 from private.family_case_records where reference = 'M20-OLDREC') then
+    raise exception 'FAIL records: kept a record past 30 days';
+  end if;
+  if not exists (select 1 from private.family_case_records where reference = 'M20-NEWREC') then
+    raise exception 'FAIL records: deleted a record before 30 days';
+  end if;
+end $$;
+set local role authenticated;
+do $$ begin
+  perform 1 from private.family_case_records;
+  raise exception 'FAIL records: a signed-in user can read the records';
+exception when insufficient_privilege then null; end $$;
+reset role;
+
 select 'family access tests passed' as result;
 
 rollback;

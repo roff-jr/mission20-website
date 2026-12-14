@@ -90,15 +90,25 @@ describe("family case vocabulary matches the database", () => {
 });
 
 describe("closed requests are deleted on the promised schedule", () => {
-  const retention = readFileSync(join(process.cwd(), "supabase/migrations/0004_family_case_retention.sql"), "utf8");
+  // The latest schedule for the job wins: cron.schedule with the same name replaces it.
+  const job = [
+    ...migrations.matchAll(/cron\.schedule\(\s*'family-case-retention',\s*'(\d+) \* \* \* \*',\s*\$\$([^$]*)\$\$/g),
+  ].at(-1);
 
   it("runs the purge every hour with a window that ends inside the promise", () => {
-    const job = retention.match(
-      /cron\.schedule\(\s*'family-case-retention',\s*'(\d+) \* \* \* \*',\s*\$\$select private\.purge_closed_family_cases\(interval '(\d+) hours'\)\$\$/,
-    );
-    expect(job).not.toBeNull();
+    expect(job).toBeDefined();
+    const hours = job![2].match(/purge_closed_family_cases\(interval '(\d+) hours'\)/);
+    expect(hours).not.toBeNull();
     // A case closed just after a run waits one more hour at most.
-    expect(Number(job![2]) + 1).toBeLessThanOrEqual(caseLimits.closedRetentionHours);
+    expect(Number(hours![1]) + 1).toBeLessThanOrEqual(caseLimits.closedRetentionHours);
+  });
+
+  it("keeps the short record for the period the privacy notice gives", async () => {
+    const { company } = await import("./company");
+    const days = job![2].match(/purge_family_case_records\(interval '(\d+) days'\)/);
+    expect(days).not.toBeNull();
+    expect(Number(days![1])).toBe(caseLimits.closedRecordDays);
+    expect(company.familyRecordRetention).toBe(`${caseLimits.closedRecordDays} days`);
   });
 
   it("states the same period to families, staff and the privacy notice", async () => {

@@ -25,6 +25,8 @@ export type CompanyInfo = {
    * The database refuses anything under one day (purge_closed_family_cases).
    */
   familyCaseRetention: Supplied<string>;
+  /** How long the short record of a closed family request is kept after it closes. */
+  familyRecordRetention: Supplied<string>;
   /** Where the company is incorporated. The legal reviewer asked for it (14 DEC 2026). */
   incorporationJurisdiction: Supplied<string>;
   /**
@@ -58,6 +60,8 @@ export const company: CompanyInfo = {
   contactRetention: placeholder("CONTACT DATA RETENTION PERIOD"),
   /** Supplied by MISSION 20 (14 DEC 2026). Enforced hourly by supabase/migrations/0004. */
   familyCaseRetention: "up to 3 days",
+  /** Supplied by MISSION 20 (14 DEC 2026). Enforced hourly by supabase/migrations/0006. */
+  familyRecordRetention: "30 days",
   incorporationJurisdiction: placeholder("JURISDICTION OF INCORPORATION"),
   /**
    * Supabase's Pro plan keeps daily backups for 7 days (supabase.com/docs/guides/platform/backups,

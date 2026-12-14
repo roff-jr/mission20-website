@@ -169,6 +169,12 @@ export const caseLimits = {
    * three days. An hourly job deletes them (supabase/migrations/0004).
    */
   closedRetentionHours: 72,
+  /**
+   * Supplied by MISSION 20 (14 DEC 2026): a short record of each closed request
+   * (reference, dates, the service member's last answer) is kept for 30 days
+   * after it closes. Same hourly job, supabase/migrations/0006.
+   */
+  closedRecordDays: 30,
 } as const;
 
 /** When a closed request will be gone, at the latest. */
