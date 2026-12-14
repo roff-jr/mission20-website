@@ -1,5 +1,5 @@
 /**
- * Generated from the live schema (supabase/migrations 0001 to 0008) with the
+ * Generated from the live schema (supabase/migrations 0001 to 0009) with the
  * Supabase type generator, then trimmed to what the app uses. Regenerate after
  * every migration; the RLS tests in supabase/tests cover the behaviour these
  * types can't express.

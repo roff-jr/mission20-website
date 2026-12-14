@@ -326,6 +326,14 @@ do $$ begin
     raise exception 'FAIL service: adding not in the history';
   end if;
 end $$;
+reset role;
+do $$ begin
+  if not exists (select 1 from private.storage_deletions where bucket = 'family-uploads-incoming'
+                  and path = current_setting('t.retire') || '/d0c00000-0000-4000-8000-000000000001') then
+    raise exception 'FAIL service: the original was not queued once the rebuilt file was ready';
+  end if;
+end $$;
+set local role service_role;
 do $$ begin
   perform public.complete_family_document('d0c00000-0000-4000-8000-000000000002', 'image/jpeg', 700, 1);
   raise exception 'FAIL service: completed a document that was never checked';
@@ -343,11 +351,26 @@ do $$ begin
                   and path = current_setting('t.retire') || '/d0c00000-0000-4000-8000-000000000003') then
     raise exception 'FAIL sweep: the interrupted original was not queued';
   end if;
+  if not exists (select 1 from private.storage_deletions where bucket = 'family-documents'
+                  and path = current_setting('t.retire') || '/d0c00000-0000-4000-8000-000000000003.jpg') then
+    raise exception 'FAIL sweep: a rebuilt file saved before the interruption was not queued';
+  end if;
   if exists (select 1 from public.family_documents where id = 'd0c00000-0000-4000-8000-000000000004') then
     raise exception 'FAIL sweep: a day-old refusal was kept';
   end if;
   if (select status from public.family_documents where id = 'd0c00000-0000-4000-8000-000000000002') <> 'waiting' then
     raise exception 'FAIL sweep: touched an upload still in progress';
+  end if;
+end $$;
+set local role service_role;
+do $$ begin
+  perform public.reject_family_document('d0c00000-0000-4000-8000-000000000002', 'unreadable');
+end $$;
+reset role;
+do $$ begin
+  if (select count(*) from private.storage_deletions
+       where path like current_setting('t.retire') || '/d0c00000-0000-4000-8000-000000000002%') < 3 then
+    raise exception 'FAIL reject: not every file the document could have was queued';
   end if;
 end $$;
 
