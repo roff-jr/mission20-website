@@ -73,6 +73,14 @@ test("a document link signed out goes to sign-in and is never cached or indexed"
   expect(response.headers()["x-robots-tag"]).toContain("noindex");
 });
 
+test("the hourly file sweep refuses a caller without the schedule's secret", async ({ request }) => {
+  const response = await request.post("/api/family-documents/sweep");
+  expect(response.status()).toBe(401);
+  expect(await response.text()).not.toContain("deleted");
+  const wrong = await request.post("/api/family-documents/sweep", { headers: { authorization: "Bearer nope" } });
+  expect(wrong.status()).toBe(401);
+});
+
 test("public pages can only connect to the site itself", async ({ request }) => {
   const csp = (await request.get("/")).headers()["content-security-policy"];
   expect(csp).toMatch(/(^|; )connect-src 'self'(;|$)/);

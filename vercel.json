@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "family-document-sweep": {
+      "schedule": "53 * * * *",
+      "path": "/api/family-documents/sweep",
+      "requestMethod": "POST"
+    }
+  }
+}

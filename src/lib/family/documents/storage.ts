@@ -71,6 +71,30 @@ export async function removeDocumentFiles(caseId: string, docId: string): Promis
   ]);
 }
 
+/**
+ * Originals in the incoming bucket older than the given age. Nothing should
+ * be there for long: a finished check deletes its original, and a refusal or
+ * the sweep queues it. One can still land late, because an upload link lasts
+ * 2 hours and the sweep may have given up on its row after 1, so the hourly
+ * sweep looks for leftovers. Paths are <case>/<doc>: one folder level.
+ */
+export async function staleIncoming(olderThanMs: number, now = Date.now()): Promise<string[] | null> {
+  const bucket = service().storage.from(BUCKETS.incoming);
+  const folders = await bucket.list("", { limit: 1000 });
+  if (folders.error) return null;
+  const stale: string[] = [];
+  for (const folder of folders.data.filter((f) => f.id === null)) {
+    const files = await bucket.list(folder.name, { limit: 1000 });
+    if (files.error) return null;
+    for (const file of files.data) {
+      if (file.id && file.created_at && now - Date.parse(file.created_at) > olderThanMs) {
+        stale.push(`${folder.name}/${file.name}`);
+      }
+    }
+  }
+  return stale;
+}
+
 export async function viewLink(path: string, seconds: number): Promise<string | null> {
   const { data, error } = await service().storage.from(BUCKETS.documents).createSignedUrl(path, seconds);
   return error ? null : data.signedUrl;
