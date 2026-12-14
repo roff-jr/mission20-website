@@ -49,6 +49,10 @@ do $$ begin
   perform public.open_family_case('Anon', 'spouse', 'documents', 'army', 'An anonymous attempt to open a case.');
   raise exception 'FAIL anon: opened a case';
 exception when insufficient_privilege then null; end $$;
+do $$ begin
+  perform public.withdraw_family_consent('00000000-0000-4000-8000-000000000000');
+  raise exception 'FAIL anon: called withdrawal';
+exception when insufficient_privilege then null; end $$;
 reset role;
 
 -- A opens two cases. ------------------------------------------------------------------
@@ -124,6 +128,9 @@ do $$ begin
   if (select state from public.family_consent_details(current_setting('t.token'))) <> 'wrong-account' then
     raise exception 'FAIL A: saw consent details meant for the member';
   end if;
+  if (select applicant_email from public.family_consent_details(current_setting('t.token'))) is not null then
+    raise exception 'FAIL A: wrong account was shown an email address';
+  end if;
 end $$;
 -- Sensitive identifiers are refused even if the form's check is bypassed.
 do $$ begin
@@ -153,6 +160,10 @@ exception when others then if sqlerrm <> 'not-found' then raise; end if; end $$;
 do $$ begin
   perform public.mark_family_consent_emailed(current_setting('t.retire')::uuid);
   raise exception 'FAIL B: touched another family''s case';
+exception when others then if sqlerrm <> 'not-found' then raise; end if; end $$;
+do $$ begin
+  perform public.withdraw_family_consent(current_setting('t.retire')::uuid);
+  raise exception 'FAIL B: withdrew on another family''s case';
 exception when others then if sqlerrm <> 'not-found' then raise; end if; end $$;
 reset role;
 
@@ -187,6 +198,10 @@ exception when others then if sqlerrm <> 'consent-required' then raise; end if; 
 do $$ begin
   perform public.staff_set_family_case_status(current_setting('t.retire')::uuid, 'initial-review');
 end $$;
+do $$ begin
+  perform public.withdraw_family_consent(current_setting('t.retire')::uuid);
+  raise exception 'FAIL S1: staff withdrew the member''s agreement';
+exception when others then if sqlerrm <> 'not-found' then raise; end if; end $$;
 reset role;
 
 -- S2 can't see or touch S1's cases. ---------------------------------------------------------
@@ -229,6 +244,9 @@ do $$ begin
   if (select state from public.family_consent_details(current_setting('t.token'))) <> 'open' then
     raise exception 'FAIL M: consent details not open for the named member';
   end if;
+  if (select applicant_email from public.family_consent_details(current_setting('t.token'))) <> 'a@family.test' then
+    raise exception 'FAIL M: the requester''s sign-in email is not shown';
+  end if;
   perform public.answer_family_consent(current_setting('t.token'), 'confirmed');
   if (select count(*) from public.family_cases) <> 1 then raise exception 'FAIL M: does not see the case after confirming'; end if;
   if (select state from public.family_consent_details(current_setting('t.token'))) <> 'confirmed' then
@@ -259,6 +277,56 @@ do $$ begin
   end if;
   perform public.staff_set_family_case_status(current_setting('t.leave')::uuid, 'case-closed');
 end $$;
+reset role;
+
+-- The service member withdraws. Only they can; it ends their access and the gated step.
+select set_config('request.jwt.claims',
+  '{"sub":"0a0a0a0a-0000-4000-8000-00000000000a","email":"a@family.test","role":"authenticated"}', true);
+set local role authenticated;
+do $$ begin
+  perform public.withdraw_family_consent(current_setting('t.retire')::uuid);
+  raise exception 'FAIL A: withdrew the service member''s agreement';
+exception when others then if sqlerrm <> 'not-found' then raise; end if; end $$;
+reset role;
+
+select set_config('request.jwt.claims',
+  '{"sub":"0c0c0c0c-0000-4000-8000-00000000000c","email":"member@family.test","role":"authenticated"}', true);
+set local role authenticated;
+do $$ begin
+  if public.withdraw_family_consent(current_setting('t.retire')::uuid) is null then
+    raise exception 'FAIL M: withdrawal returned no reference';
+  end if;
+  if (select count(*) from public.family_cases) <> 0 then raise exception 'FAIL M: still sees the case after withdrawing'; end if;
+end $$;
+do $$ begin
+  perform public.withdraw_family_consent(current_setting('t.retire')::uuid);
+  raise exception 'FAIL M: withdrew twice';
+exception when others then if sqlerrm <> 'not-found' then raise; end if; end $$;
+reset role;
+
+do $$ begin
+  if (select consent from public.family_cases where id = current_setting('t.retire')::uuid) <> 'withdrawn' then
+    raise exception 'FAIL withdrawal: consent not marked withdrawn';
+  end if;
+  if (select status from public.family_cases where id = current_setting('t.retire')::uuid) <> 'initial-review' then
+    raise exception 'FAIL withdrawal: gated step not moved back to initial review';
+  end if;
+  if not exists (select 1 from public.family_case_events where case_id = current_setting('t.retire')::uuid
+                  and kind = 'consent' and consent = 'withdrawn' and visible_to_family) then
+    raise exception 'FAIL withdrawal: not in the family''s history';
+  end if;
+end $$;
+
+select set_config('request.jwt.claims',
+  '{"sub":"05050505-0000-4000-8000-000000000001","email":"s1@staff.test","role":"authenticated"}', true);
+set local role authenticated;
+do $$ begin
+  if (select count(*) from public.family_case_recipients(current_setting('t.retire')::uuid)) <> 1 then
+    raise exception 'FAIL S1: a member who withdrew still gets emails';
+  end if;
+  perform public.staff_set_family_case_status(current_setting('t.retire')::uuid, 'documentation-preparation');
+  raise exception 'FAIL S1: moved a withdrawn case into document work';
+exception when others then if sqlerrm <> 'consent-required' then raise; end if; end $$;
 reset role;
 
 select set_config('request.jwt.claims',

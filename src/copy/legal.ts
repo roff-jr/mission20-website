@@ -25,7 +25,7 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
     {
       heading: "What MISSION 20 is",
       body: [
-        "MISSION 20 is an independent retirement-planning and financial-education platform for service members and their families, operated by {legalName}.",
+        "MISSION 20 is an independent retirement-planning and financial-education platform for service members and their families, operated by {legalName}, incorporated in {incorporationJurisdiction}.",
         "It provides general education and planning tools. It does not provide individualized investment, tax or legal advice, and it does not sell or recommend investment products.",
       ],
     },
@@ -67,7 +67,7 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
       body: [
         "Contact form: your name, email address, optional phone number, a broad description of your service and timeline, and your message.",
         "Family assistance: your email address, the name you give, your relationship to the service member, their branch, the kind of help you need, your summary and the messages on the request. When you ask about a service member's own retirement or separation, we also keep the email address you give for them, so we can ask whether they agree.",
-        "We record when a request changes and who changed it, so you and our staff can see its history.",
+        "We record when a request changes and who changed it, so you and our staff can see its history. If a service member agrees, declines or later withdraws, we record that too.",
         "Technical data: our hosting provider processes standard request data (such as IP address and browser type) to deliver and protect the site. We don't use advertising trackers.",
       ],
     },
@@ -80,9 +80,35 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
       ],
     },
     {
+      heading: "Cookies and storage in your browser",
+      body: [
+        "The family portal sets cookies that keep you signed in. The portal needs them to work, scripts on the page can't read them, and they aren't used to follow you around the web.",
+        "The planning console keeps your answers in the browser tab you're using, and the document checklists keep your ticks in this browser. Neither is sent to us.",
+        "We don't use analytics, advertising or social media cookies. We don't track visitors across other sites or over time, so every visit is treated the same whether or not your browser sends a Do Not Track signal.",
+      ],
+    },
+    {
+      heading: "How we protect family requests",
+      body: [
+        "Requests are stored with Supabase in the United States. The database itself checks who is asking before it returns a request, so the rule about who can see what doesn't rest on the website alone.",
+        "Staff see only requests waiting to be claimed and the ones assigned to them. Administrators can see every request. Staff notes on a request are never shown to the family.",
+        "Every connection to the site and to the database is encrypted. Sign-in uses a one-time code sent by email, so there's no password to steal or reuse.",
+      ],
+    },
+    {
+      heading: "How long we keep it",
+      body: [
+        "A closed family request is kept for {familyCaseRetention}, then deleted with its messages, its history and the service member's answer. An open request is kept while it's open.",
+        "Contact form messages are kept for {contactRetention}, then deleted.",
+        "Supabase keeps daily backups of the database for {backupRetention}, so a deleted request can remain in a backup for up to {backupRetention} after it's deleted.",
+        "Vercel and Supabase keep records of requests to the site and of sign-ins, such as IP addresses and times, for {securityLogRetention}. Resend keeps a record of each email we send for {emailLogRetention}.",
+      ],
+    },
+    {
       heading: "Your choices",
       body: [
-        "You can ask us what we hold about you, ask us to correct it or ask us to delete it by writing to {email}. That includes a family assistance request, open or closed.",
+        "You can ask us what we hold about you, ask us to correct it or ask us to delete it by writing to {email}. That includes a family assistance request, open or closed. We reply from that address to check the request came from you, and we answer within {privacyResponseTime}.",
+        "{statePrivacyRights}",
         "You can clear the planning console's answers at any time with 'Clear my numbers', or by closing the tab.",
       ],
     },
@@ -110,13 +136,38 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
       heading: "Family assistance",
       body: [
         "A family assistance request isn't an official military application, and it doesn't start any military process. Leave, retirement and separation are decided by the service member's command and the military offices our guides name.",
-        "Our help is general information and administrative assistance. It isn't legal advice, and we don't represent you or the service member to anyone.",
-        "We help with a service member's own retirement or separation only after they confirm by email that they agree. That email tells us they agreed. It doesn't prove who they are or give anyone legal authority, and we never act in their place.",
+        "Our help is general information and administrative assistance. It isn't legal advice, and we don't represent you or the service member to anyone. Sending a request doesn't create an attorney-client relationship with MISSION 20 or anyone else.",
+        "We help with a service member's own retirement or separation only after they confirm by email that they agree. That email tells us they agreed. It doesn't prove who they are or give anyone legal authority, and we never act in their place. They can withdraw their agreement at any time, and then we stop.",
         "Family assistance is free. No payment, to us or anyone else, makes a military approval more likely.",
         "Only share what you have the right to share. Never include Social Security numbers, military ID numbers, passwords, account details, medical records, classified information or anything about where a unit is or what it's doing.",
       ],
     },
-    { heading: "Who we are", body: ["{legalName}, {address}."] },
+    {
+      heading: "Your account",
+      body: [
+        "You can stop using the family portal at any time, and ask us to delete your request and account by writing to {email}.",
+        "We may suspend or close a portal account that's used to harass anyone, to pose as someone else, to run a scam or to send what these terms ask you not to send.",
+      ],
+    },
+    {
+      heading: "Availability",
+      body: [
+        "We may change, pause or stop any part of the site, including the family portal, and it may sometimes be unavailable.",
+      ],
+    },
+    {
+      heading: "Our content",
+      body: [
+        "The text, tools and design of MISSION 20 belong to {legalName}. You may print or share pages for your own use. The official sources we link to belong to their publishers.",
+      ],
+    },
+    { heading: "Liability", body: ["{liabilityTerms}"] },
+    { heading: "Governing law and disputes", body: ["{governingLawTerms}"] },
+    {
+      heading: "Your rights as a consumer",
+      body: ["Nothing in these terms takes away rights you have under consumer protection law that can't be waived."],
+    },
+    { heading: "Who we are", body: ["{legalName}, {address}. Incorporated in {incorporationJurisdiction}."] },
   ],
   accessibility: [
     {
@@ -129,6 +180,7 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
       heading: "How we check",
       body: [
         "Every page is tested automatically for accessibility on desktop and mobile with each change, and charts always have a written summary and a table.",
+        "Automated tests find many problems but not all of them, and the site hasn't yet been audited by people who use assistive technology. Until it has, we don't claim that it fully meets WCAG 2.1 AA.",
         "The 3D room is decorative. Visitors who prefer reduced motion see still images, and nothing on the site depends on the 3D scene.",
       ],
     },

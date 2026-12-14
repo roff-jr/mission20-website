@@ -128,7 +128,7 @@ export const familyHubCopy = {
     {
       name: "Legal advice",
       given: false,
-      text: "Advice on your rights in your situation comes from a lawyer. Military legal assistance offices give it free to eligible service members and families. MISSION 20 doesn't give legal advice and doesn't represent anyone.",
+      text: "Advice on your rights in your situation comes from a lawyer. Military legal assistance offices give it free to eligible service members and families. MISSION 20 doesn't give legal advice and doesn't represent anyone, and nothing on this site creates an attorney-client relationship.",
     },
   ],
   givenLabel: "MISSION 20 provides this",
@@ -196,8 +196,8 @@ export const emergencyLeaveCopy = {
     sources: ["redCross"],
   },
   neverPay: {
-    heading: "Nobody pays for leave",
-    text: "A service member never pays to take leave, and there are no leave papers to buy. Anyone asking you for money to bring someone home is running a scam.",
+    heading: "Leave isn't for sale",
+    text: "There's no fee for leave and no leave papers to buy. A service member may pay for their own travel home, but that money never has to go through a stranger. Anyone who asks you to pay for leave papers, a leave fee or a release is running a scam.",
     sources: ["ftcMilitaryRomance", "cidRomance"],
   },
   usHeading: "Where MISSION 20 fits",
@@ -438,11 +438,11 @@ export const documentsCopy = {
 } as const;
 
 export const scamCopy = {
-  lead: "Scammers target military families because they know how worried you are. The most common story is a service member who needs money to come home. It is never true.",
+  lead: "Scammers target military families because they know how worried you are. The most common story is a service member who needs money for leave papers, a fee or a flight before they can come home. Leave has no fee, there are no papers to buy, and a real service member never needs money sent through a stranger to get home.",
   factsHeading: "Facts that stop most scams",
   facts: [
     {
-      text: "Service members never pay to take leave or to fly home, and there are no leave papers to buy.",
+      text: "Leave has no fee, and there are no leave papers to buy. A service member may pay for their own trip home, but they never need money sent to someone else to arrange it.",
       sources: ["ftcMilitaryRomance", "cidRomance"],
     },
     {
@@ -509,7 +509,7 @@ export const requestCopy = {
     "A message to MISSION 20 isn't an official military application or request, and it doesn't start any military process.",
     "We don't need, and won't accept, Social Security numbers, military ID numbers, passwords, account details, medical records or anything about where a unit is or what it's doing.",
     "We help with a service member's own retirement or separation only when they've agreed, and we confirm that with them.",
-    "Our help is general information and administrative assistance. It isn't legal advice, and we don't represent anyone.",
+    "Our help is general information and administrative assistance. It isn't legal advice, we don't represent anyone, and sending a request doesn't create an attorney-client relationship with MISSION 20 or anyone else.",
   ],
   staffLabel: "Who reads family questions",
   responseLabel: "Reply time",

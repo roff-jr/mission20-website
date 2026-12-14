@@ -4,6 +4,7 @@ import { MarginLog } from "@/components/layout/MarginLog";
 import { AccountBadge } from "@/components/portal/AccountBadge";
 import { CaseTable } from "@/components/portal/CaseParts";
 import { NotConnected } from "@/components/portal/NotConnected";
+import { Notice } from "@/components/portal/Notice";
 import { ButtonLink } from "@/components/ui/Button";
 import { accountRoutes } from "@/config/routes";
 import { casesCopy as c, portalCopy } from "@/copy/portal";
@@ -15,7 +16,7 @@ import { familyPortalConfigured } from "@/lib/supabase/server";
 const route = accountRoutes.portal;
 export const metadata = pageMetadata(route);
 
-export default function Page() {
+export default function Page({ searchParams }: PageProps<"/portal">) {
   const configured = familyPortalConfigured();
   return (
     <>
@@ -35,7 +36,7 @@ export default function Page() {
         <MarginLog as="div" wide>
           {configured ? (
             <Suspense fallback={<p className="text-silver">{portalCopy.loading}</p>}>
-              <Cases />
+              <Cases searchParams={searchParams} />
             </Suspense>
           ) : (
             <NotConnected />
@@ -46,11 +47,16 @@ export default function Page() {
   );
 }
 
-async function Cases() {
+async function Cases({ searchParams }: Pick<PageProps<"/portal">, "searchParams">) {
   const viewer = await requireViewer(route.path);
-  const cases = await familyCases(viewer);
+  const [cases, query] = await Promise.all([familyCases(viewer), searchParams]);
   return (
     <div className="space-y-10">
+      {query.withdrawn === "1" && (
+        <Notice tone="info" live="status" className="max-w-2xl">
+          {c.withdrawn}
+        </Notice>
+      )}
       {cases.length ? (
         <CaseTable cases={cases} hrefFor={(ref) => `/portal/cases/${ref}`} labels={c} />
       ) : (

@@ -7,6 +7,7 @@ import { MarginLog } from "@/components/layout/MarginLog";
 import { AccountBadge } from "@/components/portal/AccountBadge";
 import { Facts, History, MessageList, StatusPanel, Timestamp } from "@/components/portal/CaseParts";
 import { MessageForm } from "@/components/portal/MessageForm";
+import { WithdrawForm } from "@/components/portal/WithdrawForm";
 import { NotConnected } from "@/components/portal/NotConnected";
 import { Notice } from "@/components/portal/Notice";
 import { TextLink } from "@/components/ui/TextLink";
@@ -21,7 +22,7 @@ import {
 } from "@/config/family-cases";
 import { accountRoutes } from "@/config/routes";
 import { caseCopy as c, createdCopy, portalCopy } from "@/copy/portal";
-import { postMessageAction } from "../../actions";
+import { postMessageAction, withdrawConsentAction } from "../../actions";
 import { caseByReference } from "@/lib/family/cases";
 import { requireViewer } from "@/lib/family/session";
 import { familyPortalConfigured } from "@/lib/supabase/server";
@@ -85,10 +86,12 @@ async function CaseView({ params, searchParams }: PageProps<"/portal/cases/[refe
   const query = await searchParams;
   const justOpened = query.new === "1";
   const consentNote =
-    row.consent === "pending" || row.consent === "declined" || row.consent === "expired"
+    row.consent === "pending" || row.consent === "declined" || row.consent === "expired" || row.consent === "withdrawn"
       ? c.consentNotes[row.consent]
       : null;
   const closed = row.status === "case-closed";
+  // Only the service member who agreed sees the way to withdraw.
+  const canWithdraw = row.member_id === viewer.id && row.consent === "confirmed" && !closed;
 
   return (
     <div className="space-y-24 pt-16 pb-40">
@@ -155,6 +158,15 @@ async function CaseView({ params, searchParams }: PageProps<"/portal/cases/[refe
           <History events={events} />
         </div>
       </PageSection>
+
+      {canWithdraw && (
+        <PageSection id="agreement" heading={c.withdraw.heading}>
+          <div className="max-w-3xl space-y-8">
+            <p className="max-w-(--measure-body) text-silver">{c.withdraw.body}</p>
+            <WithdrawForm action={withdrawConsentAction.bind(null, row.reference)} />
+          </div>
+        </PageSection>
+      )}
     </div>
   );
 }

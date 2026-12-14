@@ -159,3 +159,31 @@ export async function answerConsentAction(token: string, _: ConsentState, data: 
   revalidatePath(accountRoutes.portal.path);
   return { status: "done", answer };
 }
+
+// ---------------------------------------------------------------------------
+// The service member withdraws their agreement
+
+export type WithdrawState = { status: "idle" } | { status: "error"; code: "confirm" | "failed" };
+
+export async function withdrawConsentAction(
+  reference: string,
+  _: WithdrawState,
+  data: FormData,
+): Promise<WithdrawState> {
+  if (!referencePattern.test(reference) || !familyPortalConfigured()) return { status: "error", code: "failed" };
+  if (data.get("confirm") !== "on") return { status: "error", code: "confirm" };
+  const viewer = await getViewer();
+  if (!viewer) redirect(signInPath(`/portal/cases/${reference}`));
+
+  const found = await caseIdFor(reference);
+  if (!found) return { status: "error", code: "failed" };
+  const supabase = await portalClient();
+  const { data: withdrawn, error } = await supabase.rpc("withdraw_family_consent", { p_case_id: found.id });
+  if (error || !withdrawn) return { status: "error", code: "failed" };
+
+  const origin = await requestOrigin();
+  after(() => notifyStaff("activity", withdrawn, origin));
+  revalidatePath(accountRoutes.portal.path);
+  // The request is no longer theirs to see, so go back to the list.
+  redirect(`${accountRoutes.portal.path}?withdrawn=1` as Route);
+}

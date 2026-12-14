@@ -240,7 +240,7 @@ export const routes = {
   familyScams: {
     path: "/family/scam-awareness",
     label: "SCAM AWARENESS",
-    title: "Nobody pays to bring a service member home.",
+    title: "Leave and release aren't for sale.",
     metaTitle: "Scams that target military families",
     description:
       "How military romance and emergency-leave scams work, how to check, where to report them and how to recognize MISSION 20.",

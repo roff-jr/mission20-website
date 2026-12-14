@@ -106,6 +106,7 @@ export type Database = {
       family_consent_details: {
         Args: { p_token: string };
         Returns: {
+          applicant_email: string;
           applicant_name: string;
           category: string;
           opened_at: string;
@@ -151,6 +152,10 @@ export type Database = {
       staff_set_family_case_status: {
         Args: { p_case_id: string; p_note?: string; p_status: string };
         Returns: undefined;
+      };
+      withdraw_family_consent: {
+        Args: { p_case_id: string };
+        Returns: string;
       };
     };
     Enums: { [_ in never]: never };

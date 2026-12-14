@@ -85,6 +85,13 @@ async function Consent({ params }: Pick<PageProps<"/portal/confirm/[token]">, "p
             labelFor(caseCategories, details.category),
           )}
         </p>
+        {details.applicant_email && (
+          <div className="mt-8 max-w-(--measure-body)">
+            <p className="type-label text-silver">{c.requestedBy}</p>
+            <p className="mt-1.5 font-mono text-platinum">{details.applicant_email}</p>
+            <p className="mt-2 text-[0.875rem] text-silver">{c.requestedByHelp}</p>
+          </div>
+        )}
       </MarginLog>
       <PageSection id="request" heading={c.requestHeading}>
         <blockquote className="max-w-(--measure-body) border-l-2 border-hairline-emphasis pl-6 whitespace-pre-line text-platinum">

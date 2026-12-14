@@ -255,8 +255,11 @@ export function IntakeForm() {
           {errors.acks && <p className="text-[0.875rem] text-signal">{c.errors.acks}</p>}
         </fieldset>
 
-        <div>
-          <Button type="submit" loading={pending} loadingLabel={c.sending}>
+        <div className="space-y-6">
+          <p id="intake-submit-note" className="max-w-(--measure-body) text-[0.9375rem] text-silver">
+            {c.submitNote}
+          </p>
+          <Button type="submit" loading={pending} loadingLabel={c.sending} aria-describedby="intake-submit-note">
             {c.submit}
           </Button>
         </div>

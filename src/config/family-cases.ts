@@ -137,7 +137,7 @@ export const branches: ReadonlyArray<{ slug: Branch; label: string }> = [
   { slug: "not-sure", label: "Not sure" },
 ];
 
-export type ConsentState = "not-needed" | "pending" | "confirmed" | "declined" | "expired";
+export type ConsentState = "not-needed" | "pending" | "confirmed" | "declined" | "expired" | "withdrawn";
 
 export const consentLabels: Record<ConsentState, string> = {
   "not-needed": "Not needed",
@@ -145,6 +145,7 @@ export const consentLabels: Record<ConsentState, string> = {
   confirmed: "Confirmed by the service member",
   declined: "Declined by the service member",
   expired: "Link expired before an answer",
+  withdrawn: "Withdrawn by the service member",
 };
 
 /** Mirrors open_family_case: retirement and separation need the member's agreement. */

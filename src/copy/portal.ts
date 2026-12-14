@@ -95,7 +95,7 @@ export const intakeCopy = {
     "A few sentences on the situation and what you'd like to understand. Leave out Social Security and ID numbers, medical details, the unit's name or location and any deployment dates. We don't need them, and we'll ask if anything else is missing.",
   consentHeading: "The service member's agreement",
   consentBody:
-    "Retirement and separation are the service member's own decisions. We email them a link to confirm they want our help, and we don't work on this part of your request unless they do. They'll see your name, your connection to them and what you wrote above.",
+    "Retirement and separation are the service member's own decisions. We email them a link to confirm they want our help, and we don't work on this part of your request unless they do. They'll see your name, your connection to them, the email address you signed in with and what you wrote above. If they agree, you'll both see every message on this request, and they can withdraw their agreement at any time.",
   memberEmail: "Service member's email address",
   memberEmailHelp: `Use an address only they read, not a shared family account. The link lasts ${caseLimits.consentDays} days. If they say no, or don't answer, we can still give you general information.`,
   ackHeading: "Before you send",
@@ -103,10 +103,13 @@ export const intakeCopy = {
     notOfficial:
       "I understand this isn't an official military application or request, and it doesn't start any military process.",
     notLegal:
-      "I understand MISSION 20 gives general information and administrative help, not legal advice, and doesn't represent me or anyone else.",
+      "I understand MISSION 20 gives general information and administrative help, not legal advice, doesn't represent me or anyone else, and that sending this request doesn't create an attorney-client relationship.",
     noIdentifiers:
       "I haven't included Social Security numbers, military ID numbers, passwords, account details, medical records or anything about where a unit is or what it's doing.",
   },
+  /** Supplied by the legal reviewer's preliminary findings (14 DEC 2026), word for word. Shown above the button. */
+  submitNote:
+    "By submitting this request, I understand that MISSION 20 is an independent educational service. This request is not an official military application, does not initiate any military procedure and does not guarantee any military decision or outcome.",
   submit: "Send request",
   sending: "Sending",
   errors: {
@@ -144,6 +147,8 @@ export const casesCopy = {
   status: "Status",
   updated: "Last updated",
   memberNote: "Requests a family member made about you, and that you confirmed, appear here too.",
+  withdrawn:
+    "You've withdrawn your agreement. That request no longer appears here, and MISSION 20 won't help with your retirement or separation on it. The person who asked can see that you withdrew.",
   limit: `Up to ${caseLimits.openCases} requests can be open at once.`,
 } as const;
 
@@ -176,6 +181,19 @@ export const caseCopy = {
       "The service member didn't agree. We can give you general information, and nothing more on their retirement or separation.",
     expired:
       "The service member didn't answer before the link expired. Send us a message if you'd like us to try again.",
+    withdrawn:
+      "The service member withdrew their agreement. We can still give you general information, and nothing more on their retirement or separation.",
+  },
+  withdraw: {
+    heading: "Your agreement",
+    body: "You agreed to MISSION 20 helping with this request about your service. You can withdraw that at any time. If you do, the request leaves your portal page, the person who asked will see that you withdrew, and we'll stop helping with your retirement or separation. Messages already sent stay on their request.",
+    confirm: "I want to withdraw my agreement",
+    submit: "Withdraw my agreement",
+    submitting: "Withdrawing",
+    errors: {
+      confirm: "Tick the box to confirm you want to withdraw.",
+      failed: "We couldn't save that just now. Try again in a few minutes.",
+    },
   },
   events: {
     opened: "Request received",
@@ -185,6 +203,7 @@ export const caseCopy = {
       confirmed: "Service member agreed",
       declined: "Service member didn't agree",
       expired: "Confirmation link expired",
+      withdrawn: "Service member withdrew their agreement",
     },
   },
   errors: {
@@ -200,11 +219,14 @@ export const consentPageCopy = {
   heading: "Confirm a request for help",
   intro: (name: string, relationship: string, category: string) =>
     `${name} (${relationship.toLowerCase()}) asked MISSION 20 for help with ${category.toLowerCase()}. It's about your service, so we won't work on it unless you agree.`,
+  requestedBy: "They signed in as",
+  requestedByHelp: "The name and connection are what they typed. The email address is the one they signed in with.",
   requestHeading: "What they wrote",
   whatHappens: [
     "If you agree, we'll explain the procedures to you both and help your family work out what paperwork the office will ask for.",
     "We won't contact your command, submit anything or act for you. Decisions stay with you and the military.",
-    "You'll see the request and its messages on your own portal page, and you can write to us there.",
+    "You'll see the request and its messages on your own portal page, and you can write to us there. They'll see your messages too. Staff notes stay with MISSION 20.",
+    "You can withdraw your agreement at any time from that page. If you do, the request leaves your page, they'll see that you withdrew, and we'll stop helping with your retirement or separation.",
   ],
   agree: "I agree to this request",
   decline: "I don't agree",

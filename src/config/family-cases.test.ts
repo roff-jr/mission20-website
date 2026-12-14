@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -14,13 +14,19 @@ import {
 
 const migration = readFileSync(join(process.cwd(), "supabase/migrations/0002_family_cases.sql"), "utf8");
 
-/** The quoted values in the `check (<column> in (...))` list for a column. */
+/** Every migration, in the order they run. */
+const migrations = readdirSync(join(process.cwd(), "supabase/migrations"))
+  .filter((f) => f.endsWith(".sql"))
+  .sort()
+  .map((f) => readFileSync(join(process.cwd(), "supabase/migrations", f), "utf8"))
+  .join("\n");
+
+/** The quoted values in the latest `check (<column> in (...))` list for a family_cases column. */
 function allowed(column: string): string[] {
-  const match = migration.match(
-    new RegExp(`\\n  ${column} text not null[^\\n]*check \\(${column} in\\s*\\(([^)]*)\\)`, "m"),
-  );
-  if (!match) throw new Error(`no check list for ${column}`);
-  return [...match[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  const matches = [...migrations.matchAll(new RegExp(`check \\(${column} in\\s*\\(([^)]*)\\)`, "g"))];
+  const last = matches.at(-1);
+  if (!last) throw new Error(`no check list for ${column}`);
+  return [...last[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
 }
 
 describe("family case vocabulary matches the database", () => {
@@ -32,6 +38,17 @@ describe("family case vocabulary matches the database", () => {
     ["consent", Object.keys(consentLabels)],
   ])("%s", (column, values) => {
     expect([...values].sort()).toEqual(allowed(column).sort());
+  });
+
+  it("records every consent change the app can show in the history", () => {
+    const events = [...migrations.matchAll(/consent is null or consent in \(([^)]*)\)/g)].at(-1);
+    expect(events).toBeDefined();
+    const recorded = [...events![1].matchAll(/'([^']+)'/g)].map((m) => m[1]).sort();
+    expect(recorded).toEqual(
+      Object.keys(consentLabels)
+        .filter((k) => k !== "not-needed")
+        .sort(),
+    );
   });
 
   it("gates the same statuses on consent as staff_set_family_case_status", () => {
