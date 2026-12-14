@@ -26,6 +26,8 @@ export const envGroups = {
   ],
   /** Sign-in and reading cases. Without these the portal says it isn't connected. */
   familyPortal: ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY"],
+  /** Family documents: storage on the server, and the hourly file sweep. */
+  familyDocuments: ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_SERVICE_ROLE_KEY", "CRON_SECRET"],
   /** Consent requests and update notices. */
   familyEmail: ["RESEND_API_KEY", "FAMILY_EMAIL_FROM", "FAMILY_NOTIFY_TO"],
 } as const satisfies Record<string, ReadonlyArray<keyof ServerEnv>>;

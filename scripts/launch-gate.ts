@@ -74,12 +74,14 @@ if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY)
 // 3f. The family portal: sign-in and cases, consent emails, staff notices.
 // Without the first group the portal says it isn't connected. Without the
 // second a service member is never asked to confirm, so their case can't
-// move past initial review.
+// move past initial review. Without the documents group nobody can add a
+// paper, and stored files are never swept after a request closes.
 {
   const groups = {
     "family portal": ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY"],
     "family portal emails": ["RESEND_API_KEY", "FAMILY_EMAIL_FROM", "FAMILY_NOTIFY_TO"],
     "family portal rate limits": ["RATE_LIMIT_SALT"],
+    "family portal documents": ["SUPABASE_SERVICE_ROLE_KEY", "CRON_SECRET"],
   } as const;
   for (const [what, names] of Object.entries(groups)) {
     const missing = names.filter((n) => !process.env[n]);

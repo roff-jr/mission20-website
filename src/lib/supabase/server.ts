@@ -6,15 +6,20 @@ import { portalCookieOptions } from "./cookies";
 import type { Database } from "./database.types";
 
 /**
- * The family portal's only way into Supabase. It runs on the server with the
+ * The family portal's way into the database. It runs on the server with the
  * publishable key and the visitor's own session cookie, so every read and
- * write goes through row level security as that person. There is no service
- * role key anywhere in the portal: a bug in this app can't widen what someone
- * sees, because the database decides.
+ * write goes through row level security as that person, and a bug in this
+ * app can't widen what someone sees, because the database decides.
  *
- * The browser never talks to Supabase. Sign-in, reads and writes all happen
- * in Server Components and Server Actions, which keeps the content security
- * policy closed to third-party origins.
+ * The one exception is document files (F3): Supabase Storage can't check a
+ * family's access itself, so src/lib/family/documents/storage.ts moves files
+ * with the service role key, and only after a database function called
+ * through this client has said yes.
+ *
+ * The browser talks to Supabase once: a family's document upload goes
+ * straight to storage on a one-time signed link, and the content security
+ * policy allows the storage host on that one page. Sign-in, reads and writes
+ * all happen in Server Components and Server Actions.
  */
 
 export function familyPortalConfigured(): boolean {

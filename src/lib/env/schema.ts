@@ -33,6 +33,10 @@ export const ServerEnvSchema = z.object({
   FAMILY_EMAIL_FROM: z.string().min(3).max(200).optional(),
   // Staff inbox told about new family cases and replies (no case details).
   FAMILY_NOTIFY_TO: z.email().optional(),
+  // Family documents (F3). Vercel sends this as a bearer token when it runs
+  // the hourly sweep that deletes stored files; the sweep refuses any other caller.
+  // The documents themselves use SUPABASE_SERVICE_ROLE_KEY, on the server only.
+  CRON_SECRET: z.string().min(32).optional(),
   // Form abuse protection.
   TURNSTILE_SECRET_KEY: z.string().min(10).optional(),
   // Salt for hashing IP addresses in rate limiting (never stored in clear).

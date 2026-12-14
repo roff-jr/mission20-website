@@ -7,3 +7,4 @@ package-lock.json
 src/design/tokens.generated.css
 src/app/icon.svg
 content/**/_template.mdx
+.superpowers

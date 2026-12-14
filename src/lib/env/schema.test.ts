@@ -17,6 +17,11 @@ describe("environment validation", () => {
     expect(problems.join("\n")).not.toMatch(/short-secret-value/);
   });
 
+  it("wants a long secret for the scheduled document sweep", () => {
+    expect(validateEnv({ CRON_SECRET: "x".repeat(31) }).join("\n")).toMatch(/CRON_SECRET/);
+    expect(validateEnv({ CRON_SECRET: "x".repeat(32) })).toEqual([]);
+  });
+
   it("refuses secrets in public variables", () => {
     expect(validateEnv({ NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY: "x".repeat(40) })).toEqual([
       "NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY: looks like a secret but is public (NEXT_PUBLIC_)",
