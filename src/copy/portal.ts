@@ -378,6 +378,16 @@ export const staffCopy = {
     failed: "That didn't save. Try again.",
   },
   internalTag: "Internal",
+  documents: {
+    heading: "Documents",
+    reminder:
+      "Open a document only to answer this request. Remove anything that shows an ID number, an account number or medical details.",
+    remove: "Remove",
+    removeLabel: (label: string) => `Remove “${label}”`,
+    removing: "Removing",
+    reasonLabel: "Why it's being removed",
+    reasonHelp: "The family sees this. For example: It showed an ID number.",
+  },
 } as const;
 
 export const emailCopy = {

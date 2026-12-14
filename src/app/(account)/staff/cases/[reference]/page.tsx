@@ -7,6 +7,7 @@ import { PageHeader, PageSection } from "@/components/layout/PageHeader";
 import { MarginLog } from "@/components/layout/MarginLog";
 import { AccountBadge } from "@/components/portal/AccountBadge";
 import { Facts, History, MessageList, StatusPanel, Timestamp } from "@/components/portal/CaseParts";
+import { DocumentList } from "@/components/portal/DocumentList";
 import { NotConnected } from "@/components/portal/NotConnected";
 import { Notice } from "@/components/portal/Notice";
 import { StaffForm } from "@/components/portal/StaffForm";
@@ -24,8 +25,15 @@ import {
 } from "@/config/family-cases";
 import { accountRoutes } from "@/config/routes";
 import { portalCopy, staffCopy as c } from "@/copy/portal";
-import { assignAction, reissueConsentAction, setStatusAction, staffMessageAction } from "../../actions";
+import {
+  assignAction,
+  reissueConsentAction,
+  setStatusAction,
+  staffMessageAction,
+  staffRemoveDocumentAction,
+} from "../../actions";
 import { caseByReference, staffMembers } from "@/lib/family/cases";
+import { caseDocuments } from "@/lib/family/documents/queries";
 import { requireStaff } from "@/lib/family/session";
 import { familyPortalConfigured } from "@/lib/supabase/server";
 
@@ -81,6 +89,7 @@ async function CaseConsole({ params }: Pick<PageProps<"/staff/cases/[reference]"
   const [found, staff] = await Promise.all([caseByReference(reference), staffMembers()]);
   if (!found) notFound();
   const { row, events, messages } = found;
+  const documents = await caseDocuments(row.id);
 
   const isAdmin = viewer.role === "admin";
   const mine = row.assigned_to === viewer.id;
@@ -215,9 +224,58 @@ async function CaseConsole({ params }: Pick<PageProps<"/staff/cases/[reference]"
         </div>
       </PageSection>
 
+      <PageSection id="documents" heading={c.documents.heading}>
+        <div className="max-w-3xl space-y-8">
+          <p className="max-w-(--measure-body) text-silver">{c.documents.reminder}</p>
+          {/* Staff never upload. They open, and the assigned staff member or an administrator can remove. */}
+          <DocumentList
+            documents={documents}
+            reference={row.reference}
+            viewerId={viewer.id}
+            action={
+              canEdit
+                ? (doc) => (
+                    <details className="group w-full max-w-xl">
+                      <summary
+                        aria-label={c.documents.removeLabel(doc.label)}
+                        className="inline-flex min-h-10 cursor-pointer list-none items-center px-1 text-[0.875rem] font-semibold text-silver hover:text-platinum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                      >
+                        {c.documents.remove}
+                      </summary>
+                      <div className="mt-4">
+                        <StaffForm
+                          action={staffRemoveDocumentAction.bind(null, row.reference, doc.id)}
+                          submit={c.documents.remove}
+                          pendingLabel={c.documents.removing}
+                          textarea={{
+                            name: "reason",
+                            label: c.documents.reasonLabel,
+                            help: c.documents.reasonHelp,
+                            maxLength: 300,
+                            required: true,
+                          }}
+                        />
+                      </div>
+                    </details>
+                  )
+                : undefined
+            }
+          />
+        </div>
+      </PageSection>
+
       <PageSection id="history" heading="History">
         <div className="max-w-3xl">
-          <History events={events} showInternal />
+          <History
+            events={events}
+            showInternal
+            people={{
+              viewerId: viewer.id,
+              applicantId: row.applicant_id,
+              memberId: row.member_id,
+              applicantIsMember: row.relationship === "self",
+            }}
+          />
         </div>
       </PageSection>
     </div>

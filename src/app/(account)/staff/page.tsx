@@ -6,7 +6,7 @@ import { CaseTable } from "@/components/portal/CaseParts";
 import { NotConnected } from "@/components/portal/NotConnected";
 import { Notice } from "@/components/portal/Notice";
 import { accountRoutes } from "@/config/routes";
-import { portalCopy, staffCopy as c } from "@/copy/portal";
+import { documentsCopy, portalCopy, staffCopy as c } from "@/copy/portal";
 import { staffQueue, type CaseSummary } from "@/lib/family/cases";
 import { requireStaff } from "@/lib/family/session";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -15,7 +15,7 @@ import { familyPortalConfigured } from "@/lib/supabase/server";
 const route = accountRoutes.staff;
 export const metadata = pageMetadata(route);
 
-export default function Page() {
+export default function Page({ searchParams }: PageProps<"/staff">) {
   const configured = familyPortalConfigured();
   return (
     <>
@@ -39,7 +39,7 @@ export default function Page() {
             </MarginLog>
           }
         >
-          <Queue />
+          <Queue searchParams={searchParams} />
         </Suspense>
       ) : (
         <MarginLog as="div" className="pt-16 pb-40">
@@ -58,9 +58,9 @@ function longestWait(rows: CaseSummary[], now = Date.now()): number {
   return Number.isFinite(oldest) ? Math.floor((now - oldest) / DAY) : 0;
 }
 
-async function Queue() {
+async function Queue({ searchParams }: Pick<PageProps<"/staff">, "searchParams">) {
   const viewer = await requireStaff(route.path);
-  const cases = await staffQueue();
+  const [cases, query] = await Promise.all([staffQueue(), searchParams]);
   const open = cases.filter((x) => !x.closed_at);
   const groups: Array<[string, string, CaseSummary[]]> = [
     ["unassigned", c.queues.unassigned, open.filter((x) => !x.assigned_to)],
@@ -72,7 +72,12 @@ async function Queue() {
 
   return (
     <div className="space-y-24 pt-16 pb-40">
-      <MarginLog as="div">
+      <MarginLog as="div" className="space-y-6">
+        {query.document === "gone" && (
+          <Notice tone="info" live="status" className="max-w-3xl">
+            {documentsCopy.gone}
+          </Notice>
+        )}
         <Notice tone="info" className="max-w-3xl">
           {c.reminder}
         </Notice>
