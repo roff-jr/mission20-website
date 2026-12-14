@@ -102,4 +102,6 @@ test("the privacy notice covers family requests", async ({ page }) => {
     "We keep a closed request for up to 3 days, and then delete it, apart from a short record of its dates that we keep for 30 days.",
   );
   await expect(main).toContainText("sent through Resend");
+  await expect(main.getByRole("heading", { name: "Documents you add" })).toBeVisible();
+  await expect(main).toContainText("We never keep the original or its file name.");
 });

@@ -421,13 +421,13 @@ Phase F2 adds sign-in, requests, consent and a staff console
   boundary hydrates late, and a tap on Menu in that moment was lost.
   `app/(site)/not-found.tsx` exists so a public page's 404 doesn't nest a
   second set of chrome inside the first.
-- **No service role key in the portal.** Server Components and Server Actions
+- **No service role key in the portal** (except for document files, ADR-025). Server Components and Server Actions
   create a Supabase client with the publishable key and the visitor's cookie
   (`src/lib/supabase/server.ts`). Reads go through row level security. Writes
   go through `SECURITY DEFINER` functions that check the caller first. A bug
   in this app can't show one family another family's request, because the
   database refuses. `supabase/tests/family_access.sql` proves it.
-- **The browser never talks to Supabase.** Sign-in, reads and writes are
+- **The browser never talks to Supabase** (except one document upload, ADR-025). Sign-in, reads and writes are
   server-side, so the CSP keeps `connect-src 'self'` (ADR-004), and the
   session cookies are `HttpOnly` (`src/lib/supabase/cookies.ts`): page
   scripts can't read them.
@@ -457,6 +457,33 @@ Phase F2 adds sign-in, requests, consent and a staff console
   that says so, the one email that names a status. A short record (reference,
   dates, last agreement answer) is kept for 30 days in the private schema,
   out of the website's reach (migration 0006).
+
+### ADR-025 · Family documents are redrawn before anyone opens them
+
+Phase F3 lets a family add up to 5 documents to a request.
+
+- **Redraw, don't scan.** Images are decoded and saved again as JPEG (sharp);
+  PDFs are drawn page by page (pdf.js on @napi-rs/canvas) and rebuilt from
+  those pictures (pdf-lib). Metadata, scripts, attachments and forms don't
+  survive, and no third-party scanner sees the papers. A file whose first
+  bytes don't match its type, or that can't be drawn, is refused.
+- **The database decides, then storage moves.** Supabase Storage can't check
+  a family's access, so `src/lib/family/documents/storage.ts` uses the
+  service role key, only after a `SECURITY DEFINER` function called as the
+  signed-in person has said yes. The key never reaches the browser.
+- **One direct upload.** Vercel functions take 4.5 MB per request, so the
+  browser sends the original straight to a private bucket on a one-time
+  signed link. Only `/portal/cases/:reference` adds the storage host to
+  `connect-src`; every other page keeps `'self'` (ADR-004).
+- **Every opening is recorded.** `/portal/documents/[id]` asks the database,
+  which writes the opening into the request's history, then redirects to a
+  5-minute link. No previews or thumbnails.
+- **Deletion on schedule.** The purge window is 70 hours, and anything that
+  removes a document queues its files in `private.storage_deletions`; the
+  hourly sweep (`vercel.json`, 53 minutes past) deletes them, so every file
+  is gone within 72 hours of its request closing. The sweep is a path
+  schedule behind `CRON_SECRET`; a private function target is the better
+  shape and should replace it once it can be checked with `vercel build`.
 
 ## Quality gates
 

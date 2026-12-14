@@ -155,7 +155,59 @@ request closed (`caseLimits.closedRecordDays`, `company.familyRecordRetention`).
 The website can't read them; use the Supabase dashboard when a question about
 an old request comes up. See `docs/data-retention.md`.
 
-### 5. Before launch
+### 5. Documents (phase F3)
+
+Families, and a service member who agreed, can add up to 5 documents to an
+open request. Staff open them and can remove one with a reason; staff can't
+upload. Nothing is stored as sent: the server redraws each file
+(`src/lib/family/documents/rebuild.ts`) and keeps only that copy.
+
+Migration 0007 creates two private buckets with no storage policies, so no
+signed-in person can reach them directly:
+
+- `family-uploads-incoming`: originals, 10 MB, PDF, JPG or PNG. An original
+  lives only until its check finishes.
+- `family-documents`: rebuilt files, PDF or JPG.
+
+The server moves files with the service role key, and only after a database
+function, called as the signed-in person, has said yes. Add two variables in
+Vercel (Production and Preview), server-side only, never `NEXT_PUBLIC_`:
+
+- `SUPABASE_SERVICE_ROLE_KEY`: Supabase, Project Settings, API keys, the
+  secret key.
+- `CRON_SECRET`: at least 32 random characters. Vercel sends it to the sweep
+  as `Authorization: Bearer <secret>`.
+
+```bash
+openssl rand -hex 32
+```
+
+**The sweep.** `vercel.json` declares the schedule `family-document-sweep`:
+POST `/api/family-documents/sweep` at 53 minutes past every hour, 30 minutes
+after the database purge. It marks uploads that never finished, deletes the
+files the database has queued in `private.storage_deletions`, and clears
+originals older than 3 hours. A static schedule starts active in production
+and inactive in Preview. To try it on a Preview branch:
+
+```bash
+vercel schedules enable family-document-sweep --git-branch f3-document-uploads --for 2h
+```
+
+To run it now and see its history:
+
+```bash
+vercel schedules invoke family-document-sweep
+```
+
+```bash
+vercel schedules executions list family-document-sweep --since 1d
+```
+
+A healthy run answers `{ "swept": n, "deleted": n }`. In the SQL editor,
+`select count(*) from private.storage_deletions;` should be close to 0 after
+a run; a number that keeps growing means storage is refusing deletions.
+
+### 6. Before launch
 
 - **Upgrade Supabase to Pro.** Free projects pause after a week without
   activity, and a paused project means families can't sign in. Pro also adds

@@ -320,7 +320,7 @@ export const documentsCopy = {
   listsHeading: "Seven checklists",
   storage:
     "Ticks are saved in this browser only, so you can come back to a list later. Nothing else is stored, and there's nothing to type. Clear them whenever you like.",
-  keep: "Keep the papers themselves somewhere safe. Never email them to MISSION 20: we don't need them, and we have no secure way to receive them.",
+  keep: "Keep the papers themselves somewhere safe. Don't email papers to MISSION 20. If we need to see one, we'll ask you to add it to your private request page, with ID numbers covered.",
   progress: "{done} of {total} ticked",
   clear: "Clear my ticks",
   print: "Print this list",

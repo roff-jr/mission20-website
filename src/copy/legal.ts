@@ -1,4 +1,7 @@
+import { caseLimits } from "@/config/family-cases";
 import type { CopyReview } from "./review";
+
+const linkMinutes = caseLimits.documentLinkSeconds / 60;
 
 /**
  * Drafts of the legal documents, written to be read. They are structure and
@@ -68,13 +71,14 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
         "Contact form: your name, email address, optional phone number, a broad description of your service and timeline, and your message.",
         "Family assistance: your email address, the name you give, your relationship to the service member, their branch, the kind of help you need, your summary and the messages on the request. When you ask about a service member's own retirement or separation, we also keep the email address you give for them, so we can ask whether they agree.",
         "We record when a request changes and who changed it, so you and our staff can see its history. If a service member agrees, declines or later withdraws, we record that too.",
+        "If you add documents to a request, we keep a redrawn copy of each one and the few words you used to describe it. The section on documents below explains how.",
         "Technical data: our hosting provider processes standard request data (such as IP address and browser type) to deliver and protect the site. We don't use advertising trackers.",
       ],
     },
     {
       heading: "Who processes it",
       body: [
-        "Hosting: Vercel. Contact and family assistance requests: stored with Supabase. Emails about family requests: sent through Resend. Each acts as a processor on our behalf.",
+        "Hosting: Vercel. Contact and family assistance requests, and documents added to them: stored with Supabase. Emails about family requests: sent through Resend. Each acts as a processor on our behalf.",
         "Emails about a family request say only that something changed, or that the request has closed, with a link to the private page. They don't include anything anyone wrote in it. The email asking a service member to agree gives the name of the person who asked, so they can tell whether it's genuine.",
         "We don't sell personal information or share it for advertising.",
       ],
@@ -96,9 +100,18 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
       ],
     },
     {
+      heading: "Documents you add",
+      body: [
+        "We don't keep the file you send. Our server redraws it first: a photo is saved again as a plain picture, without its location or camera details, and a PDF is rebuilt page by page from pictures of its pages, which leaves behind any scripts, attachments or hidden content. We keep that copy and your description of it. We never keep the original or its file name. A file that can't be redrawn is refused.",
+        `The people who can open the request can open its documents: you, a service member who confirmed the request, and our staff. A document opens through a link that works for ${linkMinutes} minutes. Every time anyone opens a document, the request's history records it.`,
+        "A document is deleted when the person who added it deletes it, when our staff remove it, or with its request. If a service member withdraws their agreement, the documents they added are deleted. The short record we keep after a request is deleted holds no documents, descriptions or counts.",
+        "The files are stored apart from the database and aren't in its daily backups. Descriptions are part of the request, so like the rest of it they can remain in a backup for up to {backupRetention} after deletion.",
+      ],
+    },
+    {
       heading: "How long we keep it",
       body: [
-        "A closed family request is kept for {familyCaseRetention}, then deleted with its messages and history. An open request is kept while it's open.",
+        "A closed family request is kept for {familyCaseRetention}, then deleted with its messages, history and documents. An open request is kept while it's open.",
         "When we delete a closed request, we keep a short record of it for {familyRecordRetention} from the day it closed: its reference, when it opened and closed, and whether the service member agreed, declined or withdrew, with the date. It holds no names, email addresses, summary or messages. It lets us answer a question or a complaint about a request after the request itself is gone.",
         "Contact form messages are kept for {contactRetention}, then deleted.",
         "Supabase keeps daily backups of the database for {backupRetention}, so a deleted request can remain in a backup for up to {backupRetention} after it's deleted.",
@@ -141,6 +154,14 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
         "We help with a service member's own retirement or separation only after they confirm by email that they agree. That email tells us they agreed. It doesn't prove who they are or give anyone legal authority, and we never act in their place. They can withdraw their agreement at any time, and then we stop.",
         "Family assistance is free. No payment, to us or anyone else, makes a military approval more likely.",
         "Only share what you have the right to share. Never include Social Security numbers, military ID numbers, passwords, account details, medical records, classified information or anything about where a unit is or what it's doing.",
+      ],
+    },
+    {
+      heading: "Documents",
+      body: [
+        "Add a document only when it helps answer your request, and cover Social Security numbers, ID numbers, account numbers and medical details before you add it. Never add classified material, orders that say where a unit is or will be, or papers you don't have the right to share.",
+        "Our staff may remove a document that shows something it shouldn't or doesn't belong on the request. The request's history says why.",
+        "Adding a document sends it to no one outside MISSION 20. It doesn't submit anything to the military or start any process. It's there so our staff can read it and answer you.",
       ],
     },
     {

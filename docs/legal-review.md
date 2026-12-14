@@ -48,3 +48,15 @@ findings. Nothing below records an approval.
   advice is for the financial reviewer, who isn't registered yet.
 - Her State Bar record: check bar number 359322 on the State Bar of
   California's attorney search before recording any approval.
+
+## F3 copy for the second review
+
+Phase F3 lets families add documents to a request. It adds text she hasn't
+seen, so it goes into the second review with round 1's changes:
+
+| What                                                                                                                                                                                                                                                | Where                                                         |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Privacy: new section "Documents you add" (the redraw, who can open, the 5-minute link, every opening in the history, deletion, backups), plus documents in "What we collect", "Who processes it" and "How long we keep it"                          | `src/copy/legal.ts`                                           |
+| Terms: new section "Documents" (what not to add, staff may remove one, adding one submits nothing to the military)                                                                                                                                  | `src/copy/legal.ts`                                           |
+| The documents section of a request: the cover-the-numbers tick, how to cover them, refusal messages, history lines                                                                                                                                  | `src/copy/portal.ts` (`documentsCopy`, `staffCopy.documents`) |
+| "Don't email papers to MISSION 20. If we need to see one, we'll ask you to add it to your private request page, with ID numbers covered." replaces "Never email them to MISSION 20: we don't need them, and we have no secure way to receive them." | `src/copy/family.ts`                                          |
