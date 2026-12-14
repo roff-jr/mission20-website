@@ -32,9 +32,7 @@ function allowed(column: string): string[] {
     new RegExp(`\\n  ${column} text not null[^\\n]*check \\(${column} in\\s*\\(([^)]*)\\)`, "m"),
   );
   const replaced = [
-    ...migrations.matchAll(
-      new RegExp(`family_cases_${column}_check\\s+check \\(${column} in\\s*\\(([^)]*)\\)`, "g"),
-    ),
+    ...migrations.matchAll(new RegExp(`family_cases_${column}_check\\s+check \\(${column} in\\s*\\(([^)]*)\\)`, "g")),
   ].at(-1);
   const list = replaced ?? original;
   if (!list) throw new Error(`no check list for ${column}`);
