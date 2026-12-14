@@ -14,6 +14,7 @@ import {
   branches,
   caseCategories,
   consentLabels,
+  deletionDue,
   labelFor,
   relationships,
   type ConsentState,
@@ -106,6 +107,11 @@ async function CaseView({ params, searchParams }: PageProps<"/portal/cases/[refe
         <div className="max-w-3xl">
           <StatusPanel status={row.status}>
             {consentNote && <p className="mt-4 max-w-(--measure-body) text-silver">{consentNote}</p>}
+            {row.closed_at && (
+              <p className="mt-4 text-silver">
+                {c.deletionDue} <Timestamp iso={deletionDue(row.closed_at)} withTime />.
+              </p>
+            )}
           </StatusPanel>
         </div>
       </PageSection>

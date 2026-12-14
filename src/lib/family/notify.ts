@@ -46,11 +46,9 @@ export async function familyRecipients(supabase: PortalClient, caseId: string): 
   return [...new Set(data.map((r) => r.email).filter(Boolean))];
 }
 
-export async function notifyFamily(recipients: string[], reference: string, origin: string) {
+/** Emails the family that something changed; `closed` when the change closed the request. */
+export async function notifyFamily(recipients: string[], reference: string, origin: string, closed = false) {
   const url = portalUrl(origin, `/portal/cases/${reference}`);
-  await Promise.all(
-    recipients.map((to) =>
-      sendEmail({ to, subject: emailCopy.update.subject, text: emailCopy.update.body(reference, url) }),
-    ),
-  );
+  const copy = closed ? emailCopy.closed : emailCopy.update;
+  await Promise.all(recipients.map((to) => sendEmail({ to, subject: copy.subject, text: copy.body(reference, url) })));
 }

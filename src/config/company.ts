@@ -32,11 +32,13 @@ export const company: CompanyInfo = {
   founders: placeholder("FOUNDER NAME"),
   address: placeholder("COMPANY ADDRESS"),
   phone: placeholder("PHONE"),
-  email: placeholder("EMAIL"),
+  /** Supplied by MISSION 20 (14 DEC 2026). */
+  email: "o20mission@outlook.com",
   licenseInformation: placeholder("LICENSE INFORMATION"),
   compensationModel: placeholder("HOW MISSION 20 IS PAID"),
   specialistBackground: placeholder("SPECIALIST BACKGROUND AND CREDENTIALS"),
   responseTime: placeholder("RESPONSE TIME"),
   contactRetention: placeholder("CONTACT DATA RETENTION PERIOD"),
-  familyCaseRetention: placeholder("FAMILY CASE RETENTION PERIOD"),
+  /** Supplied by MISSION 20 (14 DEC 2026). Enforced hourly by supabase/migrations/0004. */
+  familyCaseRetention: "up to 3 days",
 };

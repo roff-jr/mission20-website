@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Select } from "@/components/form/controls";
 import { Field } from "@/components/form/Field";
 import { PageHeader, PageSection } from "@/components/layout/PageHeader";
@@ -17,6 +17,7 @@ import {
   caseLimits,
   caseStatuses,
   consentLabels,
+  deletionDue,
   labelFor,
   relationships,
   type ConsentState,
@@ -107,6 +108,12 @@ async function CaseConsole({ params }: Pick<PageProps<"/staff/cases/[reference]"
               ["Assigned to", assignedName],
               ["Opened", <Timestamp key="o" iso={row.created_at} withTime />],
               [c.columns.updated, <Timestamp key="u" iso={row.updated_at} withTime />],
+              ...(row.closed_at
+                ? ([
+                    [c.closedAt, <Timestamp key="c" iso={row.closed_at} withTime />],
+                    [c.deletionDue, <Timestamp key="d" iso={deletionDue(row.closed_at)} withTime />],
+                  ] as [string, ReactNode][])
+                : []),
             ]}
           />
           <p className="max-w-(--measure-body) whitespace-pre-line text-platinum">{row.summary}</p>
@@ -156,7 +163,7 @@ async function CaseConsole({ params }: Pick<PageProps<"/staff/cases/[reference]"
               variant="primary"
               textarea={{ name: "note", label: c.noteLabel, help: c.noteHelp, maxLength: caseLimits.noteMax }}
             >
-              <Field label={c.statusLegend} required>
+              <Field label={c.statusLegend} help={c.closeHelp} required>
                 {(props) => (
                   <Select {...props} name="status" defaultValue={row.status} width="max-w-md">
                     {caseStatuses.map((s) => (
@@ -182,7 +189,7 @@ async function CaseConsole({ params }: Pick<PageProps<"/staff/cases/[reference]"
         <div className="max-w-3xl space-y-12">
           <MessageList messages={messages} viewerId={viewer.id} applicantName={row.applicant_name} />
           {closed ? (
-            <Notice tone="info">{portalCopy.statusNote}</Notice>
+            <Notice tone="info">{c.closedMessages}</Notice>
           ) : canEdit ? (
             <div className="grid gap-12 md:grid-cols-2">
               <StaffForm

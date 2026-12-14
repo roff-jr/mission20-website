@@ -450,9 +450,11 @@ Phase F2 adds sign-in, requests, consent and a staff console
   `Cache-Control: private, no-store`, `X-Robots-Tag: noindex` and
   `Referrer-Policy: no-referrer`, are disallowed in robots.txt and are absent
   from the sitemap.
-- **Retention.** A function deletes closed requests older than the period in
-  the privacy notice and refuses anything under 30 days. It isn't scheduled
-  until MISSION 20 sets that period.
+- **Retention.** Closed requests are deleted within 72 hours, the period
+  MISSION 20 set on 14 DEC 2026. An hourly pg_cron job (migration 0004)
+  deletes those closed more than 71 hours ago; the function refuses a period
+  under one day. The family sees the deletion time and gets a closing email
+  that says so, the one email that names a status.
 
 ## Quality gates
 

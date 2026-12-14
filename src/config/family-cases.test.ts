@@ -8,6 +8,7 @@ import {
   caseStatuses,
   consentLabels,
   consentNeeded,
+  deletionDue,
   relationships,
 } from "./family-cases";
 
@@ -68,5 +69,30 @@ describe("family case vocabulary matches the database", () => {
       expect(s.label.slice(1)).toBe(s.label.slice(1).toLowerCase());
       expect(s.family).not.toMatch(/approv|guarantee|will be granted/i);
     }
+  });
+});
+
+describe("closed requests are deleted on the promised schedule", () => {
+  const retention = readFileSync(join(process.cwd(), "supabase/migrations/0004_family_case_retention.sql"), "utf8");
+
+  it("runs the purge every hour with a window that ends inside the promise", () => {
+    const job = retention.match(
+      /cron\.schedule\(\s*'family-case-retention',\s*'(\d+) \* \* \* \*',\s*\$\$select private\.purge_closed_family_cases\(interval '(\d+) hours'\)\$\$/,
+    );
+    expect(job).not.toBeNull();
+    // A case closed just after a run waits one more hour at most.
+    expect(Number(job![2]) + 1).toBeLessThanOrEqual(caseLimits.closedRetentionHours);
+  });
+
+  it("states the same period to families, staff and the privacy notice", async () => {
+    const { company } = await import("./company");
+    const days = caseLimits.closedRetentionHours / 24;
+    const closed = caseStatuses.find((s) => s.slug === "case-closed");
+    expect(closed?.family).toContain(`within ${days} days`);
+    expect(company.familyCaseRetention).toBe(`up to ${days} days`);
+  });
+
+  it("gives the latest deletion time for a closed request", () => {
+    expect(deletionDue("2026-12-14T10:00:00.000Z")).toBe("2026-12-17T10:00:00.000Z");
   });
 });

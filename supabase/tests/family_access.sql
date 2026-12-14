@@ -331,9 +331,33 @@ do $$ begin
   end if;
 end $$;
 do $$ begin
-  perform private.purge_closed_family_cases(interval '7 days');
-  raise exception 'FAIL retention: accepted a period under 30 days';
-exception when others then if sqlerrm not like 'retention period under 30 days%' then raise; end if; end $$;
+  perform private.purge_closed_family_cases(interval '1 hour');
+  raise exception 'FAIL retention: accepted a period under 1 day';
+exception when others then if sqlerrm not like 'retention period under 1 day%' then raise; end if; end $$;
+
+-- One request closed 73 hours ago goes, with its messages and history; one
+-- closed just now stays.
+update public.family_cases set status = 'case-closed', closed_at = now() - interval '73 hours'
+ where id = current_setting('t.leave')::uuid;
+update public.family_cases set status = 'case-closed', closed_at = now()
+ where id = current_setting('t.own')::uuid;
+insert into public.family_case_messages (case_id, author_kind, body)
+values (current_setting('t.leave')::uuid, 'applicant', 'Message on a request closed three days ago.');
+do $$ begin
+  if private.purge_closed_family_cases(interval '71 hours') < 1 then
+    raise exception 'FAIL retention: nothing purged';
+  end if;
+  if exists (select 1 from public.family_cases where id = current_setting('t.leave')::uuid) then
+    raise exception 'FAIL retention: request closed 73 hours ago kept';
+  end if;
+  if exists (select 1 from public.family_case_messages where case_id = current_setting('t.leave')::uuid)
+     or exists (select 1 from public.family_case_events where case_id = current_setting('t.leave')::uuid) then
+    raise exception 'FAIL retention: messages or history outlived their request';
+  end if;
+  if not exists (select 1 from public.family_cases where id = current_setting('t.own')::uuid) then
+    raise exception 'FAIL retention: request closed just now deleted';
+  end if;
+end $$;
 
 select 'family access tests passed' as result;
 

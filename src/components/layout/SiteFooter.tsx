@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Route } from "next";
 import { Logo } from "@/components/brand/Logo";
-import { SuppliedText } from "@/components/ui/Placeholder";
+import { SuppliedEmail, SuppliedText } from "@/components/ui/Placeholder";
 import { business } from "@/config/business";
 import { company } from "@/config/company";
 import { disclaimers } from "@/config/disclaimers";
@@ -69,7 +69,7 @@ export function SiteFooter() {
               <SuppliedText value={company.phone} />
             </p>
             <p>
-              <SuppliedText value={company.email} />
+              <SuppliedEmail value={company.email} />
             </p>
             <p>
               <SuppliedText value={company.licenseInformation} />

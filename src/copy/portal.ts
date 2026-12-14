@@ -2,6 +2,9 @@ import { caseLimits } from "@/config/family-cases";
 import { familyService } from "@/config/family";
 import type { CopyReview } from "./review";
 
+/** How long a closed request lasts, in words: "within 3 days". */
+const retentionWindow = `within ${caseLimits.closedRetentionHours / 24} days`;
+
 /**
  * Family portal and staff console copy.
  *
@@ -12,7 +15,9 @@ import type { CopyReview } from "./review";
  *   that they want our help. It isn't proof of identity or legal authority,
  *   and staff copy says so.
  * - Emails carry no case details: no summary, no category, no status. They
- *   say there's something to read and link to the portal.
+ *   say there's something to read and link to the portal. The one exception
+ *   is closing: a closed request is deleted within days, so the family has
+ *   to know to read it in time.
  * - Nothing here asks for, or invites, identifiers, medical records, unit
  *   names, locations or deployment dates.
  */
@@ -154,6 +159,7 @@ export const caseCopy = {
   send: "Send message",
   sending: "Sending",
   closed: "This request is closed and can't take new messages.",
+  deletionDue: "Deleted by",
   authors: { you: "You", staff: "MISSION 20", member: "Service member", applicant: "Family member" },
   labels: {
     reference: "Reference",
@@ -229,7 +235,7 @@ export const staffCopy = {
     unassigned: "Unclaimed",
     mine: "Assigned to you",
     others: "Assigned to other staff",
-    closed: "Closed in the last 30 days",
+    closed: `Closed, deleted ${retentionWindow}`,
   },
   empty: "Nothing here.",
   columns: {
@@ -256,6 +262,10 @@ export const staffCopy = {
   internalHelp: "Seen by staff only.",
   sendReply: "Send reply",
   addNote: "Add note",
+  closeHelp: `Closing a request ends it for the family and deletes it, with its messages and history, ${retentionWindow}.`,
+  closedMessages: "This case is closed, so nobody can add messages or notes.",
+  closedAt: "Closed",
+  deletionDue: "Deleted by",
   reissue: "Send a new confirmation link",
   reissueHelp: "For when the first email didn't arrive or the link expired. The old link stops working.",
   claimFirst: "Claim this case before changing it.",
@@ -284,6 +294,11 @@ export const emailCopy = {
     subject: "Your MISSION 20 request has an update",
     body: (reference: string, url: string) =>
       `There's something new on your family assistance request ${reference}. Sign in to read it:\n${url}\n\nFor your privacy, we don't put the details in email.`,
+  },
+  closed: {
+    subject: "Your MISSION 20 request is closed",
+    body: (reference: string, url: string) =>
+      `We've closed your family assistance request ${reference}. Sign in to read our last message:\n${url}\n\nWe delete closed requests, with their messages, ${retentionWindow}. Copy anything you want to keep before then. For your privacy, we don't put the details in email.`,
   },
   staffNewCase: {
     subject: "New family assistance request",

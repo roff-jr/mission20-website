@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { SuppliedText } from "@/components/ui/Placeholder";
+import { SuppliedEmail, SuppliedText } from "@/components/ui/Placeholder";
 import type { Supplied } from "@/lib/placeholder";
 import { cx } from "@/lib/cx";
 import type { NavItem } from "./HeaderBar";
@@ -167,7 +167,7 @@ export function MobileMenu({
               <SuppliedText value={contact.phone} />
             </p>
             <p>
-              <SuppliedText value={contact.email} />
+              <SuppliedEmail value={contact.email} />
             </p>
           </div>
           <p className="col-span-full text-[0.8125rem] leading-relaxed text-silver">{independence}</p>

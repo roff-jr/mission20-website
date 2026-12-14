@@ -7,7 +7,7 @@ import { Opening, type OpeningOrigin } from "@/components/ui/Opening";
 import { Field } from "@/components/form/Field";
 import { CurrencyInput, Select, Textarea, TextInput } from "@/components/form/controls";
 import { Checkbox, ErrorSummary, RadioGroup } from "@/components/form/choices";
-import { placeholder } from "@/lib/placeholder";
+import { company } from "@/config/company";
 import { breakpoint } from "@/design/tokens";
 
 /** Shows the 4 / 10 / 20-column grid over the whole page. */
@@ -203,4 +203,5 @@ export function FormDemo() {
   );
 }
 
-export const demoContact = { phone: placeholder("PHONE"), email: placeholder("EMAIL") };
+/** The menu demo shows the same contact details as the real menu. */
+export const demoContact = { phone: company.phone, email: company.email };

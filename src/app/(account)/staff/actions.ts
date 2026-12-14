@@ -80,7 +80,7 @@ export async function setStatusAction(reference: string, _: StaffState, data: Fo
 
   const recipients = await familyRecipients(supabase, found.id);
   const origin = await requestOrigin();
-  after(() => notifyFamily(recipients, reference, origin));
+  after(() => notifyFamily(recipients, reference, origin, status === "case-closed"));
   refresh(reference);
   return { status: "done" };
 }

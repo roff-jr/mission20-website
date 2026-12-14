@@ -77,6 +77,6 @@ test("the privacy notice covers family requests", async ({ page }) => {
   await page.goto("/legal/privacy");
   const main = page.getByRole("main");
   await expect(main).toContainText("family assistance request lives in a private account");
-  await expect(main).toContainText("[FAMILY CASE RETENTION PERIOD]");
+  await expect(main).toContainText("We keep a closed request for up to 3 days, and then delete it.");
   await expect(main).toContainText("sent through Resend");
 });

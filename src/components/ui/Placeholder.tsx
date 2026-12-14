@@ -20,3 +20,16 @@ export function PlaceholderToken({ name }: { name: string }) {
 export function SuppliedText({ value }: { value: Supplied<string> }) {
   return isPlaceholder(value) ? <PlaceholderToken name={value.__placeholder} /> : <>{value}</>;
 }
+
+/** An email address as a mailto link once supplied, or its placeholder token. */
+export function SuppliedEmail({ value }: { value: Supplied<string> }) {
+  if (isPlaceholder(value)) return <PlaceholderToken name={value.__placeholder} />;
+  return (
+    <a
+      href={`mailto:${value}`}
+      className="underline decoration-hairline-emphasis decoration-1 underline-offset-4 transition-colors duration-(--duration-micro) hover:decoration-gold"
+    >
+      {value}
+    </a>
+  );
+}

@@ -47,7 +47,7 @@ Resend is installed on the Vercel team but not connected to this project.
 | Variable            | Example                                    | What it's for                                     |
 | ------------------- | ------------------------------------------ | ------------------------------------------------- |
 | `FAMILY_EMAIL_FROM` | `MISSION 20 <family@your-verified-domain>` | Sender for consent requests and update notices    |
-| `FAMILY_NOTIFY_TO`  | A staff inbox                              | Told about new requests and family replies        |
+| `FAMILY_NOTIFY_TO`  | `o20mission@outlook.com` (set in Vercel)   | Told about new requests and family replies        |
 | `RATE_LIMIT_SALT`   | 32+ random characters                      | Hashes IPs and emails in the sign-in rate limiter |
 
 Redeploy after changing variables; Vercel applies them to new deployments
@@ -126,30 +126,36 @@ To remove access, set the role back to `'applicant'`.
 
 ### 4. Retention
 
-The privacy notice says closed requests are deleted after
-`[FAMILY CASE RETENTION PERIOD]` (`src/config/company.ts`). Once MISSION 20
-decides that period, fill it in and schedule the deletion job with the same
-period, for example one year:
+MISSION 20 decided on 14 DEC 2026 that closed requests are kept for at most
+3 days. Migration `0004_family_case_retention.sql` schedules that, and it is
+applied to the project: the `family-case-retention` job runs at 23 minutes
+past every hour and deletes requests closed more than 71 hours ago, so none
+outlives 72 hours. Deleting a request deletes its history, messages and
+consent records with it. Open requests are never touched.
 
-```sql
-select cron.schedule(
-  'family-case-retention',
-  '43 4 * * *',
-  $$select private.purge_closed_family_cases(interval '1 year')$$
-);
-```
+The function refuses a period under one day, so a typo in a schedule can't
+wipe requests a family hasn't read yet.
 
-The function refuses anything under 30 days. Deleting a request deletes its
-history, messages and consent records with it. Open requests are never
-touched.
+The period appears in four places that a unit test keeps in step:
+`caseLimits.closedRetentionHours` in `src/config/family-cases.ts`, the
+"Case closed" status text, `company.familyCaseRetention` (the privacy
+notice) and the migration. Families see the exact deletion time on a closed
+request, and the closing email tells them to copy what they want to keep.
+
+To change the period, change all four and add a migration that reschedules
+the job (`cron.schedule` with the same name replaces it).
 
 ### 5. Before launch
 
 - **Upgrade Supabase to Pro.** Free projects pause after a week without
   activity, and a paused project means families can't sign in. Pro also adds
   daily backups.
-- Fill the placeholders the launch gate lists: the attorney's details (legal
-  reviewer), who answers family questions and their background, and the
+- Register the attorney. MISSION 20 named her as "Ms Sofiya" on 14 DEC 2026;
+  `content/reviewers.yaml` needs her full name, bar admission and number, and
+  a team member's confirmation before she can approve anything. Until then the
+  legal disclaimers and this deck stay unapproved.
+- Fill the other placeholders the launch gate lists. Who answers families is
+  set ("MISSION 20's management team", no background claimed) and so is the
   retention period.
 - Ask the benefits, legal and community reviewers to approve the portal copy
   deck (`src/copy/portal.ts`).

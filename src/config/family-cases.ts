@@ -80,7 +80,8 @@ export const caseStatuses: readonly StatusDef[] = [
   {
     slug: "case-closed",
     label: "Case closed",
-    family: "This request is closed and can't take new messages. Start a new request if you need help again.",
+    family:
+      "This request is closed and can't take new messages. We delete closed requests within 3 days, so copy anything you want to keep. Start a new request if you need help again.",
     needsConsent: false,
   },
 ];
@@ -162,7 +163,17 @@ export const caseLimits = {
   openCases: 5,
   messagesPerDay: 30,
   consentDays: 14,
+  /**
+   * Supplied by MISSION 20 (14 DEC 2026): closed requests are kept for at most
+   * three days. An hourly job deletes them (supabase/migrations/0004).
+   */
+  closedRetentionHours: 72,
 } as const;
+
+/** When a closed request will be gone, at the latest. */
+export function deletionDue(closedAt: string): string {
+  return new Date(new Date(closedAt).getTime() + caseLimits.closedRetentionHours * 3_600_000).toISOString();
+}
 
 export const referencePattern = /^M20-[A-Z2-9]{6}$/;
 

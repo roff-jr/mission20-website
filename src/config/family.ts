@@ -10,15 +10,16 @@
  * in src/copy/family.ts. The launch gate blocks production when a check is
  * older than `familySourcePolicy.maxAgeMonths`.
  */
-import { placeholder, type Supplied } from "@/lib/placeholder";
-
 export const familyService = {
   /** Supplied by MISSION 20 (13 DEC 2026): family assistance costs nothing. */
   free: true,
   /** Supplied by MISSION 20 (13 DEC 2026): the longest a family waits for a reply. */
   responseTime: "within two weeks",
-  /** Who reads and answers family questions, and their background. */
-  staff: placeholder("FAMILY ASSISTANCE STAFF AND BACKGROUND") as Supplied<string>,
+  /**
+   * Supplied by MISSION 20 (14 DEC 2026): the management team answers
+   * families. No background or credentials were supplied, so none are claimed.
+   */
+  staff: "MISSION 20's management team",
 } as const;
 
 /** Red Cross emergency line, checked against the Hero Care Network page. */

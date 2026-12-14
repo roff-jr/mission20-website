@@ -44,14 +44,15 @@ export async function familyCases(viewer: Viewer): Promise<CaseSummary[]> {
   return data;
 }
 
-/** Open cases and those closed in the last 30 days, for the staff queue. */
+/**
+ * Every case staff may see, open or closed, for the staff queue. Closed cases
+ * are deleted within caseLimits.closedRetentionHours, so the list stays short.
+ */
 export async function staffQueue(): Promise<CaseSummary[]> {
   const supabase = await portalClient();
-  const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
   const { data, error } = await supabase
     .from("family_cases")
     .select(listColumns)
-    .or(`closed_at.is.null,closed_at.gte.${since}`)
     .order("updated_at", { ascending: true })
     .limit(500);
   if (error) throw new Error("staff queue: read failed");
