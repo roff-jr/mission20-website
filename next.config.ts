@@ -22,6 +22,18 @@ const nextConfig: NextConfig = {
     // Hash-based integrity for script files: keeps pages static (no nonces).
     sri: { algorithm: "sha256" },
   },
+  // The document check (src/lib/family/documents/rebuild.ts) runs pdf.js in
+  // Node. pdf.js loads its worker from its own folder and reads font, CMap,
+  // wasm decoder and colour profile files at run time, and @napi-rs/canvas is
+  // a native module, so both stay unbundled and pdf.js's data folders ship
+  // with the family portal's functions.
+  serverExternalPackages: ["pdfjs-dist", "@napi-rs/canvas"],
+  outputFileTracingIncludes: {
+    "/portal/**": [
+      "./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs",
+      "./node_modules/pdfjs-dist/{standard_fonts,cmaps,wasm,iccs}/**/*",
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
