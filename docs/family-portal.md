@@ -150,10 +150,13 @@ the job (`cron.schedule` with the same name replaces it).
 - **Upgrade Supabase to Pro.** Free projects pause after a week without
   activity, and a paused project means families can't sign in. Pro also adds
   daily backups.
-- Register the attorney. MISSION 20 named her as "Ms Sofiya" on 14 DEC 2026;
-  `content/reviewers.yaml` needs her full name, bar admission and number, and
-  a team member's confirmation before she can approve anything. Until then the
-  legal disclaimers and this deck stay unapproved.
+- The legal reviewer is Natalie Safai (State Bar of California, bar number
+  359322), registered on 14 DEC 2026 from details MISSION 20 supplied. Check
+  her record on the State Bar's attorney search before her first approval is
+  recorded. She needs to read and approve three copy decks: "Military family
+  assistance" (`src/copy/family.ts`), "Legal documents" (`src/copy/legal.ts`)
+  and this one (`src/copy/portal.ts`). Record each approval with its date
+  only after she has said so. She isn't named on the public site.
 - Fill the other placeholders the launch gate lists. Who answers families is
   set ("MISSION 20's management team", no background claimed) and so is the
   retention period.

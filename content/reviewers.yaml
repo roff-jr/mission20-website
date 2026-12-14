@@ -17,12 +17,20 @@
 #     verifiedOn: 2026-12-01
 #     publicDisplay: false
 
-# Pending (not a reviewer yet):
-#
-# On 14 DEC 2026 MISSION 20 said its attorney is "Ms Sofiya". That is a first
-# name only. Before she can be added below, or approve the legal disclaimers
-# and the family assistance copy, the team needs to supply and confirm her
-# full name, the state bar(s) she's admitted to, her bar number and any firm.
-# Nothing on the site names her or says an attorney reviewed it until then.
-
-reviewers: []
+reviewers:
+  # Supplied by MISSION 20 on 14 DEC 2026 to replace "Ms Sofiya", who was
+  # never registered. Based in Los Angeles, California. No law firm given.
+  #
+  # Not yet checked against the State Bar of California's own record
+  # (apps.calbar.ca.gov, search by bar number); this build can't reach it.
+  # Check it there before her first approval is recorded.
+  #
+  # Registering her approves nothing. An approval is recorded on a copy deck
+  # or disclaimer only after she has read it and said so, with the date.
+  - id: reviewer-legal-01
+    name: "Natalie Safai"
+    roles: [legal]
+    credentials: "Attorney, State Bar of California, bar number 359322, status Active, admitted December 2024"
+    verifiedBy: "MISSION 20 (supplied 14 DEC 2026; State Bar record not yet checked)"
+    verifiedOn: 2026-12-14
+    publicDisplay: false

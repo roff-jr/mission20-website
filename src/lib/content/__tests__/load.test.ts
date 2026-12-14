@@ -53,10 +53,12 @@ describe("loadCollection", () => {
 });
 
 describe("loadReviewers", () => {
-  it("reads the real registry, which starts empty", () => {
+  it("reads the real registry, with no placeholder left in an entry", () => {
     const { reviewers, errors } = loadReviewers();
     expect(errors).toEqual([]);
-    expect(reviewers).toEqual([]);
+    for (const r of reviewers) {
+      expect(JSON.stringify(r)).not.toMatch(/\[[A-Z ,]+\]/);
+    }
   });
 
   it("rejects duplicate reviewer ids", () => {
