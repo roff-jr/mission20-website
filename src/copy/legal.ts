@@ -75,7 +75,7 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
       heading: "Who processes it",
       body: [
         "Hosting: Vercel. Contact and family assistance requests: stored with Supabase. Emails about family requests: sent through Resend. Each acts as a processor on our behalf.",
-        "Emails about a family request only say that something changed, with a link to the private page. They don't contain anything from the request itself.",
+        "Emails about a family request say only that something changed, or that the request has closed, with a link to the private page. They don't include anything anyone wrote in it. The email asking a service member to agree gives the name of the person who asked, so they can tell whether it's genuine.",
         "We don't sell personal information or share it for advertising.",
       ],
     },

@@ -22,7 +22,7 @@ export type CompanyInfo = {
   contactRetention: Supplied<string>;
   /**
    * How long a closed family assistance request is kept before deletion.
-   * The database refuses anything under 30 days (purge_closed_family_cases).
+   * The database refuses anything under one day (purge_closed_family_cases).
    */
   familyCaseRetention: Supplied<string>;
 };
