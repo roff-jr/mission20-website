@@ -215,6 +215,81 @@ export const caseCopy = {
   },
 } as const;
 
+const mb = caseLimits.documentBytes / 1024 / 1024;
+const documentReasons = {
+  "not-supported": "This isn't a PDF, JPG or PNG.",
+  "too-large": `This file is over ${mb} MB.`,
+  "too-many-pages": `This PDF has more than ${caseLimits.documentPages} pages.`,
+  password: "This PDF is password-protected. Save a copy without a password and add that.",
+  unreadable: "We couldn't read this file.",
+  interrupted: "This upload was interrupted. Add it again.",
+} as const;
+const documentsNotAllowed = {
+  closed: "This request is closed, so no more documents can be added.",
+  full: `This request already has ${caseLimits.documentsPerCase} documents. Delete one to add another.`,
+  consent: "Documents about the service member's retirement or separation can be added once they agree.",
+} as const;
+
+/** Documents on a request (F3). Families add them; staff open or remove them. */
+export const documentsCopy = {
+  heading: "Documents",
+  counter: (n: number) => `${n} of ${caseLimits.documentsPerCase}`,
+  intro: "Add a paper when we ask for one, or when it's what your question is about.",
+  empty: "No documents on this request.",
+  formHeading: "Add a document",
+  labelField: "What is it?",
+  labelHelp: "A few words, such as Letter from the personnel office. No names or numbers.",
+  fileField: "File",
+  fileHelp: `PDF, JPG or PNG, up to ${mb} MB`,
+  covered: "I've covered or removed Social Security and ID numbers, account numbers and medical details.",
+  submit: "Add document",
+  uploading: "Uploading",
+  checking: "Checking",
+  added: (label: string) => `Added “${label}”. MISSION 20 can open it now.`,
+  howToHeading: "How to cover them",
+  howTo: [
+    "Photo or scan: cover each number with paper before you take the picture.",
+    "PDF: print it, cover the numbers, then scan or photograph the page.",
+    "Look at it before you add it. If you can still read a number, cover it again.",
+  ],
+  status: { waiting: "Checking…", checking: "Checking…", ready: "Ready" },
+  reasons: documentReasons,
+  notAllowed: documentsNotAllowed,
+  /** Answers to beginDocumentAction's error codes, plus the browser's own checks. */
+  errors: {
+    covered: "Tick the box to confirm the numbers are covered.",
+    "not-allowed": "You can't add documents to this request.",
+    "case-closed": documentsNotAllowed.closed,
+    "consent-required": documentsNotAllowed.consent,
+    "too-many-documents": documentsNotAllowed.full,
+    "too-many-uploads": `You've added ${caseLimits.documentUploadsPerDay} documents today. Try again tomorrow.`,
+    "not-supported": documentReasons["not-supported"],
+    "too-large": documentReasons["too-large"],
+    label: `Say what it is in up to ${caseLimits.documentLabelMax} characters, without ID or account numbers.`,
+    unavailable: "Adding documents isn't switched on yet. Send us a message instead.",
+    failed: "We couldn't add this document just now. Try again in a few minutes.",
+    file: "Choose a file to add.",
+  },
+  addedOn: "Added",
+  pages: (n: number) => (n === 1 ? "1 page" : `${n} pages`),
+  open: "Open",
+  openLabel: (label: string) => `Open “${label}”`,
+  delete: "Delete",
+  deleteLabel: (label: string) => `Delete “${label}”`,
+  deleteConfirm: (label: string) => `Delete “${label}”? This can't be undone.`,
+  keep: "Keep it",
+  deleting: "Deleting",
+  deleteFailed: "We couldn't delete this document just now. Try again in a few minutes.",
+  gone: "That document is no longer here. It may have been deleted, or its request has closed.",
+  who: { you: "You", applicant: "Family member", member: "Service member", staff: "MISSION 20" },
+  history: {
+    added: (who: string, label: string) => `${who} added “${label}”`,
+    opened: (who: string, label: string) => `${who} opened “${label}”`,
+    deleted: (who: string, label: string) => `${who} deleted “${label}”`,
+    removed: (label: string) => `MISSION 20 removed “${label}”`,
+  },
+} as const;
+
 export const consentPageCopy = {
   heading: "Confirm a request for help",
   intro: (name: string, relationship: string, category: string) =>

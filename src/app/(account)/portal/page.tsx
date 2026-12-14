@@ -7,7 +7,7 @@ import { NotConnected } from "@/components/portal/NotConnected";
 import { Notice } from "@/components/portal/Notice";
 import { ButtonLink } from "@/components/ui/Button";
 import { accountRoutes } from "@/config/routes";
-import { casesCopy as c, portalCopy } from "@/copy/portal";
+import { casesCopy as c, documentsCopy, portalCopy } from "@/copy/portal";
 import { familyCases } from "@/lib/family/cases";
 import { requireViewer } from "@/lib/family/session";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -52,6 +52,11 @@ async function Cases({ searchParams }: Pick<PageProps<"/portal">, "searchParams"
   const [cases, query] = await Promise.all([familyCases(viewer), searchParams]);
   return (
     <div className="space-y-10">
+      {query.document === "gone" && (
+        <Notice tone="info" live="status" className="max-w-2xl">
+          {documentsCopy.gone}
+        </Notice>
+      )}
       {query.withdrawn === "1" && (
         <Notice tone="info" live="status" className="max-w-2xl">
           {c.withdrawn}

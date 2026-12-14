@@ -11,7 +11,7 @@ import {
   type CaseStatus,
   type ConsentState,
 } from "@/config/family-cases";
-import { caseCopy, portalCopy } from "@/copy/portal";
+import { caseCopy, documentsCopy, portalCopy } from "@/copy/portal";
 import { cx } from "@/lib/cx";
 import { formatMilitaryDate } from "@/lib/dates";
 import type { CaseSummary, EventRow, MessageRow } from "@/lib/family/cases";
@@ -122,9 +122,40 @@ export function CaseTable({
 }
 
 /** What happened to a case, oldest first. Families only ever receive the rows meant for them. */
-export function History({ events, showInternal }: { events: EventRow[]; showInternal?: boolean }) {
+/** Who a history line is about, so document lines can say who added or opened what. */
+export type HistoryPeople = {
+  viewerId?: string;
+  applicantId: string | null;
+  memberId: string | null;
+  /** The person who asked is the service member (they asked about their own service). */
+  applicantIsMember?: boolean;
+};
+
+export function History({
+  events,
+  showInternal,
+  people = { applicantId: null, memberId: null },
+}: {
+  events: EventRow[];
+  showInternal?: boolean;
+  people?: HistoryPeople;
+}) {
+  const who = (actorId: string | null): string => {
+    const w = documentsCopy.who;
+    if (actorId && actorId === people.viewerId) return w.you;
+    if (actorId && actorId === people.applicantId) return people.applicantIsMember ? w.member : w.applicant;
+    if (actorId && actorId === people.memberId) return w.member;
+    return w.staff;
+  };
   const line = (e: EventRow): string | null => {
     if (e.kind === "opened") return caseCopy.events.opened;
+    if (e.kind === "document" && e.document_label) {
+      const h = documentsCopy.history;
+      if (e.document_action === "removed") return h.removed(e.document_label);
+      if (e.document_action === "added" || e.document_action === "opened" || e.document_action === "deleted") {
+        return h[e.document_action](who(e.actor_id), e.document_label);
+      }
+    }
     if (e.kind === "status" && e.status && isCaseStatus(e.status)) {
       return caseCopy.events.status(statusBySlug[e.status].label);
     }

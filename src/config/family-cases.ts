@@ -195,6 +195,9 @@ export const documentRejectReasons = [
   "interrupted",
 ] as const;
 export type DocumentRejectReason = (typeof documentRejectReasons)[number];
+export function isDocumentRejectReason(value: unknown): value is DocumentRejectReason {
+  return typeof value === "string" && (documentRejectReasons as readonly string[]).includes(value);
+}
 
 /** When a closed request will be gone, at the latest. */
 export function deletionDue(closedAt: string): string {
