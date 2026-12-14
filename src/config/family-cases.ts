@@ -175,7 +175,26 @@ export const caseLimits = {
    * after it closes. Same hourly job, supabase/migrations/0006.
    */
   closedRecordDays: 30,
+  /** F3 documents. Each repeats a limit in supabase/migrations/0007; a unit test checks them. */
+  documentsPerCase: 5,
+  documentBytes: 10 * 1024 * 1024,
+  documentPages: 20,
+  documentUploadsPerDay: 10,
+  /** How long a link to open a document works. */
+  documentLinkSeconds: 300,
+  documentLabelMax: 80,
 } as const;
+
+/** Why a document couldn't be used. Mirrors the reject_reason check in migration 0007. */
+export const documentRejectReasons = [
+  "not-supported",
+  "too-large",
+  "too-many-pages",
+  "password",
+  "unreadable",
+  "interrupted",
+] as const;
+export type DocumentRejectReason = (typeof documentRejectReasons)[number];
 
 /** When a closed request will be gone, at the latest. */
 export function deletionDue(closedAt: string): string {

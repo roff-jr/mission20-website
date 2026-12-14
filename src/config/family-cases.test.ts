@@ -9,6 +9,7 @@ import {
   consentLabels,
   consentNeeded,
   deletionDue,
+  documentRejectReasons,
   relationships,
 } from "./family-cases";
 
@@ -21,12 +22,23 @@ const migrations = readdirSync(join(process.cwd(), "supabase/migrations"))
   .map((f) => readFileSync(join(process.cwd(), "supabase/migrations", f), "utf8"))
   .join("\n");
 
-/** The quoted values in the latest `check (<column> in (...))` list for a family_cases column. */
+/**
+ * The quoted values allowed in a family_cases column: the column's own check
+ * in 0002, unless a later migration replaced the family_cases_<column>_check
+ * constraint (0005 did for consent).
+ */
 function allowed(column: string): string[] {
-  const matches = [...migrations.matchAll(new RegExp(`check \\(${column} in\\s*\\(([^)]*)\\)`, "g"))];
-  const last = matches.at(-1);
-  if (!last) throw new Error(`no check list for ${column}`);
-  return [...last[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  const original = migration.match(
+    new RegExp(`\\n  ${column} text not null[^\\n]*check \\(${column} in\\s*\\(([^)]*)\\)`, "m"),
+  );
+  const replaced = [
+    ...migrations.matchAll(
+      new RegExp(`family_cases_${column}_check\\s+check \\(${column} in\\s*\\(([^)]*)\\)`, "g"),
+    ),
+  ].at(-1);
+  const list = replaced ?? original;
+  if (!list) throw new Error(`no check list for ${column}`);
+  return [...list[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
 }
 
 describe("family case vocabulary matches the database", () => {
@@ -121,5 +133,21 @@ describe("closed requests are deleted on the promised schedule", () => {
 
   it("gives the latest deletion time for a closed request", () => {
     expect(deletionDue("2026-12-14T10:00:00.000Z")).toBe("2026-12-17T10:00:00.000Z");
+  });
+});
+
+describe("document limits match the database", () => {
+  it("repeats the limits begin_family_document enforces", () => {
+    expect(migrations).toMatch(new RegExp(`status <> 'rejected'\\) >= ${caseLimits.documentsPerCase}\\b`));
+    expect(migrations).toMatch(new RegExp(`interval '1 day'\\) >= ${caseLimits.documentUploadsPerDay}\\b`));
+    expect(migrations).toContain(`p_bytes > ${caseLimits.documentBytes}`);
+    expect(migrations).toContain(`char_length(label) between 1 and ${caseLimits.documentLabelMax}`);
+  });
+
+  it("lists the same reasons a document can be refused", () => {
+    const list = migrations.match(/reject_reason in\s*\(([^)]*)\)/);
+    expect(list).not.toBeNull();
+    const reasons = [...list![1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+    expect(reasons.sort()).toEqual([...documentRejectReasons].sort());
   });
 });

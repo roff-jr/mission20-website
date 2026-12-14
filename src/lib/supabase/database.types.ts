@@ -1,5 +1,5 @@
 /**
- * Generated from the live schema (supabase/migrations 0001 to 0003) with the
+ * Generated from the live schema (supabase/migrations 0001 to 0007) with the
  * Supabase type generator, then trimmed to what the app uses. Regenerate after
  * every migration; the RLS tests in supabase/tests cover the behaviour these
  * types can't express.
@@ -17,6 +17,8 @@ export type Database = {
           case_id: string;
           consent: string | null;
           created_at: string;
+          document_action: string | null;
+          document_label: string | null;
           id: number;
           kind: string;
           note: string | null;
@@ -28,6 +30,33 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "family_case_events_case_id_fkey";
+            columns: ["case_id"];
+            isOneToOne: false;
+            referencedRelation: "family_cases";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      family_documents: {
+        Row: {
+          bytes: number | null;
+          case_id: string;
+          created_at: string;
+          id: string;
+          label: string;
+          mime: string | null;
+          pages: number | null;
+          ready_at: string | null;
+          reject_reason: string | null;
+          status: string;
+          uploaded_by: string | null;
+          uploader_kind: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [
+          {
+            foreignKeyName: "family_documents_case_id_fkey";
             columns: ["case_id"];
             isOneToOne: false;
             referencedRelation: "family_cases";
@@ -156,6 +185,26 @@ export type Database = {
       withdraw_family_consent: {
         Args: { p_case_id: string };
         Returns: string;
+      };
+      begin_family_document: {
+        Args: { p_bytes: number; p_case_id: string; p_label: string; p_mime: string };
+        Returns: string;
+      };
+      start_family_document_check: {
+        Args: { p_id: string };
+        Returns: { case_id: string; mime: string }[];
+      };
+      open_family_document: {
+        Args: { p_id: string };
+        Returns: string;
+      };
+      delete_family_document: {
+        Args: { p_id: string };
+        Returns: undefined;
+      };
+      staff_remove_family_document: {
+        Args: { p_id: string; p_reason: string };
+        Returns: undefined;
       };
     };
     Enums: { [_ in never]: never };
