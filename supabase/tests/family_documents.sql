@@ -273,6 +273,141 @@ do $$ begin
 end $$;
 reset role;
 
+-- Service-only functions: the rebuild, the sweep and the deletion queue. -------------------------
+select set_config('request.jwt.claims',
+  '{"sub":"0a0a0a0a-0000-4000-8000-00000000000a","email":"a@family.test","role":"authenticated"}', true);
+set local role authenticated;
+do $$ begin
+  perform public.complete_family_document(gen_random_uuid(), 'application/pdf', 1, 1);
+  raise exception 'FAIL A: called complete_family_document';
+exception when insufficient_privilege then null; end $$;
+do $$ begin
+  perform public.reject_family_document(gen_random_uuid(), 'unreadable');
+  raise exception 'FAIL A: called reject_family_document';
+exception when insufficient_privilege then null; end $$;
+do $$ begin
+  perform public.family_document_deletions(10);
+  raise exception 'FAIL A: read the deletion queue';
+exception when insufficient_privilege then null; end $$;
+do $$ begin
+  perform public.family_document_deletions_done(array[1]::bigint[]);
+  raise exception 'FAIL A: cleared the deletion queue';
+exception when insufficient_privilege then null; end $$;
+do $$ begin
+  perform public.sweep_stale_family_documents();
+  raise exception 'FAIL A: ran the sweep';
+exception when insufficient_privilege then null; end $$;
+reset role;
+
+-- Rows for the service tests, on the open retirement request.
+insert into public.family_documents (id, case_id, uploaded_by, uploader_kind, label, status, mime, bytes, created_at)
+values
+  ('d0c00000-0000-4000-8000-000000000001', current_setting('t.retire')::uuid,
+   '0a0a0a0a-0000-4000-8000-00000000000a', 'applicant', 'Checked', 'checking', 'image/png', 900, now()),
+  ('d0c00000-0000-4000-8000-000000000002', current_setting('t.retire')::uuid,
+   '0a0a0a0a-0000-4000-8000-00000000000a', 'applicant', 'Still waiting', 'waiting', 'image/png', 900, now()),
+  ('d0c00000-0000-4000-8000-000000000003', current_setting('t.retire')::uuid,
+   '0a0a0a0a-0000-4000-8000-00000000000a', 'applicant', 'Tab closed', 'checking', 'image/png', 900,
+   now() - interval '2 hours'),
+  ('d0c00000-0000-4000-8000-000000000004', current_setting('t.retire')::uuid,
+   '0a0a0a0a-0000-4000-8000-00000000000a', 'applicant', 'Old refusal', 'rejected', 'image/png', 900,
+   now() - interval '25 hours');
+update public.family_documents set reject_reason = 'unreadable' where id = 'd0c00000-0000-4000-8000-000000000004';
+
+set local role service_role;
+do $$ begin
+  perform public.complete_family_document('d0c00000-0000-4000-8000-000000000001', 'image/jpeg', 700, 1);
+  if (select status from public.family_documents where id = 'd0c00000-0000-4000-8000-000000000001') <> 'ready' then
+    raise exception 'FAIL service: completed document not ready';
+  end if;
+  if not exists (select 1 from public.family_case_events where case_id = current_setting('t.retire')::uuid
+                  and document_action = 'added' and document_label = 'Checked'
+                  and actor_id = '0a0a0a0a-0000-4000-8000-00000000000a') then
+    raise exception 'FAIL service: adding not in the history';
+  end if;
+end $$;
+do $$ begin
+  perform public.complete_family_document('d0c00000-0000-4000-8000-000000000002', 'image/jpeg', 700, 1);
+  raise exception 'FAIL service: completed a document that was never checked';
+exception when others then if sqlerrm <> 'not-checking' then raise; end if; end $$;
+do $$ begin
+  perform public.sweep_stale_family_documents();
+end $$;
+reset role;
+do $$ begin
+  if (select status || '/' || reject_reason from public.family_documents
+       where id = 'd0c00000-0000-4000-8000-000000000003') <> 'rejected/interrupted' then
+    raise exception 'FAIL sweep: an interrupted upload was not marked';
+  end if;
+  if not exists (select 1 from private.storage_deletions where bucket = 'family-uploads-incoming'
+                  and path = current_setting('t.retire') || '/d0c00000-0000-4000-8000-000000000003') then
+    raise exception 'FAIL sweep: the interrupted original was not queued';
+  end if;
+  if exists (select 1 from public.family_documents where id = 'd0c00000-0000-4000-8000-000000000004') then
+    raise exception 'FAIL sweep: a day-old refusal was kept';
+  end if;
+  if (select status from public.family_documents where id = 'd0c00000-0000-4000-8000-000000000002') <> 'waiting' then
+    raise exception 'FAIL sweep: touched an upload still in progress';
+  end if;
+end $$;
+
+-- Withdrawal takes the member's own documents with it; the family's stay. ------------------------
+insert into public.family_documents (id, case_id, uploaded_by, uploader_kind, label, status, mime, bytes)
+values ('d0c00000-0000-4000-8000-000000000005', current_setting('t.retire')::uuid,
+        '0c0c0c0c-0000-4000-8000-00000000000c', 'member', 'Member''s own', 'ready', 'application/pdf', 900);
+select set_config('request.jwt.claims',
+  '{"sub":"0c0c0c0c-0000-4000-8000-00000000000c","email":"member@family.test","role":"authenticated"}', true);
+set local role authenticated;
+do $$ begin
+  perform public.withdraw_family_consent(current_setting('t.retire')::uuid);
+end $$;
+reset role;
+do $$ begin
+  if exists (select 1 from public.family_documents where id = 'd0c00000-0000-4000-8000-000000000005') then
+    raise exception 'FAIL withdrawal: the member''s document outlived the agreement';
+  end if;
+  if not exists (select 1 from private.storage_deletions
+                  where path = current_setting('t.retire') || '/d0c00000-0000-4000-8000-000000000005.pdf') then
+    raise exception 'FAIL withdrawal: the member''s file was not queued';
+  end if;
+  if not exists (select 1 from public.family_documents where id = 'd0c00000-0000-4000-8000-000000000001') then
+    raise exception 'FAIL withdrawal: the family''s document went too';
+  end if;
+end $$;
+
+-- The purge queues a closed request's files before deleting it. ---------------------------------
+update public.family_cases set closed_at = now() - interval '71 hours'
+ where id = current_setting('t.leave')::uuid;
+insert into public.family_documents (id, case_id, uploaded_by, uploader_kind, label, status, mime, bytes)
+values ('d0c00000-0000-4000-8000-000000000006', current_setting('t.leave')::uuid,
+        '0a0a0a0a-0000-4000-8000-00000000000a', 'applicant', 'Kept to the end', 'ready', 'application/pdf', 900);
+do $$ begin
+  perform private.purge_closed_family_cases(interval '70 hours');
+  if exists (select 1 from public.family_cases where id = current_setting('t.leave')::uuid) then
+    raise exception 'FAIL purge: request closed 71 hours ago kept with a 70-hour window';
+  end if;
+  if not exists (select 1 from private.storage_deletions where bucket = 'family-documents'
+                  and path = current_setting('t.leave') || '/d0c00000-0000-4000-8000-000000000006.pdf') then
+    raise exception 'FAIL purge: the request''s file was not queued';
+  end if;
+end $$;
+
+-- The sweep reads the queue and clears what it deleted. ------------------------------------------
+set local role service_role;
+do $$
+declare v_ids bigint[];
+begin
+  select array_agg(id) into v_ids from public.family_document_deletions(1000);
+  if coalesce(array_length(v_ids, 1), 0) < 3 then
+    raise exception 'FAIL queue: expected the queued files';
+  end if;
+  perform public.family_document_deletions_done(v_ids);
+  if exists (select 1 from public.family_document_deletions(1000) where id = any(v_ids)) then
+    raise exception 'FAIL queue: cleared rows still listed';
+  end if;
+end $$;
+reset role;
+
 select 'family documents tests passed' as result;
 
 rollback;

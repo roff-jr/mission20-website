@@ -129,9 +129,11 @@ To remove access, set the role back to `'applicant'`.
 MISSION 20 decided on 14 DEC 2026 that closed requests are kept for at most
 3 days. Migration `0004_family_case_retention.sql` schedules that, and it is
 applied to the project: the `family-case-retention` job runs at 23 minutes
-past every hour and deletes requests closed more than 71 hours ago, so none
-outlives 72 hours. Deleting a request deletes its history, messages and
-consent records with it. Open requests are never touched.
+past every hour and deletes requests closed more than 70 hours ago (71 before
+migration 0008). Deleting a request deletes its history, messages and consent
+records with it, and queues its stored documents for the file sweep at 53
+minutes past the hour, so neither the request nor its files outlive 72 hours.
+Open requests are never touched.
 
 The function refuses a period under one day, so a typo in a schedule can't
 wipe requests a family hasn't read yet.

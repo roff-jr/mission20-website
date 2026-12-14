@@ -451,8 +451,8 @@ Phase F2 adds sign-in, requests, consent and a staff console
   `Referrer-Policy: no-referrer`, are disallowed in robots.txt and are absent
   from the sitemap.
 - **Retention.** Closed requests are deleted within 72 hours, the period
-  MISSION 20 set on 14 DEC 2026. An hourly pg_cron job (migration 0004)
-  deletes those closed more than 71 hours ago; the function refuses a period
+  MISSION 20 set on 14 DEC 2026. An hourly pg_cron job (migrations 0004 and 0008) deletes those closed more than 70 hours ago and queues their stored
+  files for the hourly sweep; the function refuses a period
   under one day. The family sees the deletion time and gets a closing email
   that says so, the one email that names a status. A short record (reference,
   dates, last agreement answer) is kept for 30 days in the private schema,

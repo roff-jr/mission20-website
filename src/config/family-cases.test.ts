@@ -105,12 +105,13 @@ describe("closed requests are deleted on the promised schedule", () => {
     ...migrations.matchAll(/cron\.schedule\(\s*'family-case-retention',\s*'(\d+) \* \* \* \*',\s*\$\$([^$]*)\$\$/g),
   ].at(-1);
 
-  it("runs the purge every hour with a window that ends inside the promise", () => {
+  it("runs the purge every hour with a window that leaves the file sweep time inside the promise", () => {
     expect(job).toBeDefined();
     const hours = job![2].match(/purge_closed_family_cases\(interval '(\d+) hours'\)/);
     expect(hours).not.toBeNull();
-    // A case closed just after a run waits one more hour at most.
-    expect(Number(hours![1]) + 1).toBeLessThanOrEqual(caseLimits.closedRetentionHours);
+    // A case closed just after a purge waits one more hour at most, and the
+    // hourly sweep that deletes its stored files can take one hour after that.
+    expect(Number(hours![1]) + 2).toBeLessThanOrEqual(caseLimits.closedRetentionHours);
   });
 
   it("keeps the short record for the period the privacy notice gives", async () => {

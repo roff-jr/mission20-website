@@ -1,5 +1,5 @@
 /**
- * Generated from the live schema (supabase/migrations 0001 to 0007) with the
+ * Generated from the live schema (supabase/migrations 0001 to 0008) with the
  * Supabase type generator, then trimmed to what the app uses. Regenerate after
  * every migration; the RLS tests in supabase/tests cover the behaviour these
  * types can't express.
@@ -205,6 +205,26 @@ export type Database = {
       staff_remove_family_document: {
         Args: { p_id: string; p_reason: string };
         Returns: undefined;
+      };
+      complete_family_document: {
+        Args: { p_bytes: number; p_id: string; p_mime: string; p_pages: number };
+        Returns: undefined;
+      };
+      reject_family_document: {
+        Args: { p_id: string; p_reason: string };
+        Returns: undefined;
+      };
+      family_document_deletions: {
+        Args: { p_limit: number };
+        Returns: { bucket: string; id: number; path: string }[];
+      };
+      family_document_deletions_done: {
+        Args: { p_ids: number[] };
+        Returns: undefined;
+      };
+      sweep_stale_family_documents: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
       };
     };
     Enums: { [_ in never]: never };

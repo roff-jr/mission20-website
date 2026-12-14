@@ -412,7 +412,7 @@ update public.family_cases set status = 'case-closed', closed_at = now()
 insert into public.family_case_messages (case_id, author_kind, body)
 values (current_setting('t.leave')::uuid, 'applicant', 'Message on a request closed three days ago.');
 do $$ begin
-  if private.purge_closed_family_cases(interval '71 hours') < 1 then
+  if private.purge_closed_family_cases(interval '70 hours') < 1 then
     raise exception 'FAIL retention: nothing purged';
   end if;
   if exists (select 1 from public.family_cases where id = current_setting('t.leave')::uuid) then
