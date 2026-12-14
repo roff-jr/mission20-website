@@ -65,6 +65,19 @@ test("the request page leads to the portal, with the contact form as the other w
   await expect(main.getByRole("link", { name: requestCopy.portalCta })).toHaveAttribute("href", "/contact");
 });
 
+test("a document link signed out goes to sign-in and is never cached or indexed", async ({ request }) => {
+  const response = await request.get("/portal/documents/00000000-0000-4000-8000-000000000000", { maxRedirects: 0 });
+  expect([302, 303, 307]).toContain(response.status());
+  expect(response.headers()["location"]).toContain(accountRoutes.portalSignIn.path);
+  expect(response.headers()["cache-control"]).toContain("no-store");
+  expect(response.headers()["x-robots-tag"]).toContain("noindex");
+});
+
+test("public pages can only connect to the site itself", async ({ request }) => {
+  const csp = (await request.get("/")).headers()["content-security-policy"];
+  expect(csp).toMatch(/(^|; )connect-src 'self'(;|$)/);
+});
+
 test("the portal stays out of the sitemap and robots", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).not.toContain("/portal");

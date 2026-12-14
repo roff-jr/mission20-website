@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { DocumentRejectReason } from "@/config/family-cases";
 import { serverEnv } from "@/lib/env/server";
 import type { Database } from "@/lib/supabase/database.types";
-import { BUCKETS } from "./paths";
+import { BUCKETS, documentPath, incomingPath } from "./paths";
 
 /**
  * The one place the service role key is used for family documents. Storage
@@ -57,6 +57,20 @@ export async function removePaths(bucket: string, paths: string[]): Promise<bool
   return !error;
 }
 
+/**
+ * Removes every file a document can have, straight away. The database has
+ * queued the same paths, so the hourly sweep finishes the job if this fails.
+ */
+export async function removeDocumentFiles(caseId: string, docId: string): Promise<void> {
+  await Promise.all([
+    removePaths(BUCKETS.incoming, [incomingPath(caseId, docId)]),
+    removePaths(BUCKETS.documents, [
+      documentPath(caseId, docId, "application/pdf"),
+      documentPath(caseId, docId, "image/jpeg"),
+    ]),
+  ]);
+}
+
 export async function viewLink(path: string, seconds: number): Promise<string | null> {
   const { data, error } = await service().storage.from(BUCKETS.documents).createSignedUrl(path, seconds);
   return error ? null : data.signedUrl;
@@ -79,10 +93,8 @@ export async function completeDocument(
   return !error;
 }
 
-export async function rejectDocument(
-  id: string,
-  reason: Exclude<DocumentRejectReason, "interrupted">,
-): Promise<boolean> {
+/** "interrupted" is for an upload whose file never arrived or couldn't be saved. */
+export async function rejectDocument(id: string, reason: DocumentRejectReason): Promise<boolean> {
   const { error } = await service().rpc("reject_family_document", { p_id: id, p_reason: reason });
   return !error;
 }

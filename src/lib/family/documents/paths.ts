@@ -9,6 +9,10 @@ export const BUCKETS = { incoming: "family-uploads-incoming", documents: "family
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+export function isId(value: unknown): value is string {
+  return typeof value === "string" && uuid.test(value);
+}
+
 /** Only a real id can become part of a path: no slashes, no "..". */
 function id(value: string): string {
   if (!uuid.test(value)) throw new Error("storage path: not an id");

@@ -6,6 +6,8 @@ import { z } from "zod";
 import { caseLimits, isCaseStatus, referencePattern } from "@/config/family-cases";
 import { staffCopy } from "@/copy/portal";
 import { caseIdFor } from "@/lib/family/cases";
+import { isId } from "@/lib/family/documents/paths";
+import { removeDocumentFiles } from "@/lib/family/documents/storage";
 import { messageSchema } from "@/lib/family/intake";
 import { familyRecipients, notifyFamily, sendConsentRequest } from "@/lib/family/notify";
 import { requireStaff } from "@/lib/family/session";
@@ -133,4 +135,36 @@ export async function reissueConsentAction(reference: string, _: StaffState, _da
   if (sent) await supabase.rpc("mark_family_consent_emailed", { p_case_id: found.id });
   refresh(reference);
   return sent ? { status: "done" } : { status: "error", code: "failed" };
+}
+
+/**
+ * Removes a family's document, with a reason the family sees in the request's
+ * history. Only the staff member the request is assigned to, or an
+ * administrator, can (staff_remove_family_document checks).
+ */
+export async function staffRemoveDocumentAction(
+  reference: string,
+  docId: string,
+  _: StaffState,
+  data: FormData,
+): Promise<StaffState> {
+  const found = await resolve(reference);
+  if (!found || !isId(docId)) return { status: "error", code: "failed" };
+  const reason = text(data, "reason");
+  if (!reason || reason.length > 300) return { status: "error", code: "reason-required", body: reason };
+  // The family reads this, so it gets the same identifier check as a message.
+  const parsed = messageSchema.safeParse(reason);
+  if (!parsed.success) return { status: "error", code: "failed", body: reason };
+
+  const supabase = await portalClient();
+  const { error } = await supabase.rpc("staff_remove_family_document", { p_id: docId, p_reason: parsed.data });
+  if (error) return fail(error, reason);
+  await removeDocumentFiles(found.id, docId);
+
+  const recipients = await familyRecipients(supabase, found.id);
+  const origin = await requestOrigin();
+  after(() => notifyFamily(recipients, reference, origin));
+  refresh(reference);
+  revalidatePath(`/portal/cases/${reference}`);
+  return { status: "done" };
 }

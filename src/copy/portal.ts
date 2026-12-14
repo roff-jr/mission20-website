@@ -299,6 +299,7 @@ export const staffCopy = {
     "not-staff": "That person can't be assigned to this case.",
     "case-closed": "This case is closed.",
     "too-many-messages": "Too many messages on this case today.",
+    "reason-required": "Say why it's being removed, in up to 300 characters. The family sees this.",
     failed: "That didn't save. Try again.",
   },
   internalTag: "Internal",

@@ -20,6 +20,14 @@ describe("security headers", () => {
     expect(prod["connect-src"]).toEqual(["'self'"]);
   });
 
+  it("lets one page reach the storage host for uploads, and only when asked", () => {
+    const upload = directives(
+      contentSecurityPolicy({ dev: false, allowInlineScripts: true, connectToStorage: "https://x.supabase.co" }),
+    );
+    expect(upload["connect-src"]).toEqual(["'self'", "https://x.supabase.co"]);
+    expect(prod["connect-src"]).toEqual(["'self'"]);
+  });
+
   it("sends HSTS in production only", () => {
     const has = (dev: boolean) =>
       securityHeaders({ dev, allowInlineScripts: true }).some((h) => h.key === "Strict-Transport-Security");

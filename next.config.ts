@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import { validateEnv } from "./src/lib/env/schema";
-import { securityHeaders } from "./src/lib/security/headers";
+import { contentSecurityPolicy, securityHeaders } from "./src/lib/security/headers";
 
 const dev = process.env.NODE_ENV === "development";
 
@@ -9,6 +9,11 @@ const envProblems = validateEnv(process.env);
 if (envProblems.length) {
   throw new Error(`Invalid environment variables:\n  ${envProblems.join("\n  ")}`);
 }
+
+// The family's request page uploads documents straight to Supabase Storage
+// on a one-time signed link, so that one page may connect to the storage
+// host. Signed upload links are built on SUPABASE_URL/storage/v1.
+const storageOrigin = process.env.SUPABASE_URL ? new URL(process.env.SUPABASE_URL).origin : undefined;
 
 const nextConfig: NextConfig = {
   // Static by default: app/(site) sets ensureStatic = "navigation". Only the
@@ -59,6 +64,19 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "no-referrer" },
         ],
       },
+      ...(storageOrigin
+        ? [
+            {
+              source: "/portal/cases/:reference",
+              headers: [
+                {
+                  key: "Content-Security-Policy",
+                  value: contentSecurityPolicy({ dev, allowInlineScripts: true, connectToStorage: storageOrigin }),
+                },
+              ],
+            },
+          ]
+        : []),
     ];
   },
 };
