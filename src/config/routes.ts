@@ -90,6 +90,7 @@ export const routes = {
   resources: {
     path: "/resources",
     label: "RESOURCES",
+    navLabel: "Resources",
     title: "Military resources",
     description: "General military retirement and benefits resources.",
     indexable: false,
@@ -160,8 +161,8 @@ export const routes = {
 export type RouteKey = keyof typeof routes;
 
 export const primaryNav = [
-  { path: "/#services", navLabel: "Services" },
-  { path: "/#how-it-works", navLabel: "How it works" },
+  { path: "/#services", label: "SERVICES", navLabel: "Services" },
+  { path: "/#how-it-works", label: "HOW IT WORKS", navLabel: "How it works" },
   routes.about,
   routes.contact,
 ] as const;
