@@ -1,11 +1,8 @@
 import type { CopyReview } from "./review";
 
 /**
- * Drafts of the legal documents, written to be read. They are structure and
- * plain-language intent, NOT legal text: qualified counsel must review and
- * approve them (counsel.approvedBy) before launch, and the launch gate blocks
- * production until they have. Bracketed tokens are company facts MISSION 20
- * supplies (src/config/company.ts).
+ * These are plain-language drafts, not legal advice or final legal documents.
+ * Qualified counsel must review and approve them before production launch.
  */
 export const legalCopyReview: CopyReview = {
   deck: "Legal documents",
@@ -13,7 +10,6 @@ export const legalCopyReview: CopyReview = {
   approvals: [],
 };
 
-/** Who approved the legal documents (name and date), once qualified counsel has. */
 export const counsel: { approvedBy: string | null; date: string | null } = { approvedBy: null, date: null };
 
 export type LegalSection = { heading: string; body: readonly string[] };
@@ -25,103 +21,105 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
     {
       heading: "What MISSION 20 is",
       body: [
-        "MISSION 20 is an independent retirement-planning and financial-education platform for service members and their families, operated by {legalName}.",
-        "It provides general education and planning tools. It does not provide individualized investment, tax or legal advice, and it does not sell or recommend investment products.",
+        "MISSION 20 is an independent military retirement and legal assistance consultancy. It helps service members and their families understand general administrative procedures and identify potential next steps.",
+        "MISSION 20 is not a law firm, military authority or government agency. It does not make military decisions, submit requests as though it were a military authority, or guarantee leave, retirement, medical separation or benefits approvals.",
+      ],
+    },
+    {
+      heading: "Attorney coordination",
+      body: [
+        "When a matter requires legal advice or representation, MISSION 20 may coordinate an introduction to an independent attorney who is appropriately licensed for the relevant jurisdiction.",
+        "Any attorney-client relationship is formed directly between the client and the attorney under a separate engagement agreement. The attorney independently decides whether to accept a matter and what services can be provided.",
       ],
     },
     {
       heading: "Independence",
       body: [
-        "MISSION 20 is not affiliated with, endorsed by or acting for the U.S. Department of Defense, the Department of Veterans Affairs, any branch of service or any other government agency.",
-        "Links to official sources are provided so you can confirm information; they do not imply any relationship.",
+        "MISSION 20 is not affiliated with, endorsed by or acting for the U.S. Department of Defense, the Department of Veterans Affairs, any branch of the U.S. Armed Forces or any government agency.",
+        "Military leave, retirement, medical separation and benefits decisions remain with the appropriate official military authorities and are subject to applicable rules and approval processes.",
       ],
     },
     {
-      heading: "How MISSION 20 is paid",
-      body: ["{compensationModel}"],
-    },
-    {
-      heading: "Registration and licensing",
-      body: ["{licenseInformation}"],
-    },
-    {
-      heading: "Projections and estimates",
+      heading: "No guaranteed outcomes",
       body: [
-        "Projections in the planning console are illustrations based on the information you provide and the assumptions shown. Actual outcomes may vary based on investment performance, inflation, taxes, fees, retirement rules and personal circumstances.",
-        "The readiness estimate is an educational summary, not a validated financial assessment.",
+        "Information on this website is general in nature. Individual circumstances differ, rules may change and no particular administrative, legal or military outcome is promised.",
       ],
+    },
+    {
+      heading: "Contact",
+      body: ["Email: {email}."],
     },
   ],
   privacy: [
     {
       heading: "The short version",
       body: [
-        "The planning console runs in your browser. Your answers stay in that browser tab and are never sent to us.",
-        "If you contact us, we keep what you send only to reply, for {contactRetention}, and then delete it.",
-        "We never ask for your Social Security number, military ID number, passwords, account credentials or medical details.",
+        "The initial contact option on this website opens an email addressed to {email}. The information you choose to send is handled by your email provider and received by the MISSION 20 team.",
+        "Do not include Social Security numbers, military identification numbers, passwords, account credentials, medical records or sensitive service documents in an initial inquiry.",
+        "Before any additional information is collected, MISSION 20 should explain why it is needed and the appropriate method for sharing it.",
       ],
     },
     {
-      heading: "What we collect",
+      heading: "What may be included in an inquiry",
       body: [
-        "Contact form: your name, email address, optional phone number, a broad description of your service and timeline, and your message.",
-        "Technical data: our hosting provider processes standard request data (such as IP address and browser type) to deliver and protect the site. We don't use advertising trackers.",
+        "An initial email may contain your name, email address and a brief description of the general assistance you are seeking. Please avoid sensitive personal, financial, military or medical details.",
+        "The website host may process standard technical information, such as browser and request data, to deliver and protect the site.",
       ],
     },
     {
-      heading: "Who processes it",
+      heading: "How information is used",
       body: [
-        "Hosting: Vercel. Contact requests: stored with Supabase. Both act as processors on our behalf.",
-        "We don't sell personal information or share it for advertising.",
+        "Information received in an inquiry is used to review and respond to the request, explain possible next steps and, where appropriate, coordinate a referral to an independent attorney.",
+        "MISSION 20 should not request or retain sensitive documents unless there is a defined need and an appropriate secure process.",
       ],
     },
     {
       heading: "Your choices",
       body: [
-        "You can ask us what we hold about you, ask us to correct it or ask us to delete it by writing to {email}.",
-        "You can clear the planning console's answers at any time with 'Clear my numbers', or by closing the tab.",
+        "You may contact MISSION 20 at {email} with a question about information you have sent or to request that it be corrected or deleted, subject to applicable legal and recordkeeping obligations.",
       ],
     },
-    { heading: "Contact", body: ["{legalName}, {address}. {email}."] },
+    { heading: "Contact", body: ["Email: {email}."] },
   ],
   terms: [
     {
-      heading: "Using MISSION 20",
+      heading: "Using this website",
       body: [
-        "MISSION 20 provides general education. Use it to understand your options and prepare questions, not as a substitute for advice about your own circumstances.",
-        "Rules and benefits change. Confirm anything you rely on with official sources before you make a decision.",
+        "This website provides general information about MISSION 20 and its consultancy services. It is not a substitute for advice from a qualified attorney or for instructions from the appropriate military authority.",
+        "You are responsible for confirming current requirements and submitting any official request through the correct military channels.",
       ],
     },
     {
-      heading: "Accuracy and limits",
+      heading: "No authority or guaranteed result",
       body: [
-        "We work to keep information accurate and current, and every entry shows when it was last reviewed. We can't promise that information is complete, or that any outcome will follow from it.",
+        "MISSION 20 cannot approve or direct military leave, retirement, medical separation or benefits decisions. It does not bypass command, alter official records or guarantee an outcome.",
       ],
     },
     {
-      heading: "Your responsibilities",
-      body: ["Don't send sensitive identifiers through the site. Don't misuse the site or try to disrupt it."],
+      heading: "Legal services",
+      body: [
+        "MISSION 20 is not a law firm. Legal advice or representation, when available, is provided by an independent attorney under a separate attorney-client engagement.",
+      ],
     },
-    { heading: "Who we are", body: ["{legalName}, {address}."] },
+    {
+      heading: "Sensitive information",
+      body: [
+        "Do not send sensitive identifiers, credentials, medical records or military documents in an initial email. Wait for instructions about whether further information is needed and how it can be shared securely.",
+      ],
+    },
+    { heading: "Contact", body: ["Email: {email}."] },
   ],
   accessibility: [
     {
       heading: "Our goal",
       body: [
-        "MISSION 20 aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA, and to be usable with a keyboard, a screen reader, zoom and reduced motion.",
+        "MISSION 20 aims to make its website usable with a keyboard, screen reader, zoom and reduced-motion settings.",
       ],
     },
     {
-      heading: "How we check",
+      heading: "Report an accessibility issue",
       body: [
-        "Every page is tested automatically for accessibility on desktop and mobile with each change, and charts always have a written summary and a table.",
-        "The 3D room is decorative. Visitors who prefer reduced motion see still images, and nothing on the site depends on the 3D scene.",
-      ],
-    },
-    {
-      heading: "Tell us about a problem",
-      body: [
-        "If something doesn't work for you, write to {email} and tell us the page and what happened. We'll reply within {responseTime}.",
+        "If something on the website does not work for you, email {email} and describe the page and the issue you encountered.",
       ],
     },
   ],
