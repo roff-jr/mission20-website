@@ -24,7 +24,7 @@ export default function ContactPage() {
           <div className="max-w-2xl border border-hairline bg-forest p-8">
             <p className="text-silver">
               Select the button below to open a new email addressed to our team. Include only a brief description of the
-              assistance you are looking for.
+              assistance you are looking for. An email to MISSION 20 is not an official military application or request.
             </p>
             <a
               href={mailto}

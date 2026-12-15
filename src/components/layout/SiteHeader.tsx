@@ -11,7 +11,9 @@ export function SiteHeader() {
         { href: routes.contact.path, label: "Contact our team" },
         { href: "/legal/disclosures", label: "Disclosures" },
       ]}
-      labels={Object.values(routes).map((r) => ({ path: r.path, label: r.label }))}
+      labels={Object.values(routes)
+        .filter((r) => r.path !== "/")
+        .map((r) => ({ path: r.path, label: r.label }))}
       cta={{ href: routes.contact.path, label: "Email our team" }}
       independence={business.independence.short}
       contact={{ phone: company.phone, email: company.email }}

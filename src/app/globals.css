@@ -373,7 +373,8 @@
   position: absolute;
   left: 2.2rem;
   right: 2.2rem;
-  bottom: 2.3rem;
+  /* clear the "Support beyond service" card that overlaps the frame's foot */
+  bottom: 5.25rem;
   display: grid;
   gap: 0.7rem;
 }
@@ -567,6 +568,9 @@
   }
 }
 @media (max-width: 767px) {
+  .mission-image-frame__caption {
+    bottom: 6.75rem;
+  }
   .mission-hero {
     padding-top: 7.25rem;
   }

@@ -68,6 +68,9 @@ test("the sitemap lists every indexable page", async ({ request }) => {
 });
 
 test("placeholders are visible, never silently filled", async ({ page }) => {
+  // The phone and email sit in the menu sheet, which is the navigation below 1200px.
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.locator('[data-placeholder="COMPANY ADDRESS"]')).toBeVisible();
+  await page.getByRole("button", { name: "Menu" }).click();
+  await expect(page.getByRole("dialog", { name: "Menu" }).locator('[data-placeholder="PHONE"]')).toBeVisible();
 });

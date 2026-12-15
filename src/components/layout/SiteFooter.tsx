@@ -3,13 +3,10 @@ import type { Route } from "next";
 import { Logo } from "@/components/brand/Logo";
 import { business } from "@/config/business";
 import { company } from "@/config/company";
-import { legalDocs, primaryNav, routes } from "@/config/routes";
+import { legalDocs, primaryNav } from "@/config/routes";
 import { site } from "@/config/site";
 
-const explore = [
-  ...primaryNav.map((r) => ({ href: r.path, label: r.navLabel })),
-  { href: routes.contact.path, label: "Contact our team" },
-];
+const explore = [...primaryNav.map((r) => ({ href: r.path, label: r.navLabel }))];
 
 function LinkList({ heading, items }: { heading: string; items: Array<{ href: string; label: string }> }) {
   return (
