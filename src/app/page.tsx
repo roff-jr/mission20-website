@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { routes } from "@/config/routes";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -97,7 +98,7 @@ function emailHref(subject: string) {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-function SectionEyebrow({ children }: { children: React.ReactNode }) {
+function SectionEyebrow({ children }: { children: ReactNode }) {
   return (
     <p className="type-label text-gold">{children}</p>
   );
