@@ -1,17 +1,8 @@
-/**
- * Canonical disclaimer wording, referenced by id wherever it appears.
- *
- * `origin` records where the wording came from. `client-brief` text was
- * supplied by MISSION 20 and is used verbatim. `draft` text was written during
- * development. All of it needs approval from the financial reviewer before
- * launch (`approvedBy` must reference the reviewer registry). The launch gate
- * fails while any disclaimer is unapproved.
- */
+/** Canonical disclaimer wording used throughout the MISSION 20 website. */
 
 export type Disclaimer = {
   text: string;
   origin: "client-brief" | "draft";
-  /** Reviewer id from content/reviewers.yaml once approved. */
   approvedBy: string | null;
 };
 
@@ -22,27 +13,27 @@ export const disclaimers = {
     approvedBy: null,
   },
   calculatorEducational: {
-    text: "This tool is provided for educational purposes and does not constitute individualized financial, tax or legal advice.",
+    text: "Legacy educational tool only. This calculator is not part of the current MISSION 20 consultancy service.",
     origin: "client-brief",
     approvedBy: null,
   },
   readinessEstimate: {
-    text: "An educational estimate based on six factors and the answers you give. It isn't a validated financial assessment.",
+    text: "Legacy educational estimate only. It is not a military eligibility determination or a validated financial assessment.",
     origin: "draft",
     approvedBy: null,
   },
   investmentIllustration: {
-    text: "Conceptual illustration. Not a projection or a recommendation.",
+    text: "Conceptual illustration only. Not a projection or recommendation.",
     origin: "draft",
     approvedBy: null,
   },
   generalEducation: {
-    text: "MISSION 20 provides general education about retirement planning. It is not individualized financial, tax or legal advice. Rules and benefits change, so confirm details with official sources before you make decisions.",
+    text: "MISSION 20 is an independent consultancy, not a military authority or law firm. It does not provide military approvals or guarantee outcomes. Legal advice and representation, when needed, are provided by an independent appropriately licensed attorney under a separate engagement.",
     origin: "draft",
     approvedBy: null,
   },
   benefitsVerify: {
-    text: "What applies to you depends on your service history, your component and the retirement system you serve under, and the rules can change. Confirm the details with official sources.",
+    text: "What applies depends on the service member's circumstances and current military rules. Confirm decisions and requirements with the appropriate official military office.",
     origin: "draft",
     approvedBy: null,
   },
