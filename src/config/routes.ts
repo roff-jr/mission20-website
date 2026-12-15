@@ -23,7 +23,7 @@ export const routes = {
     title: "Your loved ones deserve a way home.",
     absoluteTitle: "MISSION 20 — Military retirement and legal assistance consultancy",
     description:
-      "Independent military retirement and legal assistance consultancy supporting U.S. service members and their families with guidance on retirement, leave, benefits, medical separation and related procedures.",
+      "Independent consultancy helping U.S. service members and families navigate retirement, leave, benefits, medical separation and related procedures.",
     indexable: true,
     changeFrequency: "monthly",
     priority: 1,
