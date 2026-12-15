@@ -7,7 +7,7 @@ import { legalDocs, primaryNav, routes } from "@/config/routes";
 import { site } from "@/config/site";
 
 const explore = [
-  ...primaryNav.map((r) => ({ href: r.path, label: r.navLabel ?? r.label })),
+  ...primaryNav.map((r) => ({ href: r.path, label: r.navLabel })),
   { href: routes.contact.path, label: "Contact our team" },
 ];
 
