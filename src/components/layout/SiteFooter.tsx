@@ -33,7 +33,21 @@ function LinkList({ heading, items }: { heading: string; items: Array<{ href: st
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-hairline">
+    <footer className="mission-site-footer mt-24 border-t border-hairline">
+      <div className="mission-footer-banner page-grid">
+        <div className="col-span-full lg:col-span-13">
+          <span className="type-label text-gold">A CONVERSATION IS A GOOD PLACE TO BEGIN</span>
+          <p className="mission-footer-banner__title mt-5">Clarity for the road ahead.</p>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-silver">
+            Share a brief outline of your concern. Our team can help you understand the appropriate next step and whether additional professional support may be relevant.
+          </p>
+        </div>
+        <div className="col-span-full flex items-end lg:col-span-6 lg:col-start-15">
+          <a href={`mailto:${company.email}?subject=${encodeURIComponent("General MISSION 20 Inquiry")}`} className="mission-footer-banner__button">
+            Contact MISSION 20 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
       <div className="page-grid gap-y-12 pt-14 pb-10">
         <div className="col-span-full lg:col-span-7">
           <Logo variant="stacked" height={68} className="text-platinum" />
