@@ -6,7 +6,7 @@ import { HeaderBar } from "./HeaderBar";
 export function SiteHeader() {
   return (
     <HeaderBar
-      nav={primaryNav.map((r) => ({ href: r.path, label: r.navLabel ?? r.label }))}
+      nav={primaryNav.map((r) => ({ href: r.path, label: r.navLabel }))}
       secondary={[
         { href: routes.contact.path, label: "Contact our team" },
         { href: "/legal/disclosures", label: "Disclosures" },
