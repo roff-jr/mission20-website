@@ -271,7 +271,7 @@ export default function HomePage() {
             </div>
             <div className="mt-5 border border-hairline bg-white/[.025] p-5">
               <span className="type-label text-gold">LEGAL COORDINATION</span>
-              <p className="mt-2 text-sm text-platinum">Natalie Safai · Los Angeles, California</p>
+              <p className="mt-2 text-sm text-platinum">Natalie Safai · California State Bar No. 359322 · Los Angeles</p>
               <p className="mt-2 text-xs leading-relaxed text-silver">Any legal advice or representation is provided independently by the attorney under a separate engagement. MISSION 20 is not a law firm.</p>
             </div>
           </div>
