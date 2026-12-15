@@ -20,7 +20,8 @@
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run check:content && npm run check:copy",
     "generate:raster": "tsx scripts/generate-brand-raster.ts",
     "render:stills": "tsx scripts/render-stills.ts",
-    "generate:ltc": "tsx scripts/generate-ltc.ts"
+    "generate:ltc": "tsx scripts/generate-ltc.ts",
+    "photos": "tsx scripts/process-photos.ts"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
