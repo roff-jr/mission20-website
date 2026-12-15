@@ -13,7 +13,7 @@ export const disclaimers = {
     approvedBy: null,
   },
   calculatorEducational: {
-    text: "Legacy educational tool only. This calculator is not part of the current MISSION 20 consultancy service.",
+    text: "Legacy educational tool only. This calculator is not part of the current MISSION 20 consultancy service and does not constitute individualized financial, tax or legal advice.",
     origin: "client-brief",
     approvedBy: null,
   },

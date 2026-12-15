@@ -40,7 +40,7 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
       ],
     },
     {
-      heading: "No guaranteed outcomes",
+      heading: "Outcomes are not promised",
       body: [
         "Information on this website is general in nature. Individual circumstances differ, rules may change and no particular administrative, legal or military outcome is promised.",
       ],
@@ -90,7 +90,7 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
       ],
     },
     {
-      heading: "No authority or guaranteed result",
+      heading: "No authority over military decisions",
       body: [
         "MISSION 20 cannot approve or direct military leave, retirement, medical separation or benefits decisions. It does not bypass command, alter official records or guarantee an outcome.",
       ],

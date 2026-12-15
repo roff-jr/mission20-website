@@ -24,12 +24,7 @@ describe("route registry", () => {
   });
 
   it("keeps the primary navigation in the order given in the brief", () => {
-    expect(primaryNav.map((r) => r.navLabel)).toEqual([
-      "Services",
-      "How it works",
-      "About",
-      "Contact",
-    ]);
+    expect(primaryNav.map((r) => r.navLabel)).toEqual(["Services", "How it works", "About", "Contact"]);
   });
 
   it.each(allRoutes.map((r) => [r.path, r] as const))("%s uses sentence-case headings", (_, r) => {
@@ -55,7 +50,7 @@ describe("client-supplied wording stays verbatim", () => {
       "Illustrative projection based on the information provided. Actual outcomes may vary based on investment performance, inflation, taxes, fees, retirement rules and personal circumstances.",
     );
     expect(disclaimers.calculatorEducational.text).toBe(
-      "Legacy educational tool only. This calculator is not part of the current MISSION 20 consultancy service.",
+      "Legacy educational tool only. This calculator is not part of the current MISSION 20 consultancy service and does not constitute individualized financial, tax or legal advice.",
     );
   });
 

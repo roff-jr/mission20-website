@@ -20,11 +20,11 @@ unverified claims.
    `mission20-consultancy` branch is preview-only.
 4. Set the environment variables per environment:
 
-| Variable | Production | Preview | Notes |
-| --- | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Required | Optional | Canonical site origin after the domain is selected |
-| `NEXT_PUBLIC_ALLOW_INDEXING` | `true` only at launch | `false` | Search engines stay out of previews and pre-launch pages |
-| `RATE_LIMIT_SALT` | If legacy rate-limited endpoints remain enabled | Optional | 32+ random characters; never expose publicly |
+| Variable                     | Production                                      | Preview  | Notes                                                    |
+| ---------------------------- | ----------------------------------------------- | -------- | -------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`       | Required                                        | Optional | Canonical site origin after the domain is selected       |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | `true` only at launch                           | `false`  | Search engines stay out of previews and pre-launch pages |
+| `RATE_LIMIT_SALT`            | If legacy rate-limited endpoints remain enabled | Optional | 32+ random characters; never expose publicly             |
 
 The website's initial email links do not require Supabase credentials or an
 email API key. The visitor's email application sends the message.
@@ -33,14 +33,14 @@ email API key. The visitor's email application sends the message.
 
 Run `npm run launch:check` and resolve the remaining blockers. At minimum:
 
-| Item | Where | What is needed |
-| --- | --- | --- |
-| Registered business identity | `src/config/company.ts` | Legal entity name and relevant business registration details |
-| Contact and privacy facts | `src/config/company.ts` and legal copy | Business address or approved contact location, response expectations and retention policy |
-| Attorney partner details | Legal copy / approved company information | Attorney's name, licensing jurisdiction and approved description of the relationship |
-| Legal documents | `src/copy/legal.ts` | Review and approval by qualified U.S. counsel |
-| Public-facing claims | Homepage and service copy | Counsel review of service scope, referral wording and all military-process descriptions |
-| Brand and website details | Vercel | Final domain and production URL |
+| Item                         | Where                                     | What is needed                                                                            |
+| ---------------------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Registered business identity | `src/config/company.ts`                   | Legal entity name and relevant business registration details                              |
+| Contact and privacy facts    | `src/config/company.ts` and legal copy    | Business address or approved contact location, response expectations and retention policy |
+| Attorney partner details     | Legal copy / approved company information | Attorney's name, licensing jurisdiction and approved description of the relationship      |
+| Legal documents              | `src/copy/legal.ts`                       | Review and approval by qualified U.S. counsel                                             |
+| Public-facing claims         | Homepage and service copy                 | Counsel review of service scope, referral wording and all military-process descriptions   |
+| Brand and website details    | Vercel                                    | Final domain and production URL                                                           |
 
 Do not publish invented names, credentials, addresses, legal registrations,
 government affiliations or success statistics.

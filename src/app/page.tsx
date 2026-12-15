@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { HomePhoto } from "@/components/home/HomePhoto";
 import { routes } from "@/config/routes";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -99,9 +100,7 @@ function emailHref(subject: string) {
 }
 
 function SectionEyebrow({ children }: { children: ReactNode }) {
-  return (
-    <p className="type-label text-gold">{children}</p>
-  );
+  return <p className="type-label text-gold">{children}</p>;
 }
 
 export default function HomePage() {
@@ -111,14 +110,18 @@ export default function HomePage() {
         <div className="mission-hero__glow" aria-hidden="true" />
         <div className="mission-hero__inner page-grid">
           <div className="mission-hero__copy col-span-full lg:col-span-10">
-            <div className="mission-kicker"><span className="mission-kicker__line" /> Independent military retirement &amp; legal assistance consultancy</div>
+            <div className="mission-kicker">
+              <span className="mission-kicker__line" /> Independent military retirement &amp; legal assistance
+              consultancy
+            </div>
             <h1 className="mission-hero__title mt-7 text-balance">
               Your loved ones deserve <em>a way home.</em>
             </h1>
             <p className="mission-hero__lead mt-8 max-w-(--measure-lead)">
-              Clear, considered guidance for U.S. service members and the families who stand beside them. Understand the process, know your options and take the next step with confidence.
+              Clear, considered guidance for U.S. service members and the families who stand beside them. Understand the
+              process, know your options and take the next step with confidence.
             </p>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-10 flex flex-col gap-4 md:flex-row">
               <a href={emailHref("General MISSION 20 Inquiry")} className="mission-button mission-button--gold">
                 Speak with our team <span aria-hidden="true">↗</span>
               </a>
@@ -127,17 +130,15 @@ export default function HomePage() {
               </a>
             </div>
             <div className="mission-hero__assurance">
-              <span className="mission-hero__assurance-mark" aria-hidden="true">✦</span>
+              <span className="mission-hero__assurance-mark" aria-hidden="true">
+                ✦
+              </span>
               <span>Independent guidance. Clear process. Human support.</span>
             </div>
           </div>
           <div className="mission-hero__visual col-span-full lg:col-span-10 lg:col-start-12">
             <div className="mission-image-frame">
-              <img
-                src="https://res.cloudinary.com/ivywsumb/image/upload/f_auto,q_auto,w_1800,c_fill/v1797304568/IMG_7039.jpg"
-                alt="U.S. service members returning home together at an airport"
-                fetchPriority="high"
-              />
+              <HomePhoto id="hero" priority sizes="(min-width: 64rem) 40vw, 100vw" />
               <div className="mission-image-frame__shade" />
               <div className="mission-image-frame__caption">
                 <span className="type-label">MISSION 20 / OUR PURPOSE</span>
@@ -155,7 +156,9 @@ export default function HomePage() {
                 <small>Retirement · Leave · Legal coordination</small>
               </div>
             </div>
-            <div className="mission-hero__index" aria-hidden="true">01 <span /> 06</div>
+            <div className="mission-hero__index" aria-hidden="true">
+              01 <span /> 06
+            </div>
           </div>
         </div>
         <div className="mission-hero__bottom page-grid">
@@ -167,9 +170,21 @@ export default function HomePage() {
 
       <section className="mission-proof-strip" aria-label="Our approach">
         <div className="page-grid">
-          <div><span>01</span><strong>Personal attention</strong><small>Every inquiry begins with listening.</small></div>
-          <div><span>02</span><strong>Clear direction</strong><small>Understand the process and your options.</small></div>
-          <div><span>03</span><strong>Appropriate legal support</strong><small>Attorney coordination when needed.</small></div>
+          <div>
+            <span>01</span>
+            <strong>Personal attention</strong>
+            <small>Every inquiry begins with listening.</small>
+          </div>
+          <div>
+            <span>02</span>
+            <strong>Clear direction</strong>
+            <small>Understand the process and your options.</small>
+          </div>
+          <div>
+            <span>03</span>
+            <strong>Appropriate legal support</strong>
+            <small>Attorney coordination when needed.</small>
+          </div>
         </div>
       </section>
 
@@ -177,11 +192,10 @@ export default function HomePage() {
         <div className="page-grid">
           <div className="col-span-full lg:col-span-9">
             <SectionEyebrow>How we can help</SectionEyebrow>
-            <h2 className="type-h2 mt-6 max-w-[15ch] text-balance">
-              Guidance for the moments that matter.
-            </h2>
+            <h2 className="type-h2 mt-6 max-w-[15ch] text-balance">Guidance for the moments that matter.</h2>
             <p className="mt-6 max-w-(--measure-body) text-silver">
-              Every military situation is different. Choose the area closest to your concern and send us an email. We will help you understand what questions to ask and which lawful process may apply.
+              Every military situation is different. Choose the area closest to your concern and send us an email. We
+              will help you understand what questions to ask and which lawful process may apply.
             </p>
           </div>
           <div className="col-span-full mt-12 grid gap-px border border-hairline bg-hairline md:grid-cols-2 xl:grid-cols-3">
@@ -197,10 +211,7 @@ export default function HomePage() {
                   <h3 className="type-h3">{service.title}</h3>
                   <p className="mt-4 text-sm leading-relaxed text-silver">{service.description}</p>
                 </div>
-                <a
-                  href={emailHref(service.subject)}
-                  className="mission-service-card__link"
-                >
+                <a href={emailHref(service.subject)} className="mission-service-card__link">
                   Discuss this service <span aria-hidden="true">↗</span>
                 </a>
               </article>
@@ -226,9 +237,10 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <div className="col-span-full border border-hairline p-6 sm:p-8">
+          <div className="col-span-full border border-hairline p-6 md:p-8">
             <p className="max-w-4xl text-sm leading-relaxed text-silver">
-              For your protection, do not attach sensitive military, financial or medical records to your first email. We will tell you if further information is needed and discuss an appropriate secure way to provide it.
+              For your protection, do not attach sensitive military, financial or medical records to your first email.
+              We will tell you if further information is needed and discuss an appropriate secure way to provide it.
             </p>
           </div>
         </div>
@@ -243,36 +255,48 @@ export default function HomePage() {
             </h2>
           </div>
           <div className="mission-about__image col-span-full lg:col-span-8 lg:col-start-1 lg:row-start-2">
-            <img
-              src="https://res.cloudinary.com/ivywsumb/image/upload/f_auto,q_auto,w_1400,c_fill/v1797304568/IMG_7041.jpg"
-              alt="A service member reunited with family members"
-              loading="lazy"
-            />
+            <HomePhoto id="about" sizes="(min-width: 64rem) 36vw, 100vw" />
             <span className="mission-about__image-note">THE PEOPLE BEHIND EVERY SERVICE MEMBER</span>
           </div>
           <div className="col-span-full lg:col-span-10 lg:col-start-10 lg:row-start-2">
             <div className="space-y-5 text-silver">
               <p>
-                MISSION 20 is an independent military retirement and legal assistance consultancy. We help service members, spouses, relatives and loved ones make sense of complex administrative processes and identify practical, lawful next steps.
+                MISSION 20 is an independent military retirement and legal assistance consultancy. We help service
+                members, spouses, relatives and loved ones make sense of complex administrative processes and identify
+                practical, lawful next steps.
               </p>
               <p>
-                We believe people should be able to ask questions without feeling lost in paperwork. Our first step is a conversation: we listen, clarify the concern and explain the type of support that may be appropriate.
+                We believe people should be able to ask questions without feeling lost in paperwork. Our first step is a
+                conversation: we listen, clarify the concern and explain the type of support that may be appropriate.
               </p>
               <p>
-                Where a matter requires legal advice or representation, we can coordinate with an independent attorney who is appropriately licensed for the relevant jurisdiction. Legal services are provided by the attorney, not by MISSION 20.
+                Where a matter requires legal advice or representation, we can coordinate with an independent attorney
+                who is appropriately licensed for the relevant jurisdiction. Legal services are provided by the
+                attorney, not by MISSION 20.
               </p>
             </div>
-            <a href={emailHref("About MISSION 20")} className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-gold no-underline hover:text-platinum">
+            <a
+              href={emailHref("About MISSION 20")}
+              className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-gold no-underline hover:text-platinum"
+            >
               Speak with our team <span aria-hidden="true">↗</span>
             </a>
             <div className="mission-about__note mt-10">
               <span aria-hidden="true">✦</span>
-              <p>Our role is to help you understand the road ahead. Official decisions remain with the appropriate military authorities.</p>
+              <p>
+                Our role is to help you understand the road ahead. Official decisions remain with the appropriate
+                military authorities.
+              </p>
             </div>
             <div className="mt-5 border border-hairline bg-white/[.025] p-5">
               <span className="type-label text-gold">LEGAL COORDINATION</span>
-              <p className="mt-2 text-sm text-platinum">Natalie Safai · California State Bar No. 359322 · Los Angeles</p>
-              <p className="mt-2 text-xs leading-relaxed text-silver">Any legal advice or representation is provided independently by the attorney under a separate engagement. MISSION 20 is not a law firm.</p>
+              <p className="mt-2 text-sm text-platinum">
+                Natalie Safai · California State Bar No. 359322 · Los Angeles
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-silver">
+                Any legal advice or representation is provided independently by the attorney under a separate
+                engagement. MISSION 20 is not a law firm.
+              </p>
             </div>
           </div>
         </div>
@@ -286,38 +310,27 @@ export default function HomePage() {
               Every family looks forward to the moment they come home.
             </h2>
             <p className="mt-6 max-w-(--measure-body) text-silver">
-              Time apart can be difficult. These photographs illustrate the hope, connection and family moments at the heart of the support MISSION 20 aims to provide.
+              Time apart can be difficult. These photographs illustrate the hope, connection and family moments at the
+              heart of the support MISSION 20 aims to provide.
             </p>
           </div>
           <div className="col-span-full grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             <figure className="mission-reunion-card mission-reunion-card--portrait">
-              <img
-                src="https://res.cloudinary.com/ivywsumb/image/upload/f_auto,q_auto,w_1200,c_fill/v1797304571/IMG_7032.jpg"
-                alt="A service member embracing a loved one during a homecoming"
-                loading="lazy"
-              />
+              <HomePhoto id="reunion-hug" sizes="(min-width: 90rem) 30vw, (min-width: 37.5rem) 50vw, 100vw" />
               <figcaption>
                 <span className="type-label">THE REUNION</span>
                 <strong>For the moments worth making it home to.</strong>
               </figcaption>
             </figure>
             <figure className="mission-reunion-card">
-              <img
-                src="https://res.cloudinary.com/ivywsumb/image/upload/f_auto,q_auto,w_1200,c_fill/v1797304568/IMG_7037.jpg"
-                alt="A joyful embrace between a returning service member and a loved one"
-                loading="lazy"
-              />
+              <HomePhoto id="reunion-field" sizes="(min-width: 90rem) 30vw, (min-width: 37.5rem) 50vw, 100vw" />
               <figcaption>
                 <span className="type-label">THE FAMILY</span>
                 <strong>For the people waiting with love.</strong>
               </figcaption>
             </figure>
             <figure className="mission-reunion-card">
-              <img
-                src="https://res.cloudinary.com/ivywsumb/image/upload/f_auto,q_auto,w_1200,c_fill/v1797304568/IMG_7043.jpg"
-                alt="Family members welcoming a returning service member with handmade signs"
-                loading="lazy"
-              />
+              <HomePhoto id="reunion-signs" sizes="(min-width: 90rem) 30vw, (min-width: 37.5rem) 50vw, 100vw" />
               <figcaption>
                 <span className="type-label">THE HOMECOMING</span>
                 <strong>Every return begins with the people who care.</strong>
@@ -325,7 +338,8 @@ export default function HomePage() {
             </figure>
           </div>
           <p className="col-span-full text-xs leading-relaxed text-silver">
-            Photographs are shared for illustrative purposes. They do not imply that the people pictured are MISSION 20 clients, staff or case participants.
+            Photographs are shared for illustrative purposes. They do not imply that the people pictured are MISSION 20
+            clients, staff or case participants.
           </p>
         </div>
       </section>
@@ -342,7 +356,9 @@ export default function HomePage() {
                 <details key={faq.question} className="group py-6">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-semibold text-platinum marker:hidden">
                     {faq.question}
-                    <span aria-hidden="true" className="text-gold transition-transform group-open:rotate-45">+</span>
+                    <span aria-hidden="true" className="text-gold transition-transform group-open:rotate-45">
+                      +
+                    </span>
                   </summary>
                   <p className="mt-4 max-w-(--measure-body) text-sm leading-relaxed text-silver">{faq.answer}</p>
                 </details>
@@ -354,17 +370,24 @@ export default function HomePage() {
 
       <section id="contact" className="scroll-mt-24 py-24 lg:py-32">
         <div className="page-grid">
-          <div className="col-span-full border border-gold/40 bg-forest p-8 sm:p-12 lg:col-span-18 lg:col-start-2 lg:p-16">
+          <div className="col-span-full border border-gold/40 bg-forest p-8 md:p-12 lg:col-span-18 lg:col-start-2 lg:p-16">
             <SectionEyebrow>Your next step</SectionEyebrow>
-            <h2 className="type-h2 mt-6 max-w-[14ch] text-balance">
-              Tell us what your family is facing.
-            </h2>
+            <h2 className="type-h2 mt-6 max-w-[14ch] text-balance">Tell us what your family is facing.</h2>
             <p className="mt-6 max-w-(--measure-body) text-silver">
-              Send a brief email explaining the kind of assistance you are looking for. Please leave out sensitive personal or service information at this stage.
+              Send a brief email explaining the kind of assistance you are looking for. Please leave out sensitive
+              personal or service information at this stage.
             </p>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-[.16em] text-gold">Los Angeles, California · Serving the U.S. military community</p>
-            <a href={emailHref("General MISSION 20 Inquiry")} className="mt-9 inline-flex min-h-12 items-center justify-center bg-gold px-7 py-3 text-sm font-semibold text-obsidian no-underline hover:bg-gold-300">
-              o20mission@outlook.com <span aria-hidden="true" className="ml-3">↗</span>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[.16em] text-gold">
+              Los Angeles, California · Serving the U.S. military community
+            </p>
+            <a
+              href={emailHref("General MISSION 20 Inquiry")}
+              className="mt-9 inline-flex min-h-12 items-center justify-center bg-gold px-7 py-3 text-sm font-semibold text-obsidian no-underline hover:bg-gold-300"
+            >
+              o20mission@outlook.com{" "}
+              <span aria-hidden="true" className="ml-3">
+                ↗
+              </span>
             </a>
           </div>
         </div>
@@ -374,7 +397,12 @@ export default function HomePage() {
         <div className="page-grid">
           <div className="col-span-full border-t border-hairline pt-8 lg:col-span-16">
             <p className="text-xs leading-relaxed text-silver">
-              MISSION 20 is an independent consultancy and is not affiliated with or endorsed by the U.S. Department of Defense, the Department of Veterans Affairs or any branch of the U.S. Armed Forces. MISSION 20 does not make military decisions, submit requests as though it were a military authority, guarantee leave, retirement, separation or benefits approvals, or bypass official procedures. This website is general information, not legal advice. Legal advice and representation, when appropriate, are provided by an independent attorney under a separate attorney-client engagement.
+              MISSION 20 is an independent consultancy and is not affiliated with or endorsed by the U.S. Department of
+              Defense, the Department of Veterans Affairs or any branch of the U.S. Armed Forces. MISSION 20 does not
+              make military decisions, submit requests as though it were a military authority, guarantee leave,
+              retirement, separation or benefits approvals, or bypass official procedures. This website is general
+              information, not legal advice. Legal advice and representation, when appropriate, are provided by an
+              independent attorney under a separate attorney-client engagement.
             </p>
           </div>
         </div>

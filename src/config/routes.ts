@@ -27,7 +27,14 @@ export const routes = {
     indexable: true,
     changeFrequency: "monthly",
     priority: 1,
-    plan: ["Consultancy overview", "Six assistance areas", "How it works", "About MISSION 20", "Frequently asked questions", "Direct email contact"],
+    plan: [
+      "Consultancy overview",
+      "Six assistance areas",
+      "How it works",
+      "About MISSION 20",
+      "Frequently asked questions",
+      "Direct email contact",
+    ],
     phase: "Consultancy",
   },
   benefits: {
@@ -35,7 +42,8 @@ export const routes = {
     label: "BENEFITS",
     navLabel: "Benefits",
     title: "Military benefits guidance",
-    description: "Legacy benefits information retained for existing links. Contact MISSION 20 for current consultancy services.",
+    description:
+      "Legacy benefits information retained for existing links. Contact MISSION 20 for current consultancy services.",
     indexable: false,
     changeFrequency: "monthly",
     priority: 0.7,
@@ -47,7 +55,8 @@ export const routes = {
     label: "RETIREMENT",
     navLabel: "Retirement",
     title: "Military retirement assistance",
-    description: "Legacy retirement-planning content retained for existing links. Contact MISSION 20 for current consultancy services.",
+    description:
+      "Legacy retirement-planning content retained for existing links. Contact MISSION 20 for current consultancy services.",
     indexable: false,
     changeFrequency: "monthly",
     priority: 0.8,
@@ -69,7 +78,8 @@ export const routes = {
     path: "/calculator",
     label: "CALCULATOR",
     title: "Retirement calculator",
-    description: "Legacy calculator page retained for existing links; it is not part of the current consultancy service.",
+    description:
+      "Legacy calculator page retained for existing links; it is not part of the current consultancy service.",
     indexable: false,
     changeFrequency: "yearly",
     priority: 0,
@@ -80,7 +90,8 @@ export const routes = {
     path: "/calculator/report",
     label: "REPORT",
     title: "Retirement report",
-    description: "Legacy retirement report retained for existing links; it is not part of the current consultancy service.",
+    description:
+      "Legacy retirement report retained for existing links; it is not part of the current consultancy service.",
     indexable: false,
     changeFrequency: "yearly",
     priority: 0,
@@ -127,7 +138,8 @@ export const routes = {
     label: "CONTACT",
     navLabel: "Contact",
     title: "Contact MISSION 20",
-    description: "Email MISSION 20 to ask about military retirement, leave, benefits, medical separation or legal coordination.",
+    description:
+      "Email MISSION 20 to ask about military retirement, leave, benefits, medical separation or legal coordination.",
     indexable: true,
     changeFrequency: "yearly",
     priority: 0.8,
