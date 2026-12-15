@@ -269,6 +269,11 @@ export default function HomePage() {
               <span aria-hidden="true">✦</span>
               <p>Our role is to help you understand the road ahead. Official decisions remain with the appropriate military authorities.</p>
             </div>
+            <div className="mt-5 border border-hairline bg-white/[.025] p-5">
+              <span className="type-label text-gold">LEGAL COORDINATION</span>
+              <p className="mt-2 text-sm text-platinum">Natalie Safai · Los Angeles, California</p>
+              <p className="mt-2 text-xs leading-relaxed text-silver">Any legal advice or representation is provided independently by the attorney under a separate engagement. MISSION 20 is not a law firm.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -357,6 +362,7 @@ export default function HomePage() {
             <p className="mt-6 max-w-(--measure-body) text-silver">
               Send a brief email explaining the kind of assistance you are looking for. Please leave out sensitive personal or service information at this stage.
             </p>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[.16em] text-gold">Los Angeles, California · Serving the U.S. military community</p>
             <a href={emailHref("General MISSION 20 Inquiry")} className="mt-9 inline-flex min-h-12 items-center justify-center bg-gold px-7 py-3 text-sm font-semibold text-obsidian no-underline hover:bg-gold-300">
               o20mission@outlook.com <span aria-hidden="true" className="ml-3">↗</span>
             </a>
