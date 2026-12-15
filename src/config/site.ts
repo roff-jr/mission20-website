@@ -1,9 +1,9 @@
-/** Site-wide identity. Copy here is from the brief and used verbatim. */
+/** Site-wide identity. Copy here is from the approved project direction. */
 
 export const site = {
   name: "MISSION 20",
-  primaryTagline: "Your Service. Your Benefits. Your Next Mission.",
-  secondaryTagline: "Plan Beyond the Uniform.",
+  primaryTagline: "Your Loved Ones Deserve a Way Home.",
+  secondaryTagline: "Military retirement and legal assistance consultancy.",
   locale: "en_US",
   language: "en-US",
 } as const;
