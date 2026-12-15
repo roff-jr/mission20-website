@@ -1,3 +1,4 @@
+import { FamilyPhoto } from "@/components/family/FamilyPhoto";
 import { FamilyAside } from "@/components/family/FamilyAside";
 import { SourcesSection } from "@/components/family/SourcesSection";
 import { CitedTerms, RuleList } from "@/components/family/Statements";
@@ -22,6 +23,7 @@ export default function Page() {
           <h2 className="font-semibold text-platinum">{c.consent.heading}</h2>
           <p className="mt-3 max-w-(--measure-body) text-silver">{c.consent.text}</p>
         </div>
+        <FamilyPhoto id="early-retirement" priority className="mt-12" />
       </PageHeader>
       <div className="space-y-28 pt-24 pb-40">
         <PageSection id="kinds" heading={c.kindsHeading} lead={c.kindsLead} wide>

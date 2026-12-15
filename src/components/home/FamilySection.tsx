@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Route } from "next";
+import { FamilyPhoto } from "@/components/family/FamilyPhoto";
 import { MarginLog } from "@/components/layout/MarginLog";
 import { ButtonLink } from "@/components/ui/Button";
 import { MissionLabel } from "@/components/ui/MissionLabel";
@@ -31,6 +32,7 @@ export function FamilySection() {
             {redCross.phone}
           </a>
         </p>
+        <FamilyPhoto id="family-home" className="mt-14" />
         <ul className="mt-14 grid gap-px border border-hairline bg-hairline md:grid-cols-2 xl:grid-cols-4">
           {familyCategories.map((cat) => (
             <li key={cat.slug} className="group relative bg-obsidian p-6">

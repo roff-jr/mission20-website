@@ -66,7 +66,7 @@ export const photos = {
     id: "emergency-leave",
     source: "IMG_7037.jpeg",
     place: "Emergency leave (/family/emergency-leave)",
-    alt: "A soldier in uniform lifts a woman off the ground in a tight embrace beside empty metal bleachers.",
+    alt: "A service member in uniform lifts a woman off the ground in a tight embrace beside empty metal bleachers.",
     crop: { left: 60, top: 60, width: 1090, height: 1362 },
     blur: [
       { left: 730, top: 180, width: 140, height: 90 },
@@ -89,7 +89,7 @@ export const photos = {
     id: "transition",
     source: "IMG_7041.jpeg",
     place: "Separation and transition (/family/separation-and-transition)",
-    alt: "A soldier in uniform holds a little girl and a baby boy, with a woman beside them, all smiling.",
+    alt: "A service member in uniform holds a little girl and a baby boy, with a woman beside them, all smiling.",
     crop: { left: 50, top: 40, width: 1095, height: 730 },
     blur: [
       { left: 312, top: 403, width: 114, height: 39 },

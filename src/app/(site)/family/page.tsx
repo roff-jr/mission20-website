@@ -1,3 +1,4 @@
+import { FamilyPhoto } from "@/components/family/FamilyPhoto";
 import { Cites } from "@/components/family/Cites";
 import { EmergencyPanel } from "@/components/family/EmergencyPanel";
 import { RuleList } from "@/components/family/Statements";
@@ -18,6 +19,7 @@ export default function Page() {
         <div className="mt-12 max-w-3xl">
           <EmergencyPanel />
         </div>
+        <FamilyPhoto id="family-hub" priority className="mt-12" />
       </PageHeader>
       <div className="space-y-28 pt-24 pb-40">
         <PageSection id="start" heading={c.categoriesHeading}>

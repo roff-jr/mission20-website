@@ -1,3 +1,4 @@
+import { FamilyPhoto } from "@/components/family/FamilyPhoto";
 import { EmergencyPanel } from "@/components/family/EmergencyPanel";
 import { FamilyAside } from "@/components/family/FamilyAside";
 import { RuleList } from "@/components/family/Statements";
@@ -19,7 +20,9 @@ export default function Page() {
         heading={routes.familyRequest.title}
         lead={c.lead}
         aside={<FamilyAside />}
-      />
+      >
+        <FamilyPhoto id="request" priority className="mt-12" />
+      </PageHeader>
       <div className="space-y-28 pt-24 pb-40">
         <PageSection id="urgent" heading={c.urgentHeading}>
           <div className="max-w-3xl">

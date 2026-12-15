@@ -1,3 +1,4 @@
+import { FamilyPhoto } from "@/components/family/FamilyPhoto";
 import { FamilyAside } from "@/components/family/FamilyAside";
 import { Cites } from "@/components/family/Cites";
 import { SourcesSection } from "@/components/family/SourcesSection";
@@ -19,7 +20,9 @@ export default function Page() {
         heading={routes.familyTransition.title}
         lead={c.lead}
         aside={<FamilyAside code="C" />}
-      />
+      >
+        <FamilyPhoto id="transition" priority className="mt-12" />
+      </PageHeader>
       <div className="space-y-28 pt-24 pb-40">
         <PageSection id="timeline" heading={c.timelineHeading}>
           <ol className="grid max-w-(--measure-body) gap-px border border-hairline bg-hairline">

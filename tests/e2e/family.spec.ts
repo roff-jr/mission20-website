@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { photos } from "../../src/config/photos";
 
 test("the Red Cross route comes before anything else on the family hub", async ({ page }) => {
   await page.goto("/family");
@@ -68,4 +69,59 @@ test("family pages never ask for identifiers and say a message isn't an applicat
   const main = page.getByRole("main");
   await expect(main).toContainText("isn't an official military application or request");
   await expect(main.locator("input, textarea, select")).toHaveCount(0);
+});
+
+const headerPhotos = [
+  ["/family", "family-hub"],
+  ["/family/emergency-leave", "emergency-leave"],
+  ["/family/early-retirement", "early-retirement"],
+  ["/family/separation-and-transition", "transition"],
+  ["/family/request", "request"],
+] as const;
+
+for (const [path, id] of headerPhotos) {
+  test(`${path} shows its photo with a description, loaded straight away`, async ({ page }) => {
+    await page.goto(path);
+    const img = page.getByRole("main").getByRole("img", { name: photos[id].alt });
+    await expect(img).toBeVisible();
+    await expect(img).toHaveAttribute("loading", "eager");
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  });
+}
+
+test("urgent information stays above the photo on the family hub", async ({ page }) => {
+  await page.goto("/family");
+  const panel = page.getByRole("complementary", { name: /seriously ill, dying or has died/ });
+  const img = page.getByRole("img", { name: photos["family-hub"].alt });
+  const panelFirst = await panel.evaluate(
+    (p, i) => !!(p.compareDocumentPosition(i as Node) & Node.DOCUMENT_POSITION_FOLLOWING),
+    await img.elementHandle(),
+  );
+  expect(panelFirst).toBe(true);
+});
+
+test("the homepage family photo waits until it's scrolled to", async ({ page }) => {
+  await page.goto("/");
+  const img = page.getByRole("img", { name: photos["family-home"].alt });
+  await expect(img).toHaveAttribute("loading", "lazy");
+  await img.scrollIntoViewIfNeeded();
+  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+});
+
+test("the family hub's photo doesn't shift the page as it loads", async ({ page }) => {
+  await page.goto("/family", { waitUntil: "load" });
+  const cls = await page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        let total = 0;
+        new PerformanceObserver((l) =>
+          l.getEntries().forEach((e) => {
+            const shift = e as PerformanceEntry & { value: number; hadRecentInput: boolean };
+            if (!shift.hadRecentInput) total += shift.value;
+          }),
+        ).observe({ type: "layout-shift", buffered: true });
+        setTimeout(() => resolve(total), 1000);
+      }),
+  );
+  expect(cls).toBeLessThan(0.02);
 });
