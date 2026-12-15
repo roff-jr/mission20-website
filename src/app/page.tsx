@@ -284,11 +284,11 @@ export default function HomePage() {
               Time apart can be difficult. These photographs illustrate the hope, connection and family moments at the heart of the support MISSION 20 aims to provide.
             </p>
           </div>
-          <div className="col-span-full grid gap-5 md:grid-cols-2">
+          <div className="col-span-full grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             <figure className="mission-reunion-card mission-reunion-card--portrait">
               <img
-                src="https://images.pexels.com/photos/34136266/pexels-photo-34136266/free-photo-of-emotional-military-homecoming-embrace.jpeg?auto=compress&cs=tinysrgb&w=1400"
-                alt="Illustrative photograph of a service member embracing a loved one during a homecoming"
+                src="https://asset.imagine.art/processed/f87efc49-242b-43d0-962d-20f74e480343"
+                alt="Stylized 3D illustration of a woman service member reuniting with her spouse and children"
                 loading="lazy"
               />
               <figcaption>
@@ -298,8 +298,8 @@ export default function HomePage() {
             </figure>
             <figure className="mission-reunion-card">
               <img
-                src="https://images.pexels.com/photos/7983749/pexels-photo-7983749.jpeg?auto=compress&cs=tinysrgb&w=1400"
-                alt="Illustrative photograph of a service member surprising family members at home"
+                src="https://asset.imagine.art/processed/c16a28c0-67d3-4c63-b189-7da571856b64"
+                alt="Stylized 3D illustration of a service member embracing family outside their home"
                 loading="lazy"
               />
               <figcaption>
@@ -307,10 +307,20 @@ export default function HomePage() {
                 <strong>For the people waiting with love.</strong>
               </figcaption>
             </figure>
+            <figure className="mission-reunion-card">
+              <img
+                src="https://asset.imagine.art/processed/1254d601-b63c-40ad-abb3-c5a4a66703be"
+                alt="Stylized 3D illustration of a woman service member reuniting with adult relatives"
+                loading="lazy"
+              />
+              <figcaption>
+                <span className="type-label">THE HOMEcoming</span>
+                <strong>Every return begins with the people who care.</strong>
+              </figcaption>
+            </figure>
           </div>
           <p className="col-span-full text-xs leading-relaxed text-silver">
-            Illustrative stock photography. The individuals shown are not represented as MISSION 20 clients, staff or actual case participants.
-            Photo credits: <a href="https://www.pexels.com/photo/emotional-military-homecoming-embrace-34136266/" target="_blank" rel="noreferrer" className="text-gold underline underline-offset-4">Franco Monsalvo</a> and <a href="https://www.pexels.com/photo/soldier-mother-surprising-family-at-home-7983749/" target="_blank" rel="noreferrer" className="text-gold underline underline-offset-4">George Pak</a> via Pexels.
+            Original AI-generated 3D illustrations created for MISSION 20. The scenes are conceptual and do not depict actual clients, staff, military personnel or case participants.
           </p>
         </div>
       </section>
