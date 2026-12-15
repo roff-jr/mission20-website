@@ -134,7 +134,7 @@ export default function HomePage() {
           <div className="mission-hero__visual col-span-full lg:col-span-10 lg:col-start-12">
             <div className="mission-image-frame">
               <img
-                src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1800&q=88"
+                src="/images/mission20-hero.svg"
                 alt="U.S. service members standing together during military service"
                 fetchPriority="high"
               />
@@ -244,7 +244,7 @@ export default function HomePage() {
           </div>
           <div className="mission-about__image col-span-full lg:col-span-8 lg:col-start-1 lg:row-start-2">
             <img
-              src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=85"
+              src="/images/mission20-about.svg"
               alt="A family spending meaningful time together"
               loading="lazy"
             />
@@ -292,7 +292,7 @@ export default function HomePage() {
           <div className="col-span-full grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             <figure className="mission-reunion-card mission-reunion-card--portrait">
               <img
-                src="https://asset.imagine.art/processed/f87efc49-242b-43d0-962d-20f74e480343"
+                src="/images/mission20-reunion-1.svg"
                 alt="Stylized 3D illustration of a woman service member reuniting with her spouse and children"
                 loading="lazy"
               />
@@ -303,7 +303,7 @@ export default function HomePage() {
             </figure>
             <figure className="mission-reunion-card">
               <img
-                src="https://asset.imagine.art/processed/c16a28c0-67d3-4c63-b189-7da571856b64"
+                src="/images/mission20-reunion-2.svg"
                 alt="Stylized 3D illustration of a service member embracing family outside their home"
                 loading="lazy"
               />
@@ -314,12 +314,12 @@ export default function HomePage() {
             </figure>
             <figure className="mission-reunion-card">
               <img
-                src="https://asset.imagine.art/processed/1254d601-b63c-40ad-abb3-c5a4a66703be"
+                src="/images/mission20-reunion-3.svg"
                 alt="Stylized 3D illustration of a woman service member reuniting with adult relatives"
                 loading="lazy"
               />
               <figcaption>
-                <span className="type-label">THE HOMEcoming</span>
+                <span className="type-label">THE HOMECOMING</span>
                 <strong>Every return begins with the people who care.</strong>
               </figcaption>
             </figure>
