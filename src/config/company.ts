@@ -9,7 +9,7 @@ export type CompanyInfo = {
   founders: Supplied<string>;
   address: Supplied<string>;
   phone: Supplied<string>;
-  email: Supplied<string>;
+  email: string;
   licenseInformation: Supplied<string>;
   compensationModel: Supplied<string>;
   specialistBackground: Supplied<string>;
