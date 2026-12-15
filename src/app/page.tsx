@@ -186,15 +186,22 @@ export default function HomePage() {
           </div>
           <div className="col-span-full mt-12 grid gap-px border border-hairline bg-hairline md:grid-cols-2 xl:grid-cols-3">
             {services.map((service) => (
-              <article key={service.number} className="flex min-h-full flex-col bg-forest p-7 sm:p-8">
-                <span className="type-label text-gold">{service.number} / MISSION SUPPORT</span>
-                <h3 className="type-h3 mt-7">{service.title}</h3>
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-silver">{service.description}</p>
+              <article key={service.number} className="mission-service-card group">
+                <div className="mission-service-card__top">
+                  <span className="type-label text-gold">{service.number} / MISSION SUPPORT</span>
+                  <span className="mission-service-card__symbol" aria-hidden="true">
+                    <span>{service.number}</span>
+                  </span>
+                </div>
+                <div className="mission-service-card__body">
+                  <h3 className="type-h3">{service.title}</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-silver">{service.description}</p>
+                </div>
                 <a
                   href={emailHref(service.subject)}
-                  className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-gold no-underline hover:text-platinum"
+                  className="mission-service-card__link"
                 >
-                  Ask about this service <span aria-hidden="true">↗</span>
+                  Discuss this service <span aria-hidden="true">↗</span>
                 </a>
               </article>
             ))}
