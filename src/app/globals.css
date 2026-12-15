@@ -382,3 +382,57 @@
   .mission-service-card, .mission-service-card::before, .mission-service-card__link span { transition:none; }
   .mission-service-card:hover { transform:none; }
 }
+
+
+/* Branded closing panel */
+.mission-footer-banner {
+  position:relative;
+  align-items:end;
+  gap:2rem;
+  padding-top:clamp(3rem,6vw,5.5rem);
+  padding-bottom:clamp(3rem,6vw,5.5rem);
+  overflow:hidden;
+  border-bottom:1px solid rgb(211 179 117 / .25);
+  background:
+    radial-gradient(ellipse at 88% 5%, rgb(190 151 82 / .16), transparent 38%),
+    linear-gradient(115deg, #10252c 0%, #0b1a20 70%);
+}
+.mission-footer-banner::after {
+  content:"M20";
+  position:absolute;
+  z-index:0;
+  right:7%;
+  top:50%;
+  transform:translateY(-53%) rotate(-12deg);
+  color:rgb(216 190 142 / .045);
+  font-family:var(--font-display);
+  font-size:clamp(8rem,19vw,17rem);
+  line-height:1;
+  pointer-events:none;
+}
+.mission-footer-banner > div { position:relative; z-index:1; }
+.mission-footer-banner__title {
+  max-width:14ch;
+  color:#f2eee5;
+  font-family:var(--font-display);
+  font-size:clamp(2.5rem,5vw,4.8rem);
+  line-height:1;
+  letter-spacing:-.04em;
+}
+.mission-footer-banner__button {
+  display:inline-flex; align-items:center; justify-content:space-between; gap:2rem;
+  min-width:15rem; min-height:3.5rem; padding:.9rem 1.2rem;
+  color:#111a18; background:linear-gradient(135deg,#e4ca94,#b99456);
+  font-size:.8rem; font-weight:800; text-decoration:none;
+  box-shadow:0 12px 35px rgb(0 0 0 / .22);
+  transition:transform .3s ease,background .3s ease;
+}
+.mission-footer-banner__button:hover { transform:translateY(-3px); background:#f0d9a8; }
+.mission-site-footer > .page-grid { padding-top:3.5rem; }
+@media (max-width: 1023px) {
+  .mission-footer-banner__button { margin-top:1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mission-footer-banner__button { transition:none; }
+  .mission-footer-banner__button:hover { transform:none; }
+}
