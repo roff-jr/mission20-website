@@ -479,8 +479,9 @@ as amended). The design is in
   it loads. Header photos load at once; the homepage photo waits until it's
   scrolled to, which keeps the homepage inside its image budget (ADR-021).
 - **Placement.** A photo comes after whatever a page header already holds,
-  such as the Red Cross panel or the consent note. Urgent and legal text
-  stays first.
+  such as the Red Cross panel or the consent note. On the request page the
+  Red Cross panel is the first section, so the photo follows that section
+  and loads lazily. Urgent and legal text stays first everywhere.
 - **Alt text** describes the scene and never names anyone. A test checks it
   against the names on the uniforms and the words "client" and "customer".
 - **Launch gate 3g** blocks production for a photo with no permission record

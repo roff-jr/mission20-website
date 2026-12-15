@@ -76,7 +76,6 @@ const headerPhotos = [
   ["/family/emergency-leave", "emergency-leave"],
   ["/family/early-retirement", "early-retirement"],
   ["/family/separation-and-transition", "transition"],
-  ["/family/request", "request"],
 ] as const;
 
 for (const [path, id] of headerPhotos) {
@@ -89,24 +88,39 @@ for (const [path, id] of headerPhotos) {
   });
 }
 
-test("urgent information stays above the photo on the family hub", async ({ page }) => {
-  await page.goto("/family");
-  const panel = page.getByRole("complementary", { name: /seriously ill, dying or has died/ });
-  const img = page.getByRole("img", { name: photos["family-hub"].alt });
-  const panelFirst = await panel.evaluate(
-    (p, i) => !!(p.compareDocumentPosition(i as Node) & Node.DOCUMENT_POSITION_FOLLOWING),
-    await img.elementHandle(),
-  );
-  expect(panelFirst).toBe(true);
-});
+const pagesWithUrgentPanel = [
+  ["/family", "family-hub"],
+  ["/family/emergency-leave", "emergency-leave"],
+  ["/family/request", "request"],
+] as const;
 
-test("the homepage family photo waits until it's scrolled to", async ({ page }) => {
-  await page.goto("/");
-  const img = page.getByRole("img", { name: photos["family-home"].alt });
-  await expect(img).toHaveAttribute("loading", "lazy");
-  await img.scrollIntoViewIfNeeded();
-  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
-});
+for (const [path, id] of pagesWithUrgentPanel) {
+  test(`urgent information stays above the photo on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const panel = page.getByRole("complementary", { name: /seriously ill, dying or has died/ });
+    const img = page.getByRole("img", { name: photos[id].alt });
+    const panelFirst = await panel.evaluate(
+      (p, i) => !!(p.compareDocumentPosition(i as Node) & Node.DOCUMENT_POSITION_FOLLOWING),
+      await img.elementHandle(),
+    );
+    expect(panelFirst).toBe(true);
+  });
+}
+
+const laterPhotos = [
+  ["/", "family-home"],
+  ["/family/request", "request"],
+] as const;
+
+for (const [path, id] of laterPhotos) {
+  test(`the photo further down ${path} waits until it's scrolled to`, async ({ page }) => {
+    await page.goto(path);
+    const img = page.getByRole("main").getByRole("img", { name: photos[id].alt });
+    await expect(img).toHaveAttribute("loading", "lazy");
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  });
+}
 
 test("the family hub's photo doesn't shift the page as it loads", async ({ page }) => {
   await page.goto("/family", { waitUntil: "load" });

@@ -20,14 +20,13 @@ export default function Page() {
         heading={routes.familyRequest.title}
         lead={c.lead}
         aside={<FamilyAside />}
-      >
-        <FamilyPhoto id="request" priority className="mt-12" />
-      </PageHeader>
+      />
       <div className="space-y-28 pt-24 pb-40">
         <PageSection id="urgent" heading={c.urgentHeading}>
           <div className="max-w-3xl">
             <EmergencyPanel headingLevel={3} />
           </div>
+          <FamilyPhoto id="request" className="mt-16" />
         </PageSection>
         <PageSection id="question" heading={c.questionHeading}>
           <p className="max-w-(--measure-body) text-silver">{c.question}</p>
