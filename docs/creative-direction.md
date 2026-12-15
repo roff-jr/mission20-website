@@ -235,7 +235,14 @@ not a registered investment adviser, and the copy must never suggest it is.
 ## 9. Photography and imagery
 
 - Until documentary photography is commissioned, the site uses no photographs
-  of people. The room, the horizon and typography carry the story.
+  of people outside the family pages. The room, the horizon and typography
+  carry the story.
+- **Family pages (amended 15 DEC 2026, ADR-026):** six real photos supplied by
+  MISSION 20, which holds written permission from the people in them. Those
+  pages are about families getting back together, so a hug at the airport
+  belongs there even though the list below bans it elsewhere. Name tapes,
+  unit patches and bystanders' faces are blurred, colour stays natural, and
+  no caption names anyone or presents a family as a client.
 - **When commissioned:** real service members, veterans and families. Natural,
   low-angle early-morning or late-afternoon light, consistent with Rule 2.
   Unposed. No handshakes, salutes, flags, hugs at the airport, laptops with

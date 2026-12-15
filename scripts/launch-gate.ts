@@ -18,6 +18,8 @@ import { counsel } from "../src/copy/legal";
 import { collections, loadCollection, loadReviewers, type CollectionName } from "../src/lib/content/load";
 import { unverifiedSystems } from "../src/lib/content/publication";
 import { collectPlaceholders, PLACEHOLDER_TEXT_PATTERN } from "../src/lib/placeholder";
+import { photos } from "../src/config/photos";
+import { photoGateProblems } from "./photo-gate";
 
 const strict = process.env.VERCEL_ENV === "production" || process.env.LAUNCH_GATE === "strict";
 const blockers: string[] = [];
@@ -86,6 +88,9 @@ if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY)
     if (missing.length) blockers.push(`env: ${missing.join(", ")} not set (${what})`);
   }
 }
+
+// 3g. Family photos: each needs a permission record and its processed files.
+blockers.push(...photoGateProblems(photos, join(process.cwd(), "public")));
 
 // 4. Published content must not rely on unverified retirement systems.
 for (const name of Object.keys(collections) as CollectionName[]) {

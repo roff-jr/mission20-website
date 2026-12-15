@@ -84,6 +84,31 @@ Any change to the substance of an entry:
 - A daily scheduled check fails when anything is due, overdue or expired, so
   the team is notified.
 
+## Photos
+
+The family pages use six photos (`src/config/photos.ts`, ADR-026). To add one
+or replace one:
+
+1. Get written permission from everyone recognisable in it and from the
+   photographer, and keep it on file at MISSION 20.
+2. Put the original in `photos-src/` at the project root. That folder is
+   ignored by git: originals carry names on uniforms and camera data, and must
+   never be committed or uploaded anywhere.
+3. Add or edit the photo's entry in `src/config/photos.ts`: the file name,
+   crop, blur areas (every name tape, unit patch and bystander's face), widths
+   no wider than the crop, alt text that names no one, and the permission
+   record with the date it was confirmed.
+4. Run `npm run photos`. It writes the blurred files to `public/photos/`.
+5. Open every output at full size and look at each blurred area. No letter of
+   a name or unit should be readable, and the family's own faces should be
+   untouched. Adjust the areas and run it again until that's true.
+6. Run `npm run check`. The photo tests check the alt text, the sizes and
+   that no camera data is left. The launch gate blocks production for a photo
+   with no permission record or a missing file.
+
+To take a photo down, delete its entry and its files in `public/photos/`, and
+remove `<FamilyPhoto>` from the page that showed it.
+
 ## Copy rules
 
 `npm run check:copy` flags banned phrases and promises. See
