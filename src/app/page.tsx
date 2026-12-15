@@ -273,6 +273,48 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="family-homecomings" className="mission-reunion-section py-24 lg:py-32">
+        <div className="page-grid gap-y-10">
+          <div className="col-span-full lg:col-span-10">
+            <SectionEyebrow>The reason behind the mission</SectionEyebrow>
+            <h2 className="type-h2 mt-6 max-w-[13ch] text-balance">
+              Every family looks forward to the moment they come home.
+            </h2>
+            <p className="mt-6 max-w-(--measure-body) text-silver">
+              Time apart can be difficult. These photographs illustrate the hope, connection and family moments at the heart of the support MISSION 20 aims to provide.
+            </p>
+          </div>
+          <div className="col-span-full grid gap-5 md:grid-cols-2">
+            <figure className="mission-reunion-card mission-reunion-card--portrait">
+              <img
+                src="https://images.pexels.com/photos/34136266/pexels-photo-34136266/free-photo-of-emotional-military-homecoming-embrace.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                alt="Illustrative photograph of a service member embracing a loved one during a homecoming"
+                loading="lazy"
+              />
+              <figcaption>
+                <span className="type-label">THE REUNION</span>
+                <strong>For the moments worth making it home to.</strong>
+              </figcaption>
+            </figure>
+            <figure className="mission-reunion-card">
+              <img
+                src="https://images.pexels.com/photos/7983749/pexels-photo-7983749.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                alt="Illustrative photograph of a service member surprising family members at home"
+                loading="lazy"
+              />
+              <figcaption>
+                <span className="type-label">THE FAMILY</span>
+                <strong>For the people waiting with love.</strong>
+              </figcaption>
+            </figure>
+          </div>
+          <p className="col-span-full text-xs leading-relaxed text-silver">
+            Illustrative stock photography. The individuals shown are not represented as MISSION 20 clients, staff or actual case participants.
+            Photo credits: <a href="https://www.pexels.com/photo/emotional-military-homecoming-embrace-34136266/" target="_blank" rel="noreferrer" className="text-gold underline underline-offset-4">Franco Monsalvo</a> and <a href="https://www.pexels.com/photo/soldier-mother-surprising-family-at-home-7983749/" target="_blank" rel="noreferrer" className="text-gold underline underline-offset-4">George Pak</a> via Pexels.
+          </p>
+        </div>
+      </section>
+
       <section className="border-y border-hairline py-24 lg:py-32">
         <div className="page-grid gap-y-10">
           <div className="col-span-full lg:col-span-8">
