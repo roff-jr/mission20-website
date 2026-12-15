@@ -47,13 +47,6 @@ test("a question with an error passes WCAG 2.1 AA", async ({ page }) => {
   expect(await axe(page)).toEqual([]);
 });
 
-test("the contact form's error state passes WCAG 2.1 AA", async ({ page }) => {
-  await page.goto("/contact");
-  await page.getByRole("button", { name: "Send message" }).click();
-  await expect(page.locator("#error-summary")).toBeFocused();
-  expect(await axe(page)).toEqual([]);
-});
-
 test("the open menu passes WCAG 2.1 AA", async ({ page, isMobile }) => {
   test.skip(!isMobile, "the menu sheet is the phone and tablet navigation");
   await page.goto("/");

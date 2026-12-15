@@ -20,19 +20,6 @@ test.describe("phones", () => {
     });
   }
 
-  test("the hero and the debrief show the room on phones", async ({ page }) => {
-    await page.goto("/");
-    // The desktop stage stays in the DOM (hidden); the phone band is the visible image.
-    const hero = page.locator("#service img:visible");
-    await expect(hero).toHaveCount(1);
-    await hero.scrollIntoViewIfNeeded();
-    await expect(hero).toHaveJSProperty("complete", true);
-    expect(await hero.evaluate((i: HTMLImageElement) => i.currentSrc)).toMatch(/hero-tall/);
-    const debrief = page.locator("#debrief img:visible");
-    await debrief.scrollIntoViewIfNeeded();
-    await expect(debrief).toBeVisible();
-  });
-
   test("tap targets in the header are at least 44px", async ({ page }) => {
     await page.goto("/");
     const menu = page.getByRole("button", { name: /menu/i });

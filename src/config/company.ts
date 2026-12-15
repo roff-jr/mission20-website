@@ -1,6 +1,6 @@
 /**
- * Company facts. Every value stays a placeholder until MISSION 20 supplies
- * and verifies it. Do not fill these with plausible-looking guesses.
+ * Company facts. Only facts explicitly supplied and verified by MISSION 20
+ * are filled in. Do not invent a founder, address, phone number or credential.
  */
 import { placeholder, type Supplied } from "@/lib/placeholder";
 
@@ -9,16 +9,11 @@ export type CompanyInfo = {
   founders: Supplied<string>;
   address: Supplied<string>;
   phone: Supplied<string>;
-  email: Supplied<string>;
-  /** Business registration and any licensing. Education-only for the MVP. */
+  email: string;
   licenseInformation: Supplied<string>;
-  /** How MISSION 20 is paid. Disclosed on the About page. */
   compensationModel: Supplied<string>;
-  /** Who a visitor speaks with when they ask for a specialist, and their background. */
   specialistBackground: Supplied<string>;
-  /** How quickly the team replies to contact requests. */
   responseTime: Supplied<string>;
-  /** How long contact requests are kept before deletion. */
   contactRetention: Supplied<string>;
 };
 
@@ -27,10 +22,11 @@ export const company: CompanyInfo = {
   founders: placeholder("FOUNDER NAME"),
   address: placeholder("COMPANY ADDRESS"),
   phone: placeholder("PHONE"),
-  email: placeholder("EMAIL"),
-  licenseInformation: placeholder("LICENSE INFORMATION"),
+  email: "o20mission@outlook.com",
+  licenseInformation: placeholder("BUSINESS REGISTRATION AND LICENSING DETAILS"),
   compensationModel: placeholder("HOW MISSION 20 IS PAID"),
-  specialistBackground: placeholder("SPECIALIST BACKGROUND AND CREDENTIALS"),
+  specialistBackground:
+    "Initial inquiries are reviewed by the MISSION 20 consultancy team. Legal advice and representation, when needed, are handled by an independent appropriately licensed attorney under a separate engagement.",
   responseTime: placeholder("RESPONSE TIME"),
   contactRetention: placeholder("CONTACT DATA RETENTION PERIOD"),
 };

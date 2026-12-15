@@ -1,31 +1,25 @@
 import Link from "next/link";
 import type { Route } from "next";
 import { Logo } from "@/components/brand/Logo";
-import { SuppliedText } from "@/components/ui/Placeholder";
 import { business } from "@/config/business";
 import { company } from "@/config/company";
-import { disclaimers } from "@/config/disclaimers";
-import { legalDocs, primaryNav, routes } from "@/config/routes";
+import { legalDocs, primaryNav } from "@/config/routes";
 import { site } from "@/config/site";
 
-const explore = [
-  ...primaryNav.map((r) => ({ href: r.path, label: r.navLabel })),
-  { href: routes.contact.path, label: "Contact" },
-  { href: routes.methodology.path, label: "Methodology" },
-];
+const explore = [...primaryNav.map((r) => ({ href: r.path, label: r.navLabel }))];
 
 function LinkList({ heading, items }: { heading: string; items: Array<{ href: string; label: string }> }) {
   return (
     <nav aria-label={heading}>
       <h2 className="text-[0.8125rem] text-silver">{heading}</h2>
       <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
-        {items.map((l) => (
-          <li key={l.href}>
+        {items.map((item) => (
+          <li key={item.href}>
             <Link
-              href={l.href as Route}
+              href={item.href as Route}
               className="text-platinum/85 no-underline hover:text-platinum hover:underline hover:decoration-gold hover:underline-offset-4"
             >
-              {l.label}
+              {item.label}
             </Link>
           </li>
         ))}
@@ -34,60 +28,54 @@ function LinkList({ heading, items }: { heading: string; items: Array<{ href: st
   );
 }
 
-/**
- * A colophon rather than a link farm: the stacked lockup, two short link
- * lists, the company's (still to be supplied) details, and the statements
- * that keep MISSION 20 honest: independence and the limits of education.
- */
 export function SiteFooter() {
   return (
-    <footer className="mt-40 border-t border-hairline">
-      <div className="page-grid gap-y-14 pt-16 pb-12">
+    <footer className="mission-site-footer mt-24 border-t border-hairline">
+      <div className="mission-footer-banner page-grid">
+        <div className="col-span-full lg:col-span-13">
+          <span className="type-label text-gold">A CONVERSATION IS A GOOD PLACE TO BEGIN</span>
+          <p className="mission-footer-banner__title mt-5">Clarity for the road ahead.</p>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-silver">
+            Share a brief outline of your concern. Our team can help you understand the appropriate next step and
+            whether additional professional support may be relevant.
+          </p>
+        </div>
+        <div className="col-span-full flex items-end lg:col-span-6 lg:col-start-15">
+          <a
+            href={`mailto:${company.email}?subject=${encodeURIComponent("General MISSION 20 Inquiry")}`}
+            className="mission-footer-banner__button"
+          >
+            Contact MISSION 20 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <div className="page-grid gap-y-12 pt-14 pb-10">
         <div className="col-span-full lg:col-span-7">
           <Logo variant="stacked" height={68} className="text-platinum" />
-          <p className="mt-8 text-silver">{site.secondaryTagline}</p>
+          <p className="mt-6 max-w-sm text-sm text-silver">{site.secondaryTagline}</p>
+          <a
+            href={`mailto:${company.email}`}
+            className="mt-5 inline-block text-sm font-semibold text-gold no-underline hover:text-platinum"
+          >
+            {company.email}
+          </a>
         </div>
-
         <div className="col-span-2 md:col-span-3 lg:col-span-4 lg:col-start-9">
           <LinkList heading="Explore" items={explore} />
         </div>
         <div className="col-span-2 md:col-span-3 lg:col-span-3">
-          <LinkList heading="Legal" items={legalDocs.map((d) => ({ href: `/legal/${d.slug}`, label: d.title }))} />
+          <LinkList
+            heading="Legal"
+            items={legalDocs.map((doc) => ({ href: `/legal/${doc.slug}`, label: doc.title }))}
+          />
         </div>
-
-        <div className="col-span-full md:col-span-4 lg:col-span-5">
-          <h2 className="text-[0.8125rem] text-silver">Company</h2>
-          <address className="mt-4 space-y-2 text-[0.9375rem] text-platinum/85 not-italic">
-            <p>
-              <SuppliedText value={company.legalName} />
-            </p>
-            <p>
-              <SuppliedText value={company.address} />
-            </p>
-            <p>
-              <SuppliedText value={company.phone} />
-            </p>
-            <p>
-              <SuppliedText value={company.email} />
-            </p>
-            <p>
-              <SuppliedText value={company.licenseInformation} />
-            </p>
-          </address>
-        </div>
-
-        <div className="col-span-full grid gap-4 border-t border-hairline pt-8 text-[0.8125rem] leading-relaxed text-silver lg:col-span-14">
+        <div className="col-span-full border-t border-hairline pt-7 text-xs leading-relaxed text-silver lg:col-span-18">
           <p>{business.independence.full}</p>
-          <p>{disclaimers.generalEducation.text}</p>
-          {business.requiredDisclosures.length > 0 && (
-            <ul className="flex flex-wrap gap-6">
-              {business.requiredDisclosures.map((d) => (
-                <li key={d.label}>
-                  {d.label}: <SuppliedText value={d.href} />
-                </li>
-              ))}
-            </ul>
-          )}
+          <p className="mt-3">
+            MISSION 20 is a consultancy, not a law firm or military authority. It does not guarantee leave, retirement,
+            medical separation or benefits decisions. Any legal advice or representation is provided by an independent
+            attorney under a separate engagement.
+          </p>
         </div>
       </div>
     </footer>

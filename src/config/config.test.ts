@@ -24,14 +24,7 @@ describe("route registry", () => {
   });
 
   it("keeps the primary navigation in the order given in the brief", () => {
-    expect(primaryNav.map((r) => r.navLabel)).toEqual([
-      "Your Benefits",
-      "Retirement Planning",
-      "Investment Planning",
-      "Calculator",
-      "Resources",
-      "About",
-    ]);
+    expect(primaryNav.map((r) => r.navLabel)).toEqual(["Services", "How it works", "About", "Contact"]);
   });
 
   it.each(allRoutes.map((r) => [r.path, r] as const))("%s uses sentence-case headings", (_, r) => {
@@ -57,13 +50,13 @@ describe("client-supplied wording stays verbatim", () => {
       "Illustrative projection based on the information provided. Actual outcomes may vary based on investment performance, inflation, taxes, fees, retirement rules and personal circumstances.",
     );
     expect(disclaimers.calculatorEducational.text).toBe(
-      "This tool is provided for educational purposes and does not constitute individualized financial, tax or legal advice.",
+      "Legacy educational tool only. This calculator is not part of the current MISSION 20 consultancy service and does not constitute individualized financial, tax or legal advice.",
     );
   });
 
   it("keeps the taglines", () => {
-    expect(site.primaryTagline).toBe("Your Service. Your Benefits. Your Next Mission.");
-    expect(site.secondaryTagline).toBe("Plan Beyond the Uniform.");
+    expect(site.primaryTagline).toBe("Your Loved Ones Deserve a Way Home.");
+    expect(site.secondaryTagline).toBe("Military retirement and legal assistance consultancy.");
   });
 });
 
@@ -78,14 +71,14 @@ describe("business framing", () => {
   });
 
   it("states independence from government in both forms", () => {
-    expect(business.independence.short).toMatch(/Not affiliated with any government agency/);
+    expect(business.independence.short).toMatch(/Not affiliated with any U.S. military branch or government agency/);
     expect(business.independence.full).toMatch(/Department of Defense/);
     expect(business.independence.full).toMatch(/Department of Veterans Affairs/);
   });
 
-  it("frames the specialist conversation as education, not advice", () => {
-    expect(business.specialist.framing).toMatch(/educational/i);
-    expect(business.specialist.framing).toMatch(/don't provide individualized investment, tax or legal advice/);
+  it("frames the first contact as a consultancy inquiry and protects sensitive information", () => {
+    expect(business.specialist.framing).toMatch(/sensitive military, financial or medical records/i);
+    expect(business.specialist.framing).toMatch(/securely/i);
   });
 });
 
