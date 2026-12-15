@@ -134,8 +134,8 @@ export default function HomePage() {
           <div className="mission-hero__visual col-span-full lg:col-span-10 lg:col-start-12">
             <div className="mission-image-frame">
               <img
-                src="/images/mission20-hero.svg"
-                alt="U.S. service members standing together during military service"
+                src="https://res.cloudinary.com/ivywsumb/image/upload/f_auto,q_auto,w_1800,c_fill/v1797304568/IMG_7039.jpg"
+                alt="U.S. service members returning home together at an airport"
                 fetchPriority="high"
               />
               <div className="mission-image-frame__shade" />
@@ -244,8 +244,8 @@ export default function HomePage() {
           </div>
           <div className="mission-about__image col-span-full lg:col-span-8 lg:col-start-1 lg:row-start-2">
             <img
-              src="/images/mission20-about.svg"
-              alt="A family spending meaningful time together"
+              src="https://res.cloudinary.com/ivywsumb/image/upload/f_auto,q_auto,w_1400,c_fill/v1797304568/IMG_7041.jpg"
+              alt="A service member reunited with family members"
               loading="lazy"
             />
             <span className="mission-about__image-note">THE PEOPLE BEHIND EVERY SERVICE MEMBER</span>
@@ -292,8 +292,8 @@ export default function HomePage() {
           <div className="col-span-full grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             <figure className="mission-reunion-card mission-reunion-card--portrait">
               <img
-                src="/images/mission20-reunion-1.svg"
-                alt="Stylized 3D illustration of a woman service member reuniting with her spouse and children"
+                src="https://res.cloudinary.com/ivywsumb/image/upload/f_auto,q_auto,w_1200,c_fill/v1797304571/IMG_7032.jpg"
+                alt="A service member embracing a loved one during a homecoming"
                 loading="lazy"
               />
               <figcaption>
@@ -303,8 +303,8 @@ export default function HomePage() {
             </figure>
             <figure className="mission-reunion-card">
               <img
-                src="/images/mission20-reunion-2.svg"
-                alt="Stylized 3D illustration of a service member embracing family outside their home"
+                src="https://res.cloudinary.com/ivywsumb/image/upload/f_auto,q_auto,w_1200,c_fill/v1797304568/IMG_7037.jpg"
+                alt="A joyful embrace between a returning service member and a loved one"
                 loading="lazy"
               />
               <figcaption>
@@ -314,8 +314,8 @@ export default function HomePage() {
             </figure>
             <figure className="mission-reunion-card">
               <img
-                src="/images/mission20-reunion-3.svg"
-                alt="Stylized 3D illustration of a woman service member reuniting with adult relatives"
+                src="https://res.cloudinary.com/ivywsumb/image/upload/f_auto,q_auto,w_1200,c_fill/v1797304568/IMG_7043.jpg"
+                alt="Family members welcoming a returning service member with handmade signs"
                 loading="lazy"
               />
               <figcaption>
@@ -325,7 +325,7 @@ export default function HomePage() {
             </figure>
           </div>
           <p className="col-span-full text-xs leading-relaxed text-silver">
-            Original AI-generated 3D illustrations created for MISSION 20. The scenes are conceptual and do not depict actual clients, staff, military personnel or case participants.
+            Photographs are shared for illustrative purposes. They do not imply that the people pictured are MISSION 20 clients, staff or case participants.
           </p>
         </div>
       </section>
