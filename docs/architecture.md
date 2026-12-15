@@ -458,6 +458,37 @@ Phase F2 adds sign-in, requests, consent and a staff console
   dates, last agreement answer) is kept for 30 days in the private schema,
   out of the website's reach (migration 0006).
 
+### ADR-026 · Family photos are blurred once and served as static files
+
+MISSION 20 supplied photos of military families and holds written permission
+from the people in them. Six appear on the family side (creative direction §9,
+as amended). The design is in
+`docs/superpowers/specs/2026-12-15-family-photography-design.md`.
+
+- **The originals never ship.** They go in `photos-src/`, which git ignores.
+  `npm run photos` (`scripts/process-photos.ts`) blurs every name tape, unit
+  patch and bystander's face, then crops and writes AVIF and WebP at two or
+  three widths to `public/photos/`, with no EXIF or GPS. Blurring happens
+  before cropping, through a feathered mask, so each blurred area fades into
+  the photo at its edges.
+- **Rejected:** a CSS blur over the originals, and Next's image optimizer.
+  Both serve the unblurred file to anyone who asks for it, names included.
+- **One registry.** `src/config/photos.ts` holds each photo's crop, blur
+  areas, widths, alt text and permission record. `FamilyPhoto` reads it and
+  renders a `<picture>` with the real width and height, so nothing shifts as
+  it loads. Header photos load at once; the homepage photo waits until it's
+  scrolled to, which keeps the homepage inside its image budget (ADR-021).
+- **Placement.** A photo comes after whatever a page header already holds,
+  such as the Red Cross panel or the consent note. On the request page the
+  Red Cross panel is the first section, so the photo follows that section
+  and loads lazily. Urgent and legal text stays first everywhere.
+- **Alt text** describes the scene and never names anyone. A test checks it
+  against the names on the uniforms and the words "client" and "customer".
+- **Launch gate 3g** blocks production for a photo with no permission record
+  or a missing processed file.
+- The permission record repeats what MISSION 20 told us. The developer hasn't
+  seen the releases themselves.
+
 ## Quality gates
 
 | Command            | What it checks                                                                                                                                                                                    |

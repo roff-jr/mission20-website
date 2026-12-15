@@ -45,3 +45,6 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /blob-report/
+
+# Supplied photo originals (unblurred, names visible): never commit
+/photos-src/

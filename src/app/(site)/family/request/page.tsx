@@ -1,3 +1,4 @@
+import { FamilyPhoto } from "@/components/family/FamilyPhoto";
 import { EmergencyPanel } from "@/components/family/EmergencyPanel";
 import { FamilyAside } from "@/components/family/FamilyAside";
 import { RuleList } from "@/components/family/Statements";
@@ -25,6 +26,7 @@ export default function Page() {
           <div className="max-w-3xl">
             <EmergencyPanel headingLevel={3} />
           </div>
+          <FamilyPhoto id="request" className="mt-16" />
         </PageSection>
         <PageSection id="question" heading={c.questionHeading}>
           <p className="max-w-(--measure-body) text-silver">{c.question}</p>
