@@ -17,4 +17,17 @@
 #     verifiedOn: 2026-12-01
 #     publicDisplay: false
 
-reviewers: []
+reviewers:
+  # Supplied by MISSION 20 on 14 DEC 2026. Checked by MISSION 20 on the State
+  # Bar of California's attorney search (apps.calbar.ca.gov) on 26 DEC 2026:
+  # active. This build can't reach that site, so the check is MISSION 20's own.
+  #
+  # Registering her approves nothing. An approval is recorded only after she
+  # has read the wording and said so, with the date.
+  - id: reviewer-legal-01
+    name: "Natalie Safai"
+    roles: [legal]
+    credentials: "Attorney, State Bar of California, bar number 359322, status Active, admitted December 2024"
+    verifiedBy: "MISSION 20 (State Bar of California attorney search, checked 26 DEC 2026: active)"
+    verifiedOn: 2026-12-26
+    publicDisplay: false

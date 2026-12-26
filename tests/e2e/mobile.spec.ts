@@ -1,13 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { legalDocs, routes } from "../../src/config/routes";
-import { benefitCategories, resourceCategories } from "../../src/config/taxonomy";
 
-const paths = [
-  ...Object.values(routes).map((r) => r.path),
-  ...benefitCategories.map((c) => `/benefits/${c.id}`),
-  ...resourceCategories.map((c) => `/resources/${c.id}`),
-  ...legalDocs.map((d) => `/legal/${d.slug}`),
-];
+const paths = [...Object.values(routes).map((r) => r.path), ...legalDocs.map((d) => `/legal/${d.slug}`)];
 
 test.describe("phones", () => {
   test.skip(({ isMobile }) => !isMobile, "phone layout only");

@@ -124,9 +124,9 @@ export function ButtonsSection() {
     >
       <div className="grid gap-14">
         <div className="flex flex-wrap items-center gap-6">
-          <ButtonLink href={routes.calculator.path}>Start your mission</ButtonLink>
-          <ButtonLink href={routes.retirementPlanning.path} variant="secondary">
-            Explore retirement planning
+          <ButtonLink href={routes.contact.path}>Email our team</ButtonLink>
+          <ButtonLink href={routes.about.path} variant="secondary">
+            About MISSION 20
           </ButtonLink>
           <Button variant="quiet">Back</Button>
           <Button variant="secondary" icon="download" iconPosition="start">
@@ -183,7 +183,7 @@ export function ButtonsSection() {
         <div className="grid gap-10 lg:grid-cols-2">
           <Specimen label="Links in text">
             <p className="max-w-(--measure-body)">
-              Read <TextLink href={routes.methodology.path}>how the console works</TextLink>, or check the{" "}
+              Read <TextLink href={routes.about.path}>how attorney support works</TextLink>, or check the{" "}
               <TextLink href="https://example.com" external>
                 official source
               </TextLink>{" "}
@@ -315,14 +315,14 @@ export function NavigationSection() {
   const nav = primaryNav.map((r) => ({ href: r.path, label: r.navLabel }));
   const secondary = [
     { href: routes.contact.path, label: "Contact" },
-    { href: routes.methodology.path, label: "Methodology" },
+    { href: "/legal/disclosures", label: "Disclosures" },
   ];
   const labels = Object.values(routes).map((r) => ({ path: r.path, label: r.label }));
   const shared = {
     nav,
     secondary,
     labels,
-    cta: { href: routes.calculator.path, label: "Start your mission" },
+    cta: { href: routes.contact.path, label: "Email our team" },
     independence: business.independence.short,
     contact: demoContact,
   };

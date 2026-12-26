@@ -10,7 +10,6 @@ import { Icon } from "@/components/ui/Icon";
 import { iconNames } from "@/components/ui/icons";
 import { MissionLabel } from "@/components/ui/MissionLabel";
 import { MissionPanel } from "@/components/ui/Status";
-import { disclaimers } from "@/config/disclaimers";
 import { breakpoint, motion } from "@/design/tokens";
 import { BreakpointIndicator, FormDemo, OpeningDemo } from "./widgets";
 import { Rules, Specimen, SystemSection, ScrollRegion } from "./Section";
@@ -74,7 +73,7 @@ export function DataSection() {
         />
         <ReadinessBezel
           band="Building"
-          note={disclaimers.readinessEstimate.text}
+          note="Sample note. Not an assessment."
           factors={[
             { name: "Income", description: "How much of planned spending expected income covers.", score: 0.72 },
             { name: "Savings", description: "Projected savings against what the gap may need.", score: 0.46 },
@@ -88,7 +87,7 @@ export function DataSection() {
           startAge={62}
           scenarios={scenarios}
           assumptions="Illustrative real returns of 1%, 3% and 5% after fees; today's dollars; taxes not modelled."
-          note={disclaimers.calculatorProjection.text}
+          note="Sample note. Not a projection."
         />
         <Rules
           items={[

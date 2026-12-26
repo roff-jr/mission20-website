@@ -6,7 +6,8 @@ import type { CopyReview } from "./review";
  */
 export const legalCopyReview: CopyReview = {
   deck: "Legal documents",
-  requiredRoles: ["financial", "community"],
+  // The lawyer's own approval is `counsel`, below.
+  requiredRoles: ["community"],
   approvals: [],
 };
 

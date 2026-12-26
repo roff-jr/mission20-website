@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 import { collectPlaceholders, isPlaceholder } from "@/lib/placeholder";
 import { documentTitle } from "@/lib/seo/metadata";
 import { business, REGULATORY_STATUS } from "./business";
-import { disclaimers } from "./disclaimers";
 import { jurisdictions } from "./jurisdictions";
 import { retirementSystems } from "./retirement-systems";
 import { legalDocs, primaryNav, routes, type RouteDef } from "./routes";
@@ -45,15 +44,6 @@ describe("route registry", () => {
 });
 
 describe("client-supplied wording stays verbatim", () => {
-  it("keeps both calculator disclaimers word for word", () => {
-    expect(disclaimers.calculatorProjection.text).toBe(
-      "Illustrative projection based on the information provided. Actual outcomes may vary based on investment performance, inflation, taxes, fees, retirement rules and personal circumstances.",
-    );
-    expect(disclaimers.calculatorEducational.text).toBe(
-      "Legacy educational tool only. This calculator is not part of the current MISSION 20 consultancy service and does not constitute individualized financial, tax or legal advice.",
-    );
-  });
-
   it("keeps the taglines", () => {
     expect(site.primaryTagline).toBe("Your Loved Ones Deserve a Way Home.");
     expect(site.secondaryTagline).toBe("Military retirement and legal assistance consultancy.");
@@ -90,12 +80,6 @@ describe("benefit scope and verification", () => {
   it("never marks a retirement system verified while its description is a placeholder", () => {
     for (const s of retirementSystems) {
       if (s.verified) expect(isPlaceholder(s.description)).toBe(false);
-    }
-  });
-
-  it("only records disclaimer approvals by real reviewer ids", () => {
-    for (const d of Object.values(disclaimers)) {
-      expect(d.approvedBy === null || typeof d.approvedBy === "string").toBe(true);
     }
   });
 });

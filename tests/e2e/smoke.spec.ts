@@ -1,14 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { legalDocs, routes } from "../../src/config/routes";
-import { benefitCategories, resourceCategories } from "../../src/config/taxonomy";
 
-const paths = [
-  ...Object.values(routes).map((r) => r.path),
-  ...benefitCategories.map((c) => `/benefits/${c.id}`),
-  ...resourceCategories.map((c) => `/resources/${c.id}`),
-  ...legalDocs.map((d) => `/legal/${d.slug}`),
-];
+const paths = [...Object.values(routes).map((r) => r.path), ...legalDocs.map((d) => `/legal/${d.slug}`)];
 
 for (const path of paths) {
   test(`${path} renders, is accessible and well-formed`, async ({ page }) => {
@@ -48,9 +42,22 @@ test("the skip link is the first thing keyboard users reach", async ({ page }) =
   await expect(page).toHaveURL(/#main$/);
 });
 
-test("unknown category pages return 404", async ({ page }) => {
-  const response = await page.goto("/benefits/not-a-category");
-  expect(response?.status()).toBe(404);
+test("the old planning pages are gone", async ({ page }) => {
+  for (const path of [
+    "/calculator",
+    "/calculator/report",
+    "/benefits",
+    "/benefits/healthcare",
+    "/resources",
+    "/resources/retirement-basics",
+    "/resources/glossary",
+    "/retirement-planning",
+    "/investment-planning",
+    "/methodology",
+  ]) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(404);
+  }
   await expect(page.locator("h1")).toHaveText("We couldn't find that page.");
 });
 

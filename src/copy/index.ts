@@ -1,13 +1,6 @@
-import type { CopyReview } from "./review";
-import { calculatorCopyReview } from "./calculator";
-import { homeCopyReview } from "./home";
+import { consultancyCopyReview } from "./consultancy";
 import { legalCopyReview } from "./legal";
-import { pagesCopyReview } from "./pages";
+import type { CopyReview } from "./review";
 
-/** Every interface copy deck that needs expert review before launch. */
-export const copyDecks: readonly CopyReview[] = [
-  homeCopyReview,
-  calculatorCopyReview,
-  pagesCopyReview,
-  legalCopyReview,
-];
+/** Every piece of site wording that needs expert review before launch. */
+export const copyDecks: readonly CopyReview[] = [consultancyCopyReview, legalCopyReview];
