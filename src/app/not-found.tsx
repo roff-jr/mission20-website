@@ -4,9 +4,8 @@ import { routes } from "@/config/routes";
 
 const ways = [
   { path: routes.home.path, label: "The start" },
-  { path: routes.calculator.path, label: "The planning console" },
-  { path: routes.benefits.path, label: routes.benefits.navLabel },
-  { path: routes.resources.path, label: routes.resources.navLabel },
+  { path: routes.about.path, label: "About MISSION 20" },
+  { path: routes.contact.path, label: "Contact our team" },
 ] as const;
 
 export default function NotFound() {

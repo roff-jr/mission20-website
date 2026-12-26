@@ -18,6 +18,8 @@ export async function generateMetadata({ params }: PageProps<"/resources/[catego
     title: category.title,
     description: `${category.title} guides, checklists and explainers for service members, each with sources and review dates.`,
     alternates: { canonical: `/resources/${category.id}` },
+    // From the earlier planning site: reachable by address, kept out of search.
+    robots: { index: false, follow: false },
   };
 }
 

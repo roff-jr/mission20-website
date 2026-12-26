@@ -61,10 +61,19 @@ test("search engines are kept out before launch", async ({ request }) => {
   expect(home).toMatch(/<meta name="robots" content="noindex, nofollow"/);
 });
 
-test("the sitemap lists every indexable page", async ({ request }) => {
+test("the sitemap lists the public pages and none of the old planning pages", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  for (const c of benefitCategories) expect(xml).toContain(`/benefits/${c.id}</loc>`);
-  expect(xml).not.toContain("/calculator/report");
+  for (const path of ["/about", "/contact", "/legal/privacy"]) expect(xml).toContain(`${path}</loc>`);
+  for (const path of ["/benefits", "/resources", "/calculator"]) expect(xml).not.toContain(path);
+});
+
+test("the not-found page points only to the consultancy's pages", async ({ page }) => {
+  await page.goto("/no-such-page");
+  const hrefs = await page
+    .getByRole("main")
+    .getByRole("link")
+    .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  expect(hrefs).toEqual(["/", "/about", "/contact"]);
 });
 
 test("placeholders are visible, never silently filled", async ({ page }) => {

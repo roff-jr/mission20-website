@@ -21,6 +21,8 @@ export async function generateMetadata({ params }: PageProps<"/benefits/[categor
     title: `${category.title} benefits`,
     description: `${category.title}: what to understand, what to ask and where to confirm it. Source-referenced education for service members.`,
     alternates: { canonical: `/benefits/${category.id}` },
+    // From the earlier planning site: reachable by address, kept out of search.
+    robots: { index: false, follow: false },
   };
 }
 
