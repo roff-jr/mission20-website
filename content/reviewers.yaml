@@ -21,9 +21,9 @@ reviewers:
   # Supplied by MISSION 20 on 14 DEC 2026 to replace "Ms Sofiya", who was
   # never registered. Based in Los Angeles, California. No law firm given.
   #
-  # Not yet checked against the State Bar of California's own record
-  # (apps.calbar.ca.gov, search by bar number); this build can't reach it.
-  # Check it there before her first approval is recorded.
+  # Checked by MISSION 20 on the State Bar of California's attorney search
+  # (apps.calbar.ca.gov, bar number 359322) on 26 DEC 2026: active. This
+  # build can't reach that site, so the check is MISSION 20's own.
   #
   # Registering her approves nothing. An approval is recorded on a copy deck
   # or disclaimer only after she has read it and said so, with the date.
@@ -31,6 +31,6 @@ reviewers:
     name: "Natalie Safai"
     roles: [legal]
     credentials: "Attorney, State Bar of California, bar number 359322, status Active, admitted December 2024"
-    verifiedBy: "MISSION 20 (supplied 14 DEC 2026; State Bar record not yet checked)"
-    verifiedOn: 2026-12-14
+    verifiedBy: "MISSION 20 (State Bar of California attorney search, checked 26 DEC 2026: active)"
+    verifiedOn: 2026-12-26
     publicDisplay: false

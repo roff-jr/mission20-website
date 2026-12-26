@@ -159,9 +159,9 @@ an old request comes up. See `docs/data-retention.md`.
   activity, and a paused project means families can't sign in. Pro also adds
   daily backups.
 - The legal reviewer is Natalie Safai (State Bar of California, bar number
-  359322), registered on 14 DEC 2026 from details MISSION 20 supplied. Check
-  her record on the State Bar's attorney search before her first approval is
-  recorded. She needs to read and approve three copy decks: "Military family
+  359322), registered on 14 DEC 2026 from details MISSION 20 supplied.
+  MISSION 20 checked her record on the State Bar's attorney search on
+  26 DEC 2026: active. She needs to read and approve three copy decks: "Military family
   assistance" (`src/copy/family.ts`), "Legal documents" (`src/copy/legal.ts`)
   and this one (`src/copy/portal.ts`). Record each approval with its date
   only after she has said so. She isn't named on the public site.

@@ -46,5 +46,5 @@ findings. Nothing below records an approval.
   sites.
 - Extra 6: whether the planning education crosses into regulated investment
   advice is for the financial reviewer, who isn't registered yet.
-- Her State Bar record: check bar number 359322 on the State Bar of
-  California's attorney search before recording any approval.
+- Her State Bar record: done. MISSION 20 checked bar number 359322 on the
+  State Bar of California's attorney search on 26 DEC 2026: active.
