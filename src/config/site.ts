@@ -8,11 +8,15 @@ export const site = {
   language: "en-US",
 } as const;
 
+/** Assigned by hand to the newest preview of this branch. */
+const previewOrigin = "https://mission20-preview.vercel.app";
+
 /**
  * Canonical origin. Resolved at build time:
  * 1. NEXT_PUBLIC_SITE_URL, if set (the real domain, once there is one)
  * 2. Vercel's production URL, for production deployments
- * 3. Vercel's deployment URL, for previews
+ * 3. The shared preview link, for previews. A deployment's own address carries
+ *    the Vercel team name, and phones share the canonical address of a page.
  * 4. localhost for development
  */
 export function resolveSiteUrl(env: NodeJS.ProcessEnv = process.env): URL {
@@ -21,7 +25,7 @@ export function resolveSiteUrl(env: NodeJS.ProcessEnv = process.env): URL {
   if (env.VERCEL_ENV === "production" && env.VERCEL_PROJECT_PRODUCTION_URL) {
     return new URL(`https://${env.VERCEL_PROJECT_PRODUCTION_URL}`);
   }
-  if (env.VERCEL_URL) return new URL(`https://${env.VERCEL_URL}`);
+  if (env.VERCEL_ENV === "preview") return new URL(previewOrigin);
   return new URL("http://localhost:3000");
 }
 
