@@ -72,6 +72,10 @@ export const acknowledgment = {
 export const neverSend =
   "Leave out Social Security numbers, military ID numbers, passwords, and bank or card numbers. We never need them.";
 
+/** Under the list of kinds of help, one of which is "Financial and Retirement Planning". */
+export const financialNote =
+  "Help with money questions is general information. We don't give investment advice, manage money or recommend investments.";
+
 export const situationPrompts = [
   "Why are you looking for help with retirement?",
   "What is making it difficult right now?",
@@ -124,7 +128,7 @@ export const authorizePage = {
     "MISSION 20 may help prepare questions or paperwork for you to review.",
   ],
   limits: [
-    "It doesn't let anyone retire you, sign for you or send a request to the military in your name.",
+    "It isn't a power of attorney. It doesn't let anyone retire you, sign for you or send a request to the military in your name.",
     "It doesn't give anyone a login to your accounts or access to your official records.",
     "You can take it back at any time with this same link. We then delete the copies of your records on this case.",
   ],

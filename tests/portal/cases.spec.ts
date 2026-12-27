@@ -103,7 +103,8 @@ test("the service member decides: agree, then take it back", async ({ browser })
   await phone.goto(link);
   await expect(seen(phone, /Ana Asks/)).toBeVisible();
   await phone.getByRole("button", { name: "I agree", exact: true }).click();
-  await expect(seen(phone, /name/i)).toBeVisible();
+  // Wait for the answer itself: the form clears its fields when it arrives.
+  await expect(seen(phone, "Type your full name to agree.")).toBeVisible();
   await phone.getByRole("textbox", { name: /Your full name/ }).fill("Leo Asks");
   await phone.getByRole("button", { name: "I agree", exact: true }).click();
   await expect(phone.getByRole("button", { name: "Take back my authorization" })).toBeVisible();

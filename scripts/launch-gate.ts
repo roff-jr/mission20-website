@@ -21,7 +21,8 @@ const blockers: string[] = [];
 const notes: string[] = [];
 
 // 1. Company and business facts still to be supplied.
-for (const { path, name } of collectPlaceholders({ company, business })) {
+const missingFacts = collectPlaceholders({ company, business });
+for (const { path, name } of missingFacts) {
   blockers.push(`config ${path}: [${name}]`);
 }
 
@@ -101,6 +102,8 @@ if (pages.length) {
     }
   }
   for (const [name, onPages] of [...shownOn].sort()) {
+    // Already on the list above. Supplying the fact fills every page that shows it.
+    if (missingFacts.some((f) => f.name === name)) continue;
     const where = onPages.length > 3 ? `${onPages.length} pages` : onPages.join(", ");
     blockers.push(`rendered [${name}] on ${where}`);
   }

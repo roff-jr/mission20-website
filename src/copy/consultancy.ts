@@ -12,3 +12,11 @@ export const consultancyCopyReview: CopyReview = {
   requiredRoles: ["benefits", "legal", "community"],
   approvals: [],
 };
+
+/** Shown in the homepage's services and closing sections, on the Contact page and in the footer. */
+export const emailNotice =
+  "An email to MISSION 20 is not an official military application, and it does not create an attorney-client relationship.";
+
+/** Already typed in the email a button opens, where the sender can read it before sending. */
+export const emailAcknowledgment =
+  "I understand that this email is not an official military application and does not create an attorney-client relationship.";

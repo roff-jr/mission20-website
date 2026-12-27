@@ -5,6 +5,8 @@ import { business } from "@/config/business";
 import { company } from "@/config/company";
 import { legalDocs, portalEntry, primaryNav } from "@/config/routes";
 import { site } from "@/config/site";
+import { emailNotice } from "@/copy/consultancy";
+import { inquiryHref } from "@/lib/inquiry";
 
 const explore = [...primaryNav, portalEntry].map((r) => ({ href: r.path as string, label: r.navLabel as string }));
 
@@ -42,12 +44,10 @@ export function SiteFooter({ invitation = true }: { invitation?: boolean }) {
               Share a brief outline of your concern. Our team can help you understand the appropriate next step and
               whether additional professional support may be relevant.
             </p>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-silver">{emailNotice}</p>
           </div>
           <div className="col-span-full flex items-end lg:col-span-6 lg:col-start-15">
-            <a
-              href={`mailto:${company.email}?subject=${encodeURIComponent("General MISSION 20 Inquiry")}`}
-              className="mission-footer-banner__button"
-            >
+            <a href={inquiryHref("General MISSION 20 Inquiry")} className="mission-footer-banner__button">
               Contact MISSION 20 <span aria-hidden="true">↗</span>
             </a>
           </div>

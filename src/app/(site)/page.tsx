@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { HomePhoto } from "@/components/home/HomePhoto";
 import { routes } from "@/config/routes";
+import { emailNotice } from "@/copy/consultancy";
+import { inquiryHref } from "@/lib/inquiry";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata(routes.home);
-
-const email = "o20mission@outlook.com";
 
 const services = [
   {
@@ -93,12 +93,6 @@ const faqs = [
   },
 ];
 
-function emailHref(subject: string) {
-  const body =
-    "Hello MISSION 20,\n\nI would like to ask about the following matter. Please let me know the appropriate next steps.\n\nThank you.";
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 function SectionEyebrow({ children }: { children: ReactNode }) {
   return <p className="type-label text-gold">{children}</p>;
 }
@@ -122,7 +116,7 @@ export default function HomePage() {
               process, know your options and take the next step with confidence.
             </p>
             <div className="mt-10 flex flex-col gap-4 md:flex-row">
-              <a href={emailHref("General MISSION 20 Inquiry")} className="mission-button mission-button--gold">
+              <a href={inquiryHref("General MISSION 20 Inquiry")} className="mission-button mission-button--gold">
                 Speak with our team <span aria-hidden="true">↗</span>
               </a>
               <a href="#services" className="mission-button mission-button--outline">
@@ -197,6 +191,7 @@ export default function HomePage() {
               Every military situation is different. Choose the area closest to your concern and send us an email. We
               will help you understand what questions to ask and which lawful process may apply.
             </p>
+            <p className="mt-4 max-w-(--measure-body) text-sm text-silver">{emailNotice}</p>
           </div>
           <div className="col-span-full mt-12 grid gap-px border border-hairline bg-hairline md:grid-cols-2 xl:grid-cols-3">
             {services.map((service) => (
@@ -211,7 +206,7 @@ export default function HomePage() {
                   <h3 className="type-h3">{service.title}</h3>
                   <p className="mt-4 text-sm leading-relaxed text-silver">{service.description}</p>
                 </div>
-                <a href={emailHref(service.subject)} className="mission-service-card__link">
+                <a href={inquiryHref(service.subject)} className="mission-service-card__link">
                   Discuss this service <span aria-hidden="true">↗</span>
                 </a>
               </article>
@@ -276,7 +271,7 @@ export default function HomePage() {
               </p>
             </div>
             <a
-              href={emailHref("About MISSION 20")}
+              href={inquiryHref("About MISSION 20")}
               className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-gold no-underline hover:text-platinum"
             >
               Speak with our team <span aria-hidden="true">↗</span>
@@ -377,11 +372,12 @@ export default function HomePage() {
               Send a brief email explaining the kind of assistance you are looking for. Please leave out sensitive
               personal or service information at this stage.
             </p>
+            <p className="mt-4 max-w-(--measure-body) text-sm text-silver">{emailNotice}</p>
             <p className="mt-3 text-xs font-semibold uppercase tracking-[.16em] text-gold">
               Los Angeles, California · Serving the U.S. military community
             </p>
             <a
-              href={emailHref("General MISSION 20 Inquiry")}
+              href={inquiryHref("General MISSION 20 Inquiry")}
               className="mt-9 inline-flex min-h-12 items-center justify-center bg-gold px-7 py-3 text-sm font-semibold text-obsidian no-underline hover:bg-gold-300"
             >
               o20mission@outlook.com{" "}

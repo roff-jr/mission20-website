@@ -3,17 +3,13 @@ import { PageHeader, PageSection } from "@/components/layout/PageHeader";
 import { ButtonLink } from "@/components/ui/Button";
 import { company } from "@/config/company";
 import { routes } from "@/config/routes";
+import { emailNotice } from "@/copy/consultancy";
+import { inquiryHref } from "@/lib/inquiry";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata(routes.contact);
 
 export default function ContactPage() {
-  const subject = encodeURIComponent("General MISSION 20 Inquiry");
-  const body = encodeURIComponent(
-    "Hello MISSION 20,\n\nI would like to ask about your assistance services. Please let me know the appropriate next steps.\n\nThank you.",
-  );
-  const mailto = `mailto:${company.email}?subject=${subject}&body=${body}`;
-
   return (
     <>
       <PageHeader
@@ -26,10 +22,10 @@ export default function ContactPage() {
           <div className="max-w-2xl border border-hairline bg-forest p-8">
             <p className="text-silver">
               Select the button below to open a new email addressed to our team. Include only a brief description of the
-              assistance you are looking for. An email to MISSION 20 is not an official military application or request.
+              assistance you are looking for. {emailNotice}
             </p>
             <a
-              href={mailto}
+              href={inquiryHref("General MISSION 20 Inquiry")}
               className="mt-7 inline-flex min-h-12 items-center justify-center bg-gold px-7 py-3 text-sm font-semibold text-obsidian no-underline hover:bg-gold-300"
             >
               Email {company.email}{" "}

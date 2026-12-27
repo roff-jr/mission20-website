@@ -22,6 +22,7 @@ import {
 import {
   acknowledgment,
   applyingForSomeoneElse,
+  financialNote,
   neverSend,
   situationPrompts,
   uploadCopy,
@@ -417,6 +418,7 @@ function Form({ profile, documents, onLeft }: FormProps & { onLeft: () => void }
             <Field
               id={id("assistance_type")}
               label="What kind of help are you looking for?"
+              help={financialNote}
               error={error("assistance_type")}
               required
             >

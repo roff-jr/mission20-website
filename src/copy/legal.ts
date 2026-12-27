@@ -48,14 +48,27 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
       ],
     },
     {
-      heading: "Outcomes are not promised",
+      heading: "Financial and retirement information",
       body: [
-        "Information on this website is general in nature. Individual circumstances differ, rules may change and no particular administrative, legal or military outcome is promised.",
+        "MISSION 20 explains general retirement and benefits topics. It does not give investment, tax or accounting advice, manage money, or recommend particular investments or financial products.",
+        "Questions of that kind belong with a professional who holds the right license.",
       ],
     },
     {
-      heading: "Contact",
-      body: ["Email: {email}."],
+      heading: "Outcomes are not promised",
+      body: [
+        "Information on this website is general in nature. Individual circumstances differ, rules may change and no particular administrative, legal or military outcome is promised.",
+        "No payment, to MISSION 20 or to anyone else, makes a military approval more likely.",
+      ],
+    },
+    {
+      heading: "Who we are and how we are paid",
+      body: [
+        "Company: {legalName}, {address}. Formed in {incorporationJurisdiction}.",
+        "Registration and licensing: {licenseInformation}.",
+        "How MISSION 20 is paid, including any arrangement with an attorney it introduces: {compensationModel}.",
+        "Email: {email}.",
+      ],
     },
   ],
   privacy: [
@@ -94,31 +107,43 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
     {
       heading: "Who can see it",
       body: [
-        "You, MISSION 20's administrators, and the member of our team your case is assigned to. If we suggest an independent attorney, we pass on your details only after you agree.",
+        "You and the MISSION 20 team. Administrators can open every case. Other team members can open new cases that nobody has taken yet and the ones assigned to them. If we suggest an independent attorney, we pass on your details only after you agree.",
         "Three companies process the information for us: Supabase holds the accounts, database and documents, Vercel runs the website, and Resend sends our emails. Notification emails give a case number and a link. They do not repeat what was written.",
         "The website host also processes standard technical information, such as browser and request data, to deliver and protect the site.",
+      ],
+    },
+    {
+      heading: "How we protect it",
+      body: [
+        "Connections to this website and to our database are encrypted. The database itself checks who is asking before it returns a case, message or document, so that rule does not rest on the website alone.",
+        "The accounts, database and documents are held in the United States. Opening a document takes a sign-in with access to that case, and we record each time someone on our team opens one.",
+        "No system is perfectly secure. If you think someone has used your account, write to {email}.",
       ],
     },
     {
       heading: "How long we keep it",
       body: [
         "Applications, messages and case records are kept until you ask us to delete them, so that you and our team can go back to them. They are not deleted on a schedule.",
-        "A document you delete from your case is removed from our storage as well.",
+        "A document you delete from your case is removed from our storage as well. After we delete something from the database, a copy can stay in our provider's backups for up to {backupRetention}.",
+        "Emails sent to {email} are kept for {contactRetention}.",
+        "Supabase, Vercel and Resend also keep technical records of visits, sign-ins and emails sent, for periods they set.",
       ],
     },
     {
-      heading: "Cookies",
+      heading: "Cookies and Do Not Track",
       body: [
         "Signing in to the portal sets cookies that keep you signed in. The rest of the website does not need any.",
+        "We do not track visitors across other websites or over time, so the site treats every visit the same whether or not your browser sends a Do Not Track signal.",
       ],
     },
     {
       heading: "Your choices",
       body: [
-        "You can correct your name, phone number and country in the portal. Write to {email} to ask for a copy of what we hold, to correct something else, or to have your account and everything in it deleted, subject to applicable legal and recordkeeping obligations.",
+        "You can correct your name, phone number and country in the portal. Write to {email} to ask for a copy of what we hold, to correct something else, or to have your account and everything in it deleted, subject to applicable legal and recordkeeping obligations. We answer within {privacyResponseTime}.",
+        "{statePrivacyRights}",
       ],
     },
-    { heading: "Contact", body: ["Email: {email}."] },
+    { heading: "Contact", body: ["{legalName}, {address}. Email: {email}."] },
   ],
   terms: [
     {
@@ -147,12 +172,20 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
       body: [
         "You may ask for general information on behalf of a service member. You may not sign for them, submit military requests in their name or share their records without their agreement or legal authority of your own.",
         "Only the service member can ask to retire. A spouse or relative cannot do it for them.",
+        "When a service member agrees through our private link, we record the answer they gave. It is not a power of attorney, it does not prove who typed it, and it gives nobody legal authority to act for them.",
       ],
     },
     {
       heading: "Legal services",
       body: [
         "MISSION 20 is not a law firm. Legal advice or representation, when available, is provided by an independent attorney under a separate attorney-client engagement.",
+        "Writing to MISSION 20, by email or in the portal, does not create an attorney-client relationship with MISSION 20 or with any attorney. Any such relationship is formed directly between you and the attorney, under a separate engagement.",
+      ],
+    },
+    {
+      heading: "Emails to MISSION 20",
+      body: [
+        "An email to MISSION 20 is not an official military application. It does not start or change any military request.",
       ],
     },
     {
@@ -161,7 +194,28 @@ export const legalCopy: Record<"disclosures" | "privacy" | "terms" | "accessibil
         "Do not send sensitive identifiers, credentials, medical records or military documents by email. If your case needs documents, add them in the portal and cover any Social Security, military ID and account numbers first.",
       ],
     },
-    { heading: "Contact", body: ["Email: {email}."] },
+    {
+      heading: "Availability",
+      body: [
+        "We may change, pause or stop any part of the website, including the portal, and it may sometimes be unavailable. Do not rely on it to meet an official deadline.",
+      ],
+    },
+    {
+      heading: "Our content",
+      body: [
+        "The text and design of this website belong to {legalName}. You may print or share pages for your own use. What you write and the documents you add stay yours.",
+      ],
+    },
+    { heading: "Liability", body: ["{liabilityTerms}"] },
+    { heading: "Governing law and disputes", body: ["{governingLawTerms}"] },
+    {
+      heading: "Your rights as a consumer",
+      body: ["Nothing in these terms takes away rights you have under consumer protection law that cannot be waived."],
+    },
+    {
+      heading: "Who we are",
+      body: ["{legalName}, {address}. Formed in {incorporationJurisdiction}. Email: {email}."],
+    },
   ],
   accessibility: [
     {
