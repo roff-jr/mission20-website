@@ -73,7 +73,8 @@ When someone applies for another person, the case starts with "Service
 member's authorization: not on file". Until the service member agrees through
 their own private link, or an administrator records written authority they have
 seen, the database refuses to take in that person's records. If they withdraw,
-those records are deleted.
+those records are deleted. Only an administrator can create that link. The
+applicant can't, because whoever holds the link can answer it.
 
 Applications, messages and case history are kept until someone asks for
 deletion. Supabase refuses to delete a person who still has cases, so nobody

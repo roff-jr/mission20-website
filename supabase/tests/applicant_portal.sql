@@ -1,4 +1,4 @@
--- Access tests for the applicant portal and case center (0010, 0011).
+-- Access tests for the applicant portal and case center (0010 to 0012).
 --
 -- Runs as one transaction and rolls back. Each check raises an exception on
 -- failure. Run it with psql, the Supabase SQL editor or the MCP execute_sql tool.
@@ -229,11 +229,18 @@ select pg_temp.refused($$select public.add_case_note(current_setting('t.case')::
 -- 6. The service member's authorization. ----------------------------------------------------------------------
 select pg_temp.become('0a0a0a0a-0000-4000-8000-00000000000a', 'a@portal.test');
 select pg_temp.is((select assigned_name from public.cases), 'Case team 1', 'A sees who has the case');
+-- Whoever asks is handed the link, so the applicant must not be able to: they could agree in his name.
+select pg_temp.refused($$select public.request_case_authorization(current_setting('t.case')::uuid, 'luis@portal.test')$$,
+  'not-found', 'A asking for the link themselves');
+select pg_temp.refused($$select public.mark_authorization_emailed(current_setting('t.case')::uuid)$$,
+  'not-found', 'A marking a request as emailed');
+select pg_temp.become('05050505-0000-4000-8000-000000000001', 's1@staff.test');
 select pg_temp.refused($$select public.request_case_authorization(current_setting('t.case')::uuid, 'A@portal.test')$$,
-  'email-is-applicant', 'A naming their own address');
+  'email-is-applicant', 'sending the link to the applicant');
 do $$ begin
   perform set_config('t.token', public.request_case_authorization(current_setting('t.case')::uuid, 'luis@portal.test'), true);
 end $$;
+select pg_temp.become('0a0a0a0a-0000-4000-8000-00000000000a', 'a@portal.test');
 select pg_temp.is((select count(*) from public.case_authorizations), 0::bigint, 'A can''t read the request');
 select set_config('request.jwt.claims', '{"role":"anon"}', true), set_config('role', 'anon', true);
 select pg_temp.refused($$select * from public.cases$$, 'permission denied', 'a signed-out visitor reading cases');
