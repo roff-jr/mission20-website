@@ -19,9 +19,25 @@ export const PublicEnvSchema = z.object({
 });
 
 export const ServerEnvSchema = z.object({
-  // Contact requests (Phase 07). Supabase is used only where a backend is needed.
+  // Applicant portal: accounts, cases and messages (docs/applicant-portal.md).
   SUPABASE_URL: z.url().optional(),
+  // Safe in a browser by design, but only the server uses it, so it stays out
+  // of NEXT_PUBLIC_. Row level security decides what each person can read.
+  SUPABASE_PUBLISHABLE_KEY: z.string().min(20).optional(),
+  // Passes every access rule. Used for documents and for the links in account emails.
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(20).optional(),
+  // Email through Resend. The sender's domain must be verified there,
+  // e.g. PORTAL_EMAIL_FROM="MISSION 20 <portal@example.com>".
+  RESEND_API_KEY: z.string().min(10).optional(),
+  PORTAL_EMAIL_FROM: z.string().min(3).max(200).optional(),
+  // Tests only: where to send email instead of Resend.
+  RESEND_API_URL: z.url().optional(),
+  // The team's inbox for new applications and messages. FAMILY_NOTIFY_TO is
+  // the older name for the same thing and is used when this one is empty.
+  PORTAL_NOTIFY_TO: z.email().optional(),
+  FAMILY_NOTIFY_TO: z.email().optional(),
+  // Vercel sends this as a bearer token when it runs the hourly file sweep.
+  CRON_SECRET: z.string().min(32).optional(),
   // Form abuse protection.
   TURNSTILE_SECRET_KEY: z.string().min(10).optional(),
   // Salt for hashing IP addresses in rate limiting (never stored in clear).

@@ -1,9 +1,10 @@
 # Deploying MISSION 20
 
-The current MISSION 20 website is a static Next.js consultancy site. Initial
-contact is handled through email links that open the visitor's own mail
-application and address a message to `o20mission@outlook.com`. The current
-site does not use an online intake form or store inquiry records in Supabase.
+The MISSION 20 website has two halves. The public pages are static, and their
+email links open the visitor's own mail application with a message to
+`o20mission@outlook.com`. The applicant portal (`/portal`) and the
+administrator pages (`/admin`) need a Supabase project and an email service:
+see [applicant-portal.md](applicant-portal.md).
 
 **Read this first:** production builds are intentionally held until the launch
 gate is clear. Preview deployments build in report mode so the site can be
@@ -20,14 +21,16 @@ unverified claims.
    `mission20-consultancy` branch is preview-only.
 4. Set the environment variables per environment:
 
-| Variable                     | Production                                      | Preview  | Notes                                                    |
-| ---------------------------- | ----------------------------------------------- | -------- | -------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`       | Required                                        | Optional | Canonical site origin after the domain is selected       |
-| `NEXT_PUBLIC_ALLOW_INDEXING` | `true` only at launch                           | `false`  | Search engines stay out of previews and pre-launch pages |
-| `RATE_LIMIT_SALT`            | If legacy rate-limited endpoints remain enabled | Optional | 32+ random characters; never expose publicly             |
+| Variable                     | Production            | Preview  | Notes                                                    |
+| ---------------------------- | --------------------- | -------- | -------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`       | Required              | Optional | Canonical site origin after the domain is selected       |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | `true` only at launch | `false`  | Search engines stay out of previews and pre-launch pages |
+| The eight portal settings    | Required              | Optional | Listed in [applicant-portal.md](applicant-portal.md)     |
 
-The website's initial email links do not require Supabase credentials or an
-email API key. The visitor's email application sends the message.
+The public pages' email links need none of the portal settings. A setting that
+is missing never breaks the site: the portal tells visitors what isn't
+available yet, and the launch gate lists what's missing. Pages read the
+settings while they build, so redeploy after changing one.
 
 ## 2. What MISSION 20 must supply before launch
 
@@ -56,7 +59,7 @@ government affiliations or success statistics.
 - Legal advice and representation are provided only by an independent
   appropriately licensed attorney under a separate engagement.
 - Do not ask visitors to email sensitive identifiers, credentials, medical
-  records or military documents as part of an initial inquiry.
+  records or military documents. Documents a case needs go in the portal.
 
 ## 4. Launch
 

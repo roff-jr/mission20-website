@@ -48,3 +48,6 @@ next-env.d.ts
 
 # Supplied photo originals (unblurred, names visible): never commit
 /photos-src/
+
+# local test backend (tests/stack)
+/.stack/

@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { PageHeader, PageSection } from "@/components/layout/PageHeader";
+import { ButtonLink } from "@/components/ui/Button";
 import { company } from "@/config/company";
 import { routes } from "@/config/routes";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -37,6 +39,23 @@ export default function ContactPage() {
             </a>
           </div>
         </PageSection>
+        <PageSection id="apply" heading="Or apply online">
+          <div className="max-w-2xl border border-hairline bg-forest p-8">
+            <p className="text-silver">
+              Open an account in the applicant portal to send an application for yourself or for a family member. You
+              get a case number, a private place to write to our team and add documents, and a record of where your case
+              stands.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <ButtonLink href="/portal/register" prefetch={false} variant="secondary">
+                Create an account
+              </ButtonLink>
+              <Link href="/portal/sign-in" prefetch={false} className="text-sm font-semibold text-platinum">
+                Sign in
+              </Link>
+            </div>
+          </div>
+        </PageSection>
         <PageSection id="next" heading="What happens after you contact us">
           <ol className="grid max-w-2xl gap-5 text-silver">
             <li>
@@ -58,8 +77,8 @@ export default function ContactPage() {
             Do not send Social Security numbers, military identification numbers, passwords, account credentials,
             medical records or sensitive service documents in your first email. A family member may contact us for
             general guidance, but official requests and decisions must follow the service member&rsquo;s rights,
-            participation and the applicable military approval process. If further documents are needed, we will discuss
-            an appropriate secure method.
+            participation and the applicable military approval process. If your case needs documents, you can add them
+            privately in the applicant portal.
           </p>
         </PageSection>
       </div>

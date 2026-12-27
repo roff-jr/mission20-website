@@ -18,6 +18,12 @@ describe("sensitive data detection", () => {
     expect(detectSensitive("Savings around $250,000")).toBeNull();
   });
 
+  it("lets people quote a case number or an international phone number", () => {
+    expect(detectSensitive("About M20-2026-00001 3 days ago")).toBeNull();
+    expect(detectSensitive("Call me on +44 20 7946 0958 123")).toBeNull();
+    expect(detectSensitive("Case M20-2026-00001, ssn 123-45-6789")).toBe("ssn");
+  });
+
   it("ignores invalid SSN ranges", () => {
     expect(detectSensitive("000-12-3456")).toBeNull();
     expect(detectSensitive("666-12-3456")).toBeNull();

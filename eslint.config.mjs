@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The local test backend: other people's built source.
+    ".stack/**",
   ]),
 ]);
 

@@ -6,15 +6,24 @@ import { documentTitle } from "@/lib/seo/metadata";
 import { business, REGULATORY_STATUS } from "./business";
 import { jurisdictions } from "./jurisdictions";
 import { retirementSystems } from "./retirement-systems";
-import { legalDocs, primaryNav, routes, type RouteDef } from "./routes";
+import { adminNav, applicantNav, legalDocs, portalEntry, primaryNav, routes, type RouteDef } from "./routes";
 import { site } from "./site";
 
-const appDir = join(process.cwd(), "src/app");
+const siteDir = join(process.cwd(), "src/app/(site)");
+const accountDir = join(process.cwd(), "src/app/(account)");
 const allRoutes: RouteDef[] = Object.values(routes);
 
 describe("route registry", () => {
   it.each(allRoutes.map((r) => [r.path, r] as const))("%s has a page file", (path) => {
-    expect(existsSync(join(appDir, path, "page.tsx"))).toBe(true);
+    expect(existsSync(join(siteDir, path, "page.tsx"))).toBe(true);
+  });
+
+  it.each([portalEntry.path, ...applicantNav.map((r) => r.href)])("%s has a page file in the portal", (path) => {
+    expect(existsSync(join(accountDir, "portal/(app)", path.replace("/portal", ""), "page.tsx"))).toBe(true);
+  });
+
+  it.each(adminNav.map((r) => r.href))("%s has a page file", (path) => {
+    expect(existsSync(join(accountDir, path, "page.tsx"))).toBe(true);
   });
 
   it("has unique paths", () => {

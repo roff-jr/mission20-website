@@ -84,6 +84,40 @@ export const primaryNav = [
   routes.contact,
 ] as const;
 
+/**
+ * The applicant portal and the administrator pages (app/(account)). Private:
+ * never indexed and not in the sitemap.
+ *
+ * Links to the portal from public pages pass prefetch={false}: a prefetch
+ * would run the portal's sign-in check for everyone who only reads the site.
+ */
+export const portalEntry = { path: "/portal", label: "APPLICANT PORTAL", navLabel: "Applicant portal" } as const;
+
+export type PortalNavItem = { href: string; label: string; badge?: "messages" | "notifications" };
+
+export const applicantNav: readonly PortalNavItem[] = [
+  { href: "/portal", label: "Dashboard" },
+  { href: "/portal/apply", label: "New application" },
+  { href: "/portal/applications", label: "My applications" },
+  { href: "/portal/cases", label: "Case Center" },
+  { href: "/portal/messages", label: "Messages", badge: "messages" },
+  { href: "/portal/messages/sent", label: "Sent messages" },
+  { href: "/portal/documents", label: "Documents" },
+  { href: "/portal/notifications", label: "Notifications", badge: "notifications" },
+  { href: "/portal/settings", label: "Account settings" },
+];
+
+export const adminNav: readonly PortalNavItem[] = [
+  { href: "/admin", label: "Overview" },
+  { href: "/admin/cases", label: "Applications and cases" },
+  { href: "/admin/messages", label: "Messages", badge: "messages" },
+  { href: "/admin/follow-ups", label: "Follow-ups" },
+  { href: "/admin/applicants", label: "Applicants" },
+  { href: "/admin/notifications", label: "Notifications", badge: "notifications" },
+  { href: "/admin/audit", label: "Audit log" },
+  { href: "/admin/settings", label: "Your account" },
+];
+
 export const legalDocs = [
   {
     slug: "disclosures",
@@ -95,7 +129,7 @@ export const legalDocs = [
     slug: "privacy",
     label: "PRIVACY",
     title: "Privacy",
-    description: "How MISSION 20 handles information shared in an initial email inquiry.",
+    description: "How MISSION 20 handles what you send by email and what you add to the applicant portal.",
   },
   {
     slug: "terms",

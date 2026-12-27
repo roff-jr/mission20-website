@@ -42,7 +42,7 @@ export function RadioGroup({
         {options.map((o) => (
           <label
             key={o.value}
-            className="relative flex min-h-12 cursor-pointer items-center justify-center bg-ink px-4 text-center text-[0.9375rem] text-silver transition-colors duration-(--duration-micro) hover:text-platinum has-checked:bg-command has-checked:text-platinum has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold"
+            className="relative flex min-h-12 cursor-pointer items-center justify-center bg-ink px-4 py-2.5 text-center text-[0.9375rem] text-silver transition-colors duration-(--duration-micro) hover:text-platinum has-checked:bg-command has-checked:text-platinum has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold"
           >
             <input
               type="radio"

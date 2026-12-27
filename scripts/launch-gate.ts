@@ -127,6 +127,24 @@ if (!process.env.NEXT_PUBLIC_SITE_URL) blockers.push("env: NEXT_PUBLIC_SITE_URL 
 if (process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "true")
   notes.push("indexing is off (NEXT_PUBLIC_ALLOW_INDEXING != true)");
 
+// 7. The applicant portal. Without these it opens but can't take accounts,
+// documents or email, and it says so to visitors instead of pretending.
+const portalSettings: ReadonlyArray<[names: string[], without: string]> = [
+  [["SUPABASE_URL"], "no accounts, applications or messages"],
+  [["SUPABASE_PUBLISHABLE_KEY"], "no accounts, applications or messages"],
+  [["SUPABASE_SERVICE_ROLE_KEY"], "no documents and no account emails"],
+  [["RESEND_API_KEY"], "no emails"],
+  [["PORTAL_EMAIL_FROM"], "no emails"],
+  [["PORTAL_NOTIFY_TO", "FAMILY_NOTIFY_TO"], "the team isn't emailed about new applications and messages"],
+  [["RATE_LIMIT_SALT"], "no protection against repeated sign-in attempts"],
+  [["CRON_SECRET"], "leftover files aren't cleaned up"],
+];
+for (const [names, without] of portalSettings) {
+  if (!names.some((n) => process.env[n])) blockers.push(`env: ${names.join(" or ")} is not set (${without})`);
+}
+if (process.env.RESEND_API_URL && process.env.VERCEL_ENV)
+  blockers.push("env: RESEND_API_URL is for tests on one machine; remove it");
+
 // Report
 const mode = strict ? "strict" : "report";
 console.log(`launch gate (${mode}): ${blockers.length} blocker(s)`);

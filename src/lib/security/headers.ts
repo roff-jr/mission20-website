@@ -13,9 +13,16 @@ export type CspOptions = {
   dev: boolean;
   /** Allow inline <script>. Next.js's App Router streams inline bootstrap scripts. */
   allowInlineScripts: boolean;
+  /**
+   * One extra origin the page may send requests to: the Supabase storage
+   * host, on the applicant portal only, where documents upload straight to
+   * storage on a one-time signed link. Every other page keeps connect-src to
+   * the site itself.
+   */
+  connectToStorage?: string;
 };
 
-export function contentSecurityPolicy({ dev, allowInlineScripts }: CspOptions): string {
+export function contentSecurityPolicy({ dev, allowInlineScripts, connectToStorage }: CspOptions): string {
   const scriptSrc = ["'self'"];
   if (allowInlineScripts) scriptSrc.push("'unsafe-inline'");
   // React uses eval for debugging information in development only.
@@ -28,7 +35,7 @@ export function contentSecurityPolicy({ dev, allowInlineScripts }: CspOptions): 
     "style-src": ["'self'", "'unsafe-inline'"],
     "img-src": ["'self'", "blob:", "data:"],
     "font-src": ["'self'"],
-    "connect-src": dev ? ["'self'", "ws:", "wss:"] : ["'self'"],
+    "connect-src": [...(dev ? ["'self'", "ws:", "wss:"] : ["'self'"]), ...(connectToStorage ? [connectToStorage] : [])],
     // 3D mesh/texture decoders run in workers created from blob URLs (Phase 04).
     "worker-src": ["'self'", "blob:"],
     "media-src": ["'self'"],
@@ -42,7 +49,9 @@ export function contentSecurityPolicy({ dev, allowInlineScripts }: CspOptions): 
   };
 
   const policy = Object.entries(directives).map(([k, v]) => `${k} ${v.join(" ")}`);
-  if (!dev) policy.push("upgrade-insecure-requests");
+  // Test storage on this machine (tests/stack) has no https to upgrade to.
+  const localStorage = /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(connectToStorage ?? "");
+  if (!dev && !localStorage) policy.push("upgrade-insecure-requests");
   return policy.join("; ");
 }
 
