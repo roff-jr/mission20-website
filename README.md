@@ -1,13 +1,15 @@
 # MISSION 20
 
-_Your Service. Your Benefits. Your Next Mission._
+_Your Loved Ones Deserve a Way Home._
 
-The website for MISSION 20, an independent retirement-planning and
-financial-education platform for service members.
+The website for MISSION 20, an independent military retirement and legal
+assistance consultancy. It has a homepage, About and Contact pages and four
+legal pages, and visitors get in touch by email. There is no form, sign-in or
+database.
 
-**Status:** all thirteen phases built. Production launch waits on what only
-MISSION 20 can supply: company facts, expert reviewers and their approvals,
-legal counsel and the contact service (`npm run launch:check`;
+**Status:** built, not public. Launch waits on what only MISSION 20 can
+supply: company facts, reviewers and their approvals, the lawyer's sign-off
+and a web address (`npm run launch:check`;
 [`docs/deployment.md`](docs/deployment.md)). The design system's living
 reference is at `/system` (development and preview deployments).
 
@@ -16,7 +18,7 @@ reference is at `/system` (development and preview deployments).
 - [`docs/creative-direction.md`](docs/creative-direction.md): First Light, the visual language, voice and review tests
 - [`docs/architecture.md`](docs/architecture.md): stack, structure and architecture decisions
 - [`docs/content-workflow.md`](docs/content-workflow.md): how content is written, reviewed, published and updated
-- [`docs/deployment.md`](docs/deployment.md): Vercel, Supabase, what blocks launch and how to launch
+- [`docs/deployment.md`](docs/deployment.md): Vercel, what blocks launch and how to launch
 
 ## Requirements
 

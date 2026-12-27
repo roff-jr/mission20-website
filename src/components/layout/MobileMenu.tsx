@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { Route } from "next";
+import { portalEntry } from "@/config/routes";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
@@ -130,6 +131,7 @@ export function MobileMenu({
                 <li key={item.href} className="type-h3">
                   <Link
                     href={item.href as Route}
+                    prefetch={item.href === portalEntry.path ? false : undefined}
                     onClick={onClose}
                     aria-current={current ? "page" : undefined}
                     className={linkClass(current)}
@@ -140,11 +142,12 @@ export function MobileMenu({
               );
             })}
           </ul>
-          <ul className="col-span-full flex gap-8 md:col-span-7">
+          <ul className="col-span-full flex flex-wrap gap-x-8 gap-y-3 md:col-span-7">
             {secondary.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href as Route}
+                  prefetch={item.href === portalEntry.path ? false : undefined}
                   onClick={onClose}
                   aria-current={pathname === item.href ? "page" : undefined}
                   className="text-silver no-underline hover:text-platinum aria-[current=page]:text-platinum"

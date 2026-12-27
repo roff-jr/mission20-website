@@ -1,14 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { legalDocs, routes } from "../../src/config/routes";
-import { benefitCategories, resourceCategories } from "../../src/config/taxonomy";
 
-const paths = [
-  ...Object.values(routes).map((r) => r.path),
-  ...benefitCategories.map((c) => `/benefits/${c.id}`),
-  ...resourceCategories.map((c) => `/resources/${c.id}`),
-  ...legalDocs.map((d) => `/legal/${d.slug}`),
-];
+const paths = [...Object.values(routes).map((r) => r.path), ...legalDocs.map((d) => `/legal/${d.slug}`)];
 
 for (const path of paths) {
   test(`${path} renders, is accessible and well-formed`, async ({ page }) => {
@@ -48,9 +42,22 @@ test("the skip link is the first thing keyboard users reach", async ({ page }) =
   await expect(page).toHaveURL(/#main$/);
 });
 
-test("unknown category pages return 404", async ({ page }) => {
-  const response = await page.goto("/benefits/not-a-category");
-  expect(response?.status()).toBe(404);
+test("the old planning pages are gone", async ({ page }) => {
+  for (const path of [
+    "/calculator",
+    "/calculator/report",
+    "/benefits",
+    "/benefits/healthcare",
+    "/resources",
+    "/resources/retirement-basics",
+    "/resources/glossary",
+    "/retirement-planning",
+    "/investment-planning",
+    "/methodology",
+  ]) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(404);
+  }
   await expect(page.locator("h1")).toHaveText("We couldn't find that page.");
 });
 
@@ -61,13 +68,25 @@ test("search engines are kept out before launch", async ({ request }) => {
   expect(home).toMatch(/<meta name="robots" content="noindex, nofollow"/);
 });
 
-test("the sitemap lists every indexable page", async ({ request }) => {
+test("the sitemap lists the public pages and none of the old planning pages", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  for (const c of benefitCategories) expect(xml).toContain(`/benefits/${c.id}</loc>`);
-  expect(xml).not.toContain("/calculator/report");
+  for (const path of ["/about", "/contact", "/legal/privacy"]) expect(xml).toContain(`${path}</loc>`);
+  for (const path of ["/benefits", "/resources", "/calculator"]) expect(xml).not.toContain(path);
+});
+
+test("the not-found page points only to pages that exist here", async ({ page }) => {
+  await page.goto("/no-such-page");
+  const hrefs = await page
+    .getByRole("main")
+    .getByRole("link")
+    .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  expect(hrefs).toEqual(["/", "/about", "/contact", "/portal"]);
 });
 
 test("placeholders are visible, never silently filled", async ({ page }) => {
+  // The phone and email sit in the menu sheet, which is the navigation below 1200px.
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.locator('[data-placeholder="COMPANY ADDRESS"]')).toBeVisible();
+  await page.getByRole("button", { name: "Menu" }).click();
+  await expect(page.getByRole("dialog", { name: "Menu" }).locator('[data-placeholder="PHONE"]')).toBeVisible();
 });

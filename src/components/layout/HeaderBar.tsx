@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { Route } from "next";
+import { portalEntry } from "@/config/routes";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
@@ -32,25 +33,39 @@ function sectionLabel(pathname: string, labels: ReadonlyArray<{ path: string; la
  *   scroll up
  * The position label tells you where you are, like a page code in a briefing.
  */
-export function HeaderBar({
-  nav,
-  secondary,
-  labels,
-  cta,
-  independence,
-  contact,
-  preview,
-}: {
+type HeaderBarProps = {
   nav: NavItem[];
   secondary: NavItem[];
   labels: ReadonlyArray<{ path: string; label: string }>;
+  /** The way into the applicant portal, shown beside the button. */
+  portal?: NavItem;
   cta: NavItem;
   independence: string;
   contact: { phone: Supplied<string>; email: Supplied<string> };
   /** Style page only: render statically in a given scroll state. */
   preview?: ScrollState;
-}) {
-  const pathname = usePathname();
+};
+
+export function HeaderBar(props: HeaderBarProps) {
+  return <HeaderBarView {...props} pathname={usePathname()} />;
+}
+
+/** The same bar before the address is known. Never reads the path, so it can always be prerendered. */
+export function HeaderBarPlaceholder(props: HeaderBarProps) {
+  return <HeaderBarView {...props} pathname="" />;
+}
+
+function HeaderBarView({
+  nav,
+  secondary,
+  labels,
+  portal,
+  cta,
+  independence,
+  contact,
+  preview,
+  pathname,
+}: HeaderBarProps & { pathname: string }) {
   const [scrollState, setScroll] = useState<ScrollState>("top");
   const scroll = preview ?? scrollState;
   const [hidden, setHidden] = useState(false);
@@ -114,7 +129,7 @@ export function HeaderBar({
           )}
         </div>
 
-        <nav aria-label="Primary" className="hidden nav:col-span-11 nav:block xl:col-span-10">
+        <nav aria-label="Primary" className="hidden nav:col-span-8 nav:block">
           <ul className="flex justify-end gap-7">
             {nav.map((item) => {
               const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -122,6 +137,7 @@ export function HeaderBar({
                 <li key={item.href}>
                   <Link
                     href={item.href as Route}
+                    prefetch={item.href === portalEntry.path ? false : undefined}
                     aria-current={current ? "page" : undefined}
                     className="text-[0.875rem] font-medium whitespace-nowrap text-silver no-underline decoration-gold decoration-1 underline-offset-[6px] transition-colors duration-(--duration-micro) hover:text-platinum aria-[current=page]:text-platinum aria-[current=page]:underline"
                   >
@@ -133,7 +149,17 @@ export function HeaderBar({
           </ul>
         </nav>
 
-        <div className="col-span-2 flex items-center justify-end gap-4 md:col-span-5 lg:col-span-14 nav:col-span-4">
+        <div className="col-span-2 flex items-center justify-end gap-4 md:col-span-5 lg:col-span-14 nav:col-span-7 xl:col-span-6">
+          {portal && (
+            <Link
+              href={portal.href as Route}
+              prefetch={false}
+              aria-current={pathname === portal.href ? "page" : undefined}
+              className="text-[0.875rem] font-medium whitespace-nowrap text-platinum no-underline decoration-gold decoration-1 underline-offset-[6px] hover:underline max-nav:hidden"
+            >
+              {portal.label}
+            </Link>
+          )}
           {!onCtaPage && (
             <ButtonLink
               href={cta.href}

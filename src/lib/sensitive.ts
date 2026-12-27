@@ -9,7 +9,14 @@ const SSN = /\b(?!000|666|9\d\d)\d{3}[- ]?(?!00)\d{2}[- ]?(?!0000)\d{4}\b/;
 /** 12+ digits, allowing spaces or dashes: card, bank or account numbers. */
 const LONG_NUMBER = /\b(?:\d[ -]?){12,19}\b/;
 
-export function detectSensitive(text: string): SensitiveKind | null {
+/**
+ * MISSION 20's own case numbers and phone numbers written with a + are fine
+ * to quote. The database takes them out the same way (private.has_identifier).
+ */
+const ALLOWED = /M20-\d{4}-\d+|\+\d[\d ().-]{6,20}/gi;
+
+export function detectSensitive(input: string): SensitiveKind | null {
+  const text = input.replace(ALLOWED, " ");
   if (LONG_NUMBER.test(text)) return "long-number";
   if (SSN.test(text)) return "ssn";
   return null;

@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { routes } from "@/config/routes";
 import { indexingAllowed, resolveSiteUrl } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
@@ -8,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {
-    rules: { userAgent: "*", allow: "/", disallow: [routes.calculatorReport.path] },
+    rules: { userAgent: "*", allow: "/" },
     sitemap: new URL("/sitemap.xml", resolveSiteUrl()).toString(),
   };
 }

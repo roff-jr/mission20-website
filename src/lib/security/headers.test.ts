@@ -20,10 +20,26 @@ describe("security headers", () => {
     expect(prod["connect-src"]).toEqual(["'self'"]);
   });
 
+  it("lets one page reach the storage host for uploads, and only when asked", () => {
+    const upload = directives(
+      contentSecurityPolicy({ dev: false, allowInlineScripts: true, connectToStorage: "https://x.supabase.co" }),
+    );
+    expect(upload["connect-src"]).toEqual(["'self'", "https://x.supabase.co"]);
+    expect(prod["connect-src"]).toEqual(["'self'"]);
+  });
+
   it("sends HSTS in production only", () => {
     const has = (dev: boolean) =>
       securityHeaders({ dev, allowInlineScripts: true }).some((h) => h.key === "Strict-Transport-Security");
     expect(has(false)).toBe(true);
     expect(has(true)).toBe(false);
+  });
+
+  it("upgrades to https everywhere, except for test storage on this machine", () => {
+    const policy = (connectToStorage?: string) =>
+      contentSecurityPolicy({ dev: false, allowInlineScripts: true, connectToStorage });
+    for (const origin of [undefined, "https://x.supabase.co", "http://x.supabase.co", "http://localhost.example.com"])
+      expect(policy(origin)).toContain("upgrade-insecure-requests");
+    expect(policy("http://127.0.0.1:54321")).not.toContain("upgrade-insecure-requests");
   });
 });

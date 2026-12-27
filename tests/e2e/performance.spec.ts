@@ -11,7 +11,7 @@ import { expect, test } from "@playwright/test";
 const BUDGET = {
   /** JavaScript (gzipped) downloaded by the time the page has loaded, before idle prefetching. */
   jsAtLoadKB: 190,
-  /** Images on first load (the hero poster is about 9 KB). */
+  /** Images on first load (the hero photo is 28 KB on a desktop, 48 KB on a phone). */
   imagesAtLoadKB: 60,
   cls: 0.02,
   lcpMs: 2500,
@@ -19,7 +19,7 @@ const BUDGET = {
   threeChunkKB: 160,
 };
 
-for (const path of ["/", "/calculator", "/benefits", "/contact"]) {
+for (const path of ["/", "/about", "/contact"]) {
   test(`${path} stays within its budgets`, async ({ page }) => {
     let js = 0;
     let images = 0;

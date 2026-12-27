@@ -379,6 +379,25 @@ Chromium runs the whole suite locally and in CI; a second CI job runs it on
 desktop Firefox and an iPhone (WebKit) profile (`E2E_ALL_BROWSERS=1`).
 Live-WebGL tests stay on Chromium.
 
+### ADR-027 · The consultancy site carries no planning pages
+
+MISSION 20 chose the consultancy version of the site on 26 DEC 2026 and had
+the earlier planning pages removed: calculator and report, benefits, resources
+and glossary, retirement and investment planning, and methodology. Their
+components, copy decks, disclaimers and the unused contact-form backend went
+with them. Their addresses return 404. The site had never been public, so
+nothing redirects. The code is in git history and on `main`. ADR-019, ADR-020
+and the parts of ADR-016 about those decks describe the earlier site.
+
+- The launch gate now asks for approval of the wording visitors see: the
+  homepage, About and Contact (`src/copy/consultancy.ts`) and the legal pages.
+  Before this it guarded the old homepage's wording, which no page showed.
+- A lawyer reviews the consultancy wording as well as the legal pages, because
+  it describes attorney coordination. The site has no financial content left,
+  so nothing asks for a financial reviewer.
+- `/system` and `/render/room` stay. Production builds return 404 for both, so
+  the gate leaves them out of its scan for placeholders.
+
 ## Quality gates
 
 | Command            | What it checks                                                                                                                                                                                    |

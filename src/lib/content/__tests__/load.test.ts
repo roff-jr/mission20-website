@@ -53,10 +53,10 @@ describe("loadCollection", () => {
 });
 
 describe("loadReviewers", () => {
-  it("reads the real registry, which starts empty", () => {
+  it("reads the real registry, which holds only the lawyer MISSION 20 supplied", () => {
     const { reviewers, errors } = loadReviewers();
     expect(errors).toEqual([]);
-    expect(reviewers).toEqual([]);
+    expect(reviewers.map((r) => [r.id, r.roles, r.publicDisplay])).toEqual([["reviewer-legal-01", ["legal"], false]]);
   });
 
   it("rejects duplicate reviewer ids", () => {

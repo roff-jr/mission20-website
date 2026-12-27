@@ -9,7 +9,7 @@ test.describe("menu sheet", () => {
     await menuButton.click();
     const dialog = page.getByRole("dialog", { name: "Menu" });
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("link", { name: "Your Benefits" })).toBeVisible();
+    await expect(dialog.getByRole("link", { name: "About" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(menuButton).toBeFocused();
@@ -18,8 +18,8 @@ test.describe("menu sheet", () => {
   test("navigating from the menu closes it", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Menu" }).click();
-    await page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "Resources" }).click();
-    await expect(page).toHaveURL(/\/resources$/);
+    await page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "About" }).click();
+    await expect(page).toHaveURL(/\/about$/);
     await expect(page.getByRole("dialog", { name: "Menu" })).toBeHidden();
   });
 });
@@ -30,7 +30,7 @@ test.describe("navigation bar", () => {
     await page.goto("/");
     await expect(page.getByRole("navigation", { name: "Primary" })).toBeHidden();
     await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
-    await expect(page.locator("header").getByRole("link", { name: "Start your mission" })).toBeHidden();
+    await expect(page.locator("header").getByRole("link", { name: "Email our team" })).toBeHidden();
 
     await page.setViewportSize({ width: 1200, height: 800 });
     await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
@@ -39,9 +39,9 @@ test.describe("navigation bar", () => {
 
   test("marks the current page", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/resources");
+    await page.goto("/about");
     await expect(
-      page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Resources" }),
+      page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "About" }),
     ).toHaveAttribute("aria-current", "page");
   });
 

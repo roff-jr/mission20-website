@@ -12,48 +12,6 @@ async function axe(page: Page) {
   return result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
 }
 
-test("the console's results and report pass WCAG 2.1 AA", async ({ page }) => {
-  await page.goto("/calculator");
-  await page.evaluate(() =>
-    sessionStorage.setItem(
-      "m20.console.v1",
-      JSON.stringify({
-        answers: {
-          age: 38,
-          yearsOfService: 16,
-          retirementAge: 60,
-          savings: 120000,
-          monthlyExpenses: 5200,
-          monthlyRetiredPay: 2850,
-          monthlyOtherIncome: 1200,
-          monthlyContribution: 800,
-        },
-        protection: null,
-      }),
-    ),
-  );
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "Your plan, in today's dollars." })).toBeVisible();
-  expect(await axe(page)).toEqual([]);
-  await page.getByRole("link", { name: "Generate my retirement report" }).click();
-  await expect(page.getByText("$120,000")).toBeVisible();
-  expect(await axe(page)).toEqual([]);
-});
-
-test("a question with an error passes WCAG 2.1 AA", async ({ page }) => {
-  await page.goto("/calculator");
-  await page.getByRole("button", { name: "Continue" }).click();
-  await expect(page.getByLabel("Age")).toHaveAttribute("aria-invalid", "true");
-  expect(await axe(page)).toEqual([]);
-});
-
-test("the contact form's error state passes WCAG 2.1 AA", async ({ page }) => {
-  await page.goto("/contact");
-  await page.getByRole("button", { name: "Send message" }).click();
-  await expect(page.locator("#error-summary")).toBeFocused();
-  expect(await axe(page)).toEqual([]);
-});
-
 test("the open menu passes WCAG 2.1 AA", async ({ page, isMobile }) => {
   test.skip(!isMobile, "the menu sheet is the phone and tablet navigation");
   await page.goto("/");
